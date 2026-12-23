@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="mechazilla_pad2">
+  <worldbody>
+    <body name="mechazilla_tower" pos="-21.0000 0.0000 0.0000">
+      <geom name="tower_foundation" type="box" pos="0.0000 0.0000 2.5000" size="8.0000 8.0000 2.5000" material="concrete_mat" contype="1" conaffinity="1" />
+      <geom name="tower_armor_e" type="box" pos="6.1000 0.0000 24.5000" size="0.2500 6.2000 19.5000" material="tower_armor_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_w" type="box" pos="-6.1000 0.0000 24.5000" size="0.2500 6.2000 19.5000" material="tower_armor_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_n" type="box" pos="0.0000 6.1000 24.5000" size="6.2000 0.2500 19.5000" material="tower_armor_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_s" type="box" pos="0.0000 -6.1000 24.5000" size="6.2000 0.2500 19.5000" material="tower_armor_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_band_0" type="box" pos="0.0000 0.0000 14.0000" size="6.42 6.42 0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_band_1" type="box" pos="0.0000 0.0000 24.0000" size="6.42 6.42 0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_band_2" type="box" pos="0.0000 0.0000 34.0000" size="6.42 6.42 0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+      <geom name="tower_armor_band_3" type="box" pos="0.0000 0.0000 44.0000" size="6.42 6.42 0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+      <geom name="tower_col_fl" type="cylinder" fromto="6.2000 6.2000 5.0000 6.2000 6.2000 148.0000" size="0.8000" material="tower_mat" contype="1" conaffinity="1" />
+      <geom name="tower_col_fr" type="cylinder" fromto="6.2000 -6.2000 5.0000 6.2000 -6.2000 148.0000" size="0.8000" material="tower_mat" contype="1" conaffinity="1" />
+      <geom name="tower_col_bl" type="cylinder" fromto="-6.2000 6.2000 5.0000 -6.2000 6.2000 148.0000" size="0.8000" material="tower_mat" contype="1" conaffinity="1" />
+      <geom name="tower_col_br" type="cylinder" fromto="-6.2000 -6.2000 5.0000 -6.2000 -6.2000 148.0000" size="0.8000" material="tower_mat" contype="1" conaffinity="1" />
+      <geom name="tower_ring_00_e" type="capsule" fromto="6.2000 -6.2000 19.0000 6.2000 6.2000 19.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_00_e" type="capsule" fromto="6.2000 -6.2000 5.0000 6.2000 6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_00_e" type="capsule" fromto="6.2000 6.2000 5.0000 6.2000 -6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_00_w" type="capsule" fromto="-6.2000 -6.2000 19.0000 -6.2000 6.2000 19.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_00_w" type="capsule" fromto="-6.2000 -6.2000 5.0000 -6.2000 6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_00_w" type="capsule" fromto="-6.2000 6.2000 5.0000 -6.2000 -6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_00_n" type="capsule" fromto="-6.2000 6.2000 19.0000 6.2000 6.2000 19.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_00_n" type="capsule" fromto="-6.2000 6.2000 5.0000 6.2000 6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_00_n" type="capsule" fromto="6.2000 6.2000 5.0000 -6.2000 6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_00_s" type="capsule" fromto="-6.2000 -6.2000 19.0000 6.2000 -6.2000 19.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_00_s" type="capsule" fromto="-6.2000 -6.2000 5.0000 6.2000 -6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_00_s" type="capsule" fromto="6.2000 -6.2000 5.0000 -6.2000 -6.2000 19.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_01_e" type="capsule" fromto="6.2000 -6.2000 33.0000 6.2000 6.2000 33.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_01_e" type="capsule" fromto="6.2000 -6.2000 19.0000 6.2000 6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_01_e" type="capsule" fromto="6.2000 6.2000 19.0000 6.2000 -6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_01_w" type="capsule" fromto="-6.2000 -6.2000 33.0000 -6.2000 6.2000 33.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_01_w" type="capsule" fromto="-6.2000 -6.2000 19.0000 -6.2000 6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_01_w" type="capsule" fromto="-6.2000 6.2000 19.0000 -6.2000 -6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_01_n" type="capsule" fromto="-6.2000 6.2000 33.0000 6.2000 6.2000 33.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_01_n" type="capsule" fromto="-6.2000 6.2000 19.0000 6.2000 6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_01_n" type="capsule" fromto="6.2000 6.2000 19.0000 -6.2000 6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_01_s" type="capsule" fromto="-6.2000 -6.2000 33.0000 6.2000 -6.2000 33.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_01_s" type="capsule" fromto="-6.2000 -6.2000 19.0000 6.2000 -6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_01_s" type="capsule" fromto="6.2000 -6.2000 19.0000 -6.2000 -6.2000 33.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_02_e" type="capsule" fromto="6.2000 -6.2000 47.0000 6.2000 6.2000 47.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_02_e" type="capsule" fromto="6.2000 -6.2000 33.0000 6.2000 6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_02_e" type="capsule" fromto="6.2000 6.2000 33.0000 6.2000 -6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_02_w" type="capsule" fromto="-6.2000 -6.2000 47.0000 -6.2000 6.2000 47.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_02_w" type="capsule" fromto="-6.2000 -6.2000 33.0000 -6.2000 6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_02_w" type="capsule" fromto="-6.2000 6.2000 33.0000 -6.2000 -6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_02_n" type="capsule" fromto="-6.2000 6.2000 47.0000 6.2000 6.2000 47.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_02_n" type="capsule" fromto="-6.2000 6.2000 33.0000 6.2000 6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_02_n" type="capsule" fromto="6.2000 6.2000 33.0000 -6.2000 6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_02_s" type="capsule" fromto="-6.2000 -6.2000 47.0000 6.2000 -6.2000 47.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_02_s" type="capsule" fromto="-6.2000 -6.2000 33.0000 6.2000 -6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_02_s" type="capsule" fromto="6.2000 -6.2000 33.0000 -6.2000 -6.2000 47.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_03_e" type="capsule" fromto="6.2000 -6.2000 61.0000 6.2000 6.2000 61.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_03_e" type="capsule" fromto="6.2000 -6.2000 47.0000 6.2000 6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_03_e" type="capsule" fromto="6.2000 6.2000 47.0000 6.2000 -6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_03_w" type="capsule" fromto="-6.2000 -6.2000 61.0000 -6.2000 6.2000 61.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_03_w" type="capsule" fromto="-6.2000 -6.2000 47.0000 -6.2000 6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_03_w" type="capsule" fromto="-6.2000 6.2000 47.0000 -6.2000 -6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_03_n" type="capsule" fromto="-6.2000 6.2000 61.0000 6.2000 6.2000 61.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_03_n" type="capsule" fromto="-6.2000 6.2000 47.0000 6.2000 6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_03_n" type="capsule" fromto="6.2000 6.2000 47.0000 -6.2000 6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_03_s" type="capsule" fromto="-6.2000 -6.2000 61.0000 6.2000 -6.2000 61.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_03_s" type="capsule" fromto="-6.2000 -6.2000 47.0000 6.2000 -6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_03_s" type="capsule" fromto="6.2000 -6.2000 47.0000 -6.2000 -6.2000 61.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_04_e" type="capsule" fromto="6.2000 -6.2000 75.0000 6.2000 6.2000 75.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_04_e" type="capsule" fromto="6.2000 -6.2000 61.0000 6.2000 6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_04_e" type="capsule" fromto="6.2000 6.2000 61.0000 6.2000 -6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_04_w" type="capsule" fromto="-6.2000 -6.2000 75.0000 -6.2000 6.2000 75.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_04_w" type="capsule" fromto="-6.2000 -6.2000 61.0000 -6.2000 6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_04_w" type="capsule" fromto="-6.2000 6.2000 61.0000 -6.2000 -6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_04_n" type="capsule" fromto="-6.2000 6.2000 75.0000 6.2000 6.2000 75.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_04_n" type="capsule" fromto="-6.2000 6.2000 61.0000 6.2000 6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_04_n" type="capsule" fromto="6.2000 6.2000 61.0000 -6.2000 6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_04_s" type="capsule" fromto="-6.2000 -6.2000 75.0000 6.2000 -6.2000 75.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_04_s" type="capsule" fromto="-6.2000 -6.2000 61.0000 6.2000 -6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_04_s" type="capsule" fromto="6.2000 -6.2000 61.0000 -6.2000 -6.2000 75.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_05_e" type="capsule" fromto="6.2000 -6.2000 89.0000 6.2000 6.2000 89.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_05_e" type="capsule" fromto="6.2000 -6.2000 75.0000 6.2000 6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_05_e" type="capsule" fromto="6.2000 6.2000 75.0000 6.2000 -6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_05_w" type="capsule" fromto="-6.2000 -6.2000 89.0000 -6.2000 6.2000 89.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_05_w" type="capsule" fromto="-6.2000 -6.2000 75.0000 -6.2000 6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_05_w" type="capsule" fromto="-6.2000 6.2000 75.0000 -6.2000 -6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_05_n" type="capsule" fromto="-6.2000 6.2000 89.0000 6.2000 6.2000 89.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_05_n" type="capsule" fromto="-6.2000 6.2000 75.0000 6.2000 6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_05_n" type="capsule" fromto="6.2000 6.2000 75.0000 -6.2000 6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_05_s" type="capsule" fromto="-6.2000 -6.2000 89.0000 6.2000 -6.2000 89.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_05_s" type="capsule" fromto="-6.2000 -6.2000 75.0000 6.2000 -6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_05_s" type="capsule" fromto="6.2000 -6.2000 75.0000 -6.2000 -6.2000 89.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_06_e" type="capsule" fromto="6.2000 -6.2000 103.0000 6.2000 6.2000 103.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_06_e" type="capsule" fromto="6.2000 -6.2000 89.0000 6.2000 6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_06_e" type="capsule" fromto="6.2000 6.2000 89.0000 6.2000 -6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_06_w" type="capsule" fromto="-6.2000 -6.2000 103.0000 -6.2000 6.2000 103.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_06_w" type="capsule" fromto="-6.2000 -6.2000 89.0000 -6.2000 6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_06_w" type="capsule" fromto="-6.2000 6.2000 89.0000 -6.2000 -6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_06_n" type="capsule" fromto="-6.2000 6.2000 103.0000 6.2000 6.2000 103.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_06_n" type="capsule" fromto="-6.2000 6.2000 89.0000 6.2000 6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_06_n" type="capsule" fromto="6.2000 6.2000 89.0000 -6.2000 6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_06_s" type="capsule" fromto="-6.2000 -6.2000 103.0000 6.2000 -6.2000 103.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_06_s" type="capsule" fromto="-6.2000 -6.2000 89.0000 6.2000 -6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_06_s" type="capsule" fromto="6.2000 -6.2000 89.0000 -6.2000 -6.2000 103.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_07_e" type="capsule" fromto="6.2000 -6.2000 117.0000 6.2000 6.2000 117.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_07_e" type="capsule" fromto="6.2000 -6.2000 103.0000 6.2000 6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_07_e" type="capsule" fromto="6.2000 6.2000 103.0000 6.2000 -6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_07_w" type="capsule" fromto="-6.2000 -6.2000 117.0000 -6.2000 6.2000 117.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_07_w" type="capsule" fromto="-6.2000 -6.2000 103.0000 -6.2000 6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_07_w" type="capsule" fromto="-6.2000 6.2000 103.0000 -6.2000 -6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_07_n" type="capsule" fromto="-6.2000 6.2000 117.0000 6.2000 6.2000 117.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_07_n" type="capsule" fromto="-6.2000 6.2000 103.0000 6.2000 6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_07_n" type="capsule" fromto="6.2000 6.2000 103.0000 -6.2000 6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_07_s" type="capsule" fromto="-6.2000 -6.2000 117.0000 6.2000 -6.2000 117.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_07_s" type="capsule" fromto="-6.2000 -6.2000 103.0000 6.2000 -6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_07_s" type="capsule" fromto="6.2000 -6.2000 103.0000 -6.2000 -6.2000 117.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_08_e" type="capsule" fromto="6.2000 -6.2000 131.0000 6.2000 6.2000 131.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_08_e" type="capsule" fromto="6.2000 -6.2000 117.0000 6.2000 6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_08_e" type="capsule" fromto="6.2000 6.2000 117.0000 6.2000 -6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_08_w" type="capsule" fromto="-6.2000 -6.2000 131.0000 -6.2000 6.2000 131.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_08_w" type="capsule" fromto="-6.2000 -6.2000 117.0000 -6.2000 6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_08_w" type="capsule" fromto="-6.2000 6.2000 117.0000 -6.2000 -6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_08_n" type="capsule" fromto="-6.2000 6.2000 131.0000 6.2000 6.2000 131.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_08_n" type="capsule" fromto="-6.2000 6.2000 117.0000 6.2000 6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_08_n" type="capsule" fromto="6.2000 6.2000 117.0000 -6.2000 6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_08_s" type="capsule" fromto="-6.2000 -6.2000 131.0000 6.2000 -6.2000 131.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_08_s" type="capsule" fromto="-6.2000 -6.2000 117.0000 6.2000 -6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_08_s" type="capsule" fromto="6.2000 -6.2000 117.0000 -6.2000 -6.2000 131.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_09_e" type="capsule" fromto="6.2000 -6.2000 145.0000 6.2000 6.2000 145.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_09_e" type="capsule" fromto="6.2000 -6.2000 131.0000 6.2000 6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_09_e" type="capsule" fromto="6.2000 6.2000 131.0000 6.2000 -6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_09_w" type="capsule" fromto="-6.2000 -6.2000 145.0000 -6.2000 6.2000 145.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_09_w" type="capsule" fromto="-6.2000 -6.2000 131.0000 -6.2000 6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_09_w" type="capsule" fromto="-6.2000 6.2000 131.0000 -6.2000 -6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_09_n" type="capsule" fromto="-6.2000 6.2000 145.0000 6.2000 6.2000 145.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_09_n" type="capsule" fromto="-6.2000 6.2000 131.0000 6.2000 6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_09_n" type="capsule" fromto="6.2000 6.2000 131.0000 -6.2000 6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_ring_09_s" type="capsule" fromto="-6.2000 -6.2000 145.0000 6.2000 -6.2000 145.0000" size="0.3600" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb1_09_s" type="capsule" fromto="-6.2000 -6.2000 131.0000 6.2000 -6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_xb2_09_s" type="capsule" fromto="6.2000 -6.2000 131.0000 -6.2000 -6.2000 145.0000" size="0.2500" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_elevator_shaft" type="box" pos="-7.5500 0.0000 74.0000" size="1.15 2.40 69.0" material="dark_steel_mat" contype="0" conaffinity="0" />
+      <geom name="tower_riser_n_36" type="cylinder" fromto="-5.2000 -3.6000 5.0000 -5.2000 -3.6000 144.0000" size="0.26" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="tower_riser_n_26" type="cylinder" fromto="-5.2000 -2.6000 5.0000 -5.2000 -2.6000 144.0000" size="0.26" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="tower_riser_p_26" type="cylinder" fromto="-5.2000 2.6000 5.0000 -5.2000 2.6000 144.0000" size="0.26" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="tower_riser_p_36" type="cylinder" fromto="-5.2000 3.6000 5.0000 -5.2000 3.6000 144.0000" size="0.26" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="tower_crown_deck" type="box" pos="0.5 0.0 146.5" size="8.40 7.60 2.00" material="tower_mat" contype="0" conaffinity="0" />
+      <geom name="tower_pulley_housing" type="box" pos="1.6 0.0 149.8" size="6.20 6.80 3.20" rgba="0.44 0.47 0.50 1" contype="0" conaffinity="0" />
+      <geom name="tower_beacon_ne" type="sphere" pos="7.8000 7.2000 153.2000" size="0.40" rgba="1.0 0.16 0.12 1" contype="0" conaffinity="0" />
+      <geom name="tower_beacon_se" type="sphere" pos="7.8000 -7.2000 153.2000" size="0.40" rgba="1.0 0.16 0.12 1" contype="0" conaffinity="0" />
+      <geom name="tower_beacon_nw" type="sphere" pos="-6.8000 7.2000 153.2000" size="0.40" rgba="1.0 0.16 0.12 1" contype="0" conaffinity="0" />
+      <geom name="tower_beacon_sw" type="sphere" pos="-6.8000 -7.2000 153.2000" size="0.40" rgba="1.0 0.16 0.12 1" contype="0" conaffinity="0" />
+      <geom name="tower_lightning_mast" type="cylinder" fromto="0.0 0.0 153.0 0.0 0.0 160.0" size="0.16" material="steel_mat" contype="0" conaffinity="0" />
+      <geom name="carriage_guide_l" type="box" pos="7.1000 6.2000 76.0000" size="0.20 0.28 70.0" material="rail_mat" contype="0" conaffinity="0" />
+      <geom name="carriage_guide_r" type="box" pos="7.1000 -6.2000 76.0000" size="0.20 0.28 70.0" material="rail_mat" contype="0" conaffinity="0" />
+      <geom name="hoist_cable_l" type="cylinder" fromto="7.6000 5.8000 111.0000 7.6000 5.8000 148.2000" size="0.08" rgba="0.15 0.16 0.18 1" contype="0" conaffinity="0" />
+      <geom name="hoist_cable_r" type="cylinder" fromto="7.6000 -5.8000 111.0000 7.6000 -5.8000 148.2000" size="0.08" rgba="0.15 0.16 0.18 1" contype="0" conaffinity="0" />
+      <body name="carriage" pos="8.4000 0.0000 110.0000">
+        <joint name="carriage_slide" type="slide" axis="0 0 1" range="-90.0 25.0" damping="5.0e6" armature="5.0e4" />
+        <inertial pos="0.0 0.0 -2.5" mass="180000.0" diaginertia="2.4e6 1.8e6 3.2e6" />
+        <geom name="carriage_frame" type="box" pos="0.0 0.0 -3.6" size="0.72 6.90 4.60" material="arm_mat" contype="0" conaffinity="0" />
+        <body name="arm_left" pos="0.0000 5.8500 0.0000">
+          <joint name="arm_left_hinge" type="hinge" axis="0 0 1" range="0.0 0.85" damping="1.5e7" armature="5.0e5" />
+          <inertial pos="12.0000 1.2000 -2.5000" mass="200000.0" diaginertia="1.5e6 2.5e7 2.6e7" />
+          <geom name="arm_left_rail" type="box" pos="16.5000 0.0000 -0.3500" size="14.5000 0.5500 0.3500" material="rail_mat" condim="6" friction="1.15 0.04 0.04" priority="1" solref="0.02 1.2" solimp="0.95 0.995 0.001" contype="1" conaffinity="1" />
+          <geom name="arm_left_top_chord" type="capsule" fromto="1.2000 1.0500 -0.4500 30.8000 1.0500 -0.4500" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_bot_chord" type="capsule" fromto="1.2000 3.5500 -6.3000 30.8000 3.5500 -3.5000" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_back_chord" type="capsule" fromto="1.2000 3.5500 -0.4500 30.8000 3.5500 -0.4500" size="0.31" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_0" type="capsule" fromto="1.2000 3.5500 -6.3000 1.2000 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_0" type="capsule" fromto="1.2000 3.5500 -6.3000 7.1200 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_1" type="capsule" fromto="7.1200 3.5500 -5.7400 7.1200 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_1" type="capsule" fromto="7.1200 3.5500 -5.7400 13.0400 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_2" type="capsule" fromto="13.0400 3.5500 -5.1800 13.0400 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_2" type="capsule" fromto="13.0400 3.5500 -5.1800 18.9600 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_3" type="capsule" fromto="18.9600 3.5500 -4.6200 18.9600 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_3" type="capsule" fromto="18.9600 3.5500 -4.6200 24.8800 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_4" type="capsule" fromto="24.8800 3.5500 -4.0600 24.8800 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_4" type="capsule" fromto="24.8800 3.5500 -4.0600 30.8000 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_tip_cap" type="capsule" fromto="30.8000 3.5500 -3.5000 30.8000 1.0500 -0.4500" size="0.23" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_skid_vis" type="box" pos="16.5000 -0.5600 -0.2500" size="14.4000 0.0400 0.1200" rgba="0.96 0.72 0.12 1" contype="0" conaffinity="0" />
+        </body>
+        <body name="arm_right" pos="0.0000 -5.8500 0.0000">
+          <joint name="arm_right_hinge" type="hinge" axis="0 0 1" range="-0.85 0.0" damping="1.5e7" armature="5.0e5" />
+          <inertial pos="12.0000 -1.2000 -2.5000" mass="200000.0" diaginertia="1.5e6 2.5e7 2.6e7" />
+          <geom name="arm_right_rail" type="box" pos="16.5000 0.0000 -0.3500" size="14.5000 0.5500 0.3500" material="rail_mat" condim="6" friction="1.15 0.04 0.04" priority="1" solref="0.02 1.2" solimp="0.95 0.995 0.001" contype="1" conaffinity="1" />
+          <geom name="arm_right_top_chord" type="capsule" fromto="1.2000 -1.0500 -0.4500 30.8000 -1.0500 -0.4500" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_bot_chord" type="capsule" fromto="1.2000 -3.5500 -6.3000 30.8000 -3.5500 -3.5000" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_back_chord" type="capsule" fromto="1.2000 -3.5500 -0.4500 30.8000 -3.5500 -0.4500" size="0.31" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_0" type="capsule" fromto="1.2000 -3.5500 -6.3000 1.2000 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_0" type="capsule" fromto="1.2000 -3.5500 -6.3000 7.1200 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_1" type="capsule" fromto="7.1200 -3.5500 -5.7400 7.1200 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_1" type="capsule" fromto="7.1200 -3.5500 -5.7400 13.0400 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_2" type="capsule" fromto="13.0400 -3.5500 -5.1800 13.0400 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_2" type="capsule" fromto="13.0400 -3.5500 -5.1800 18.9600 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_3" type="capsule" fromto="18.9600 -3.5500 -4.6200 18.9600 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_3" type="capsule" fromto="18.9600 -3.5500 -4.6200 24.8800 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_4" type="capsule" fromto="24.8800 -3.5500 -4.0600 24.8800 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_4" type="capsule" fromto="24.8800 -3.5500 -4.0600 30.8000 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_tip_cap" type="capsule" fromto="30.8000 -3.5500 -3.5000 30.8000 -1.0500 -0.4500" size="0.23" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_skid_vis" type="box" pos="16.5000 0.5600 -0.2500" size="14.4000 0.0400 0.1200" rgba="0.96 0.72 0.12 1" contype="0" conaffinity="0" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="carriage_act" joint="carriage_slide" kp="2.0e8" kv="3.0e7" ctrlrange="-90.0 25.0" forcerange="-3.0e7 3.0e7" />
+    <position name="arm_left_act" joint="arm_left_hinge" kp="1.0e8" kv="1.6e8" ctrlrange="0.0 0.85" forcerange="-1.5e8 1.5e8" />
+    <position name="arm_right_act" joint="arm_right_hinge" kp="1.0e8" kv="1.6e8" ctrlrange="-0.85 0.0" forcerange="-1.5e8 1.5e8" />
+  </actuator>
+</mujoco>
