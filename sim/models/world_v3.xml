@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <mujoco model="spcx_starship_v3_world">
   <compiler angle="radian" coordinate="local" inertiafromgeom="auto" autolimits="true" eulerseq="xyz" />
   <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.80665" iterations="60" tolerance="1e-9" />
