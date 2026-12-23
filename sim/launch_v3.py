@@ -484,6 +484,7 @@ def main() -> None:
 
     prev_pos = data.qpos[qadr : qadr + 3].copy()
     t_wall0 = time.perf_counter()
+    prev_cam_wall = t_wall0
     step = 0
     done = False
 
@@ -741,12 +742,20 @@ def main() -> None:
                 z_exit_local=z_exit_local,
                 hs_alpha=hs_alpha,
             )
-            if ship_ctrl.attached and (phase in ("MECO_BEAT", "HOT_STAGE", "COAST") or meco_rec is not None or hs_alpha > 0.0):
-                ship_ctrl.trigger_separation()
+            pos_post = data.qpos[qadr : qadr + 3].copy()
+            quat_post = data.qpos[qadr + 3 : qadr + 7].copy()
+            vel_post = data.qvel[dadr : dadr + 3].copy()
+            omega_post = data.qvel[dadr + 3 : dadr + 6].copy()
+            m9_post = np.zeros(9, dtype=np.float64)
+            mujoco.mju_quat2Mat(m9_post, quat_post)
+            R_post = m9_post.reshape(3, 3)
+            if ship_ctrl.attached and (phase in ("HOT_STAGE", "COAST") or hs_alpha > 0.0):
+                ship_ctrl.trigger_separation(pos_post, R_post, vel_post, quat_post, omega_post)
             if ship_ctrl.attached:
-                ship_ctrl.sync_attached(pos, R_w, vel, quat, omega_b)
+                ship_ctrl.sync_attached(pos_post, R_post, vel_post, quat_post, omega_post)
             else:
-                ship_ctrl.step(dt, pos, R_w, com_z + z_exit_local)
+                ship_ctrl.step(dt, pos_post, R_post, com_z + z_exit_local, booster_vel=vel_post)
+            ship_ctrl.write_mocap(data)
 
             # Console telemetry every 5 s (or 1 s early).
             log_dt = 1.0 if (phase == "IGNITION" or t_mission < 6.0) else 5.0
@@ -766,11 +775,19 @@ def main() -> None:
             if viewer_ctx is not None and (step % sync_every == 0):
                 pos_now = data.qpos[qadr : qadr + 3].copy()
                 with viewer_ctx.lock():
+                    quat_now = data.qpos[qadr + 3 : qadr + 7].copy()
+                    m9_now = np.zeros(9, dtype=np.float64)
+                    mujoco.mju_quat2Mat(m9_now, quat_now)
+                    R_now = m9_now.reshape(3, 3)
+                    now_wall = time.perf_counter()
+                    dt_cam = max(1e-3, min(0.1, now_wall - prev_cam_wall))
+                    prev_cam_wall = now_wall
                     update_sky_haze(model, float(pos_now[2]), base_fog, base_haze)
                     ship_ctrl.write_mocap(data)
+                    mujoco.mj_kinematics(model, data)
                     plumes.render(viewer_ctx)
                     ship_ctrl.render_plumes(viewer_ctx)
-                    cam_dir.update(viewer_ctx, model, pos_now, R_w, ship_ctrl.center_w(), phase, ship_ctrl.attached)
+                    cam_dir.update(viewer_ctx, model, pos_now, R_now, ship_ctrl.center_w(), phase, ship_ctrl.attached, dt_wall=dt_cam)
                 prev_pos = pos_now
                 viewer_ctx.sync()
                 dt_wall = ((step + 1) * dt) / max(args.speed, 0.05) - (time.perf_counter() - t_wall0)

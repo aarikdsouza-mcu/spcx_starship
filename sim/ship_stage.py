@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 
 from configs.vehicle_v3_ship import SHIP_V3
-from physics.atmosphere import gravity, isa_1976
+from physics.atmosphere import R_EARTH_GRAV_M, gravity, isa_1976
 from physics.composite_stack import (
     compute_hot_stage_forces,
     compute_ship_aero,
@@ -24,7 +24,7 @@ class ShipStageController:
         self.ship_base_offset_z = 72.3
         if self.enabled:
             self.ship_base_offset_z = float(
-                model.mocap_pos[self.mocap_id, 2] - model.qpos0[qadr + 2]
+                model.body_pos[self.bid, 2] - model.qpos0[qadr + 2]
             )
             if not (65.0 <= self.ship_base_offset_z <= 80.0):
                 self.ship_base_offset_z = 72.3
@@ -68,9 +68,24 @@ class ShipStageController:
         self.recoil_force_w[:] = 0.0
         self.recoil_torque_w[:] = 0.0
 
-    def trigger_separation(self) -> None:
+    def trigger_separation(
+        self,
+        booster_pos: np.ndarray | None = None,
+        booster_R: np.ndarray | None = None,
+        booster_vel: np.ndarray | None = None,
+        booster_quat: np.ndarray | None = None,
+        booster_omega: np.ndarray | None = None,
+    ) -> None:
         if not self.attached:
             return
+        if (
+            booster_pos is not None
+            and booster_R is not None
+            and booster_vel is not None
+            and booster_quat is not None
+            and booster_omega is not None
+        ):
+            self.sync_attached(booster_pos, booster_R, booster_vel, booster_quat, booster_omega)
         self.attached = False
         self.t_since_ig = 0.0
         print("[SHIP] HOT-STAGE IGNITION — physical 6-DOF Ship V3 separation active")
@@ -81,6 +96,7 @@ class ShipStageController:
         booster_pos: np.ndarray,
         booster_R: np.ndarray,
         booster_cg_z_m: float,
+        booster_vel: np.ndarray | None = None,
     ) -> None:
         if not self.enabled or self.attached:
             return
@@ -88,6 +104,8 @@ class ShipStageController:
         alt_m = max(0.0, float(self.pos_w[2]))
         atm = isa_1976(min(alt_m, 84_000.0))
         g_loc = gravity(alt_m)
+        v_h = math.hypot(float(self.vel_w[0]), float(self.vel_w[1]))
+        g_eff = max(0.0, g_loc - (v_h * v_h) / (R_EARTH_GRAV_M + alt_m))
 
         dome_w = booster_pos + booster_R @ np.array([0.0, 0.0, self.ship_base_offset_z], dtype=np.float64)
         b_up = booster_R @ np.array([0.0, 0.0, 1.0], dtype=np.float64)
@@ -126,9 +144,18 @@ class ShipStageController:
         v_rel_b = self.R_w.T @ self.vel_w
         aero = compute_ship_aero(v_rel_b, rho, a_snd, s_props.com_z_m, cfg=SHIP_V3)
 
-        f_w = self.R_w @ (hs.ship_force_b + aero.force_b) + np.array([0.0, 0.0, -s_props.mass_kg * g_loc])
+        f_w = self.R_w @ (hs.ship_force_b + aero.force_b) + np.array([0.0, 0.0, -s_props.mass_kg * g_eff])
         self.vel_w = self.vel_w + (f_w / max(s_props.mass_kg, 1.0)) * dt
         self.pos_w = self.pos_w + self.vel_w * dt
+
+        # Hard interstage non-penetration constraint (never sink back inside Booster dome)
+        sep_post = float(np.dot(self.pos_w - dome_w, b_up))
+        if sep_post < 0.0:
+            self.pos_w = self.pos_w - sep_post * b_up
+            if booster_vel is not None:
+                v_rel_n = float(np.dot(self.vel_w - booster_vel, b_up))
+                if v_rel_n < 0.0:
+                    self.vel_w = self.vel_w - v_rel_n * b_up
 
         I_vec = np.array([s_props.I_xy_kg_m2, s_props.I_xy_kg_m2, s_props.I_z_kg_m2], dtype=np.float64)
         alpha_b = np.clip(aero.torque_b / np.maximum(I_vec, 1.0), -0.8, 0.8)
@@ -183,7 +210,6 @@ class ShipStageController:
             )
             scn.ngeom += 1
 
-        # 3 SL Raptor 3 plumes + 3 wide RVac vacuum glows
         for k in range(3):
             a_sl = k * (2.0 * math.pi / 3.0)
             p_sl = self.pos_w + self.R_w @ np.array([

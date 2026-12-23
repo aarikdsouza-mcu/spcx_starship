@@ -39,7 +39,10 @@
     <material name="ship_ring_mat" rgba="0.18 0.19 0.21 1" specular="0.30" shininess="0.35" />
   </asset>
   <worldbody>
-    <geom name="ground_horizon" type="plane" pos="0 0 -1.500" size="1000000 1000000 1.0" material="ground_horizon_mat" contype="0" conaffinity="0" />
+    <geom name="hz_north" type="box" pos="0.000 510000.000 -2.000" size="20000.000 490000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+    <geom name="hz_south" type="box" pos="0.000 -510000.000 -2.000" size="20000.000 490000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+    <geom name="hz_east" type="box" pos="510000.000 0.000 -2.000" size="490000.000 1000000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+    <geom name="hz_west" type="box" pos="-510000.000 0.000 -2.000" size="490000.000 1000000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
     <light name="sun" directional="true" pos="220 260 360" dir="-0.45 -0.52 -0.73" diffuse="0.92 0.89 0.85" specular="0.40 0.40 0.39" castshadow="true" />
     <geom name="sat_overlay" type="plane" pos="0.000 0.000 0.000" xyaxes="1.000000 0.000000 0 -0.000000 1.000000 0" size="20000.000 20000.000 0.1" material="starbase_sat_mat" contype="0" conaffinity="0" />
     <light name="fill" directional="true" pos="-200 -220 180" dir="0.55 0.48 -0.68" diffuse="0.30 0.33 0.36" specular="0.0 0.0 0.0" castshadow="false" />
@@ -248,186 +251,181 @@
     <camera name="cam_catch_zone" pos="36.0000 48.0000 108.0000" xyaxes="-0.7840 0.6207 0.0000 0.0203 0.0256 0.9995" fovy="44" />
     <camera name="cam_pad_tele" pos="320.0000 480.0000 18.0000" xyaxes="-0.8321 0.5547 0.0000 0.0545 0.0818 0.9952" fovy="22" />
     <body name="ship" mocap="true" pos="0.0000 0.0000 120.7500">
-      <geom name="ship_aft_rim" type="cylinder" pos="0 0 2.15" size="4.54 0.35" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_aft_skirt" type="cylinder" fromto="0 0 2.10 0 0 5.20" size="4.50" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rsl_bell_0" type="cylinder" fromto="1.450 0.000 0.20 1.450 0.000 2.05" size="0.64" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_bell_0" type="cylinder" fromto="1.525 2.641 0.15 1.525 2.641 2.35" size="1.12" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_hoop_0" type="cylinder" pos="1.525 2.641 0.72" size="1.16 0.08" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rsl_bell_1" type="cylinder" fromto="-0.725 1.256 0.20 -0.725 1.256 2.05" size="0.64" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_bell_1" type="cylinder" fromto="-3.050 0.000 0.15 -3.050 0.000 2.35" size="1.12" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_hoop_1" type="cylinder" pos="-3.050 0.000 0.72" size="1.16 0.08" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rsl_bell_2" type="cylinder" fromto="-0.725 -1.256 0.20 -0.725 -1.256 2.05" size="0.64" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_bell_2" type="cylinder" fromto="1.525 -2.641 0.15 1.525 -2.641 2.35" size="1.12" material="ship_nozzle_mat" contype="0" conaffinity="0" />
-      <geom name="ship_rvac_hoop_2" type="cylinder" pos="1.525 -2.641 0.72" size="1.16 0.08" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_barrel" type="cylinder" fromto="0 0 2.10 0 0 35.60" size="4.50" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_seam_lox_bot" type="cylinder" pos="0 0 4.20" size="4.53 0.09" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_seam_dome_mid" type="cylinder" pos="0 0 20.60" size="4.53 0.09" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_seam_ch4_top" type="cylinder" pos="0 0 33.60" size="4.53 0.09" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_seam_nose_seam" type="cylinder" pos="0 0 35.60" size="4.53 0.09" material="ship_ring_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_00" type="cylinder" fromto="0 0 35.600 0 0 36.743" size="4.496" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_01" type="cylinder" fromto="0 0 36.743 0 0 37.886" size="4.469" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_02" type="cylinder" fromto="0 0 37.886 0 0 39.029" size="4.417" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_03" type="cylinder" fromto="0 0 39.029 0 0 40.171" size="4.340" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_04" type="cylinder" fromto="0 0 40.171 0 0 41.314" size="4.238" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_05" type="cylinder" fromto="0 0 41.314 0 0 42.457" size="4.109" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_06" type="cylinder" fromto="0 0 42.457 0 0 43.600" size="3.951" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_07" type="cylinder" fromto="0 0 43.600 0 0 44.743" size="3.760" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_08" type="cylinder" fromto="0 0 44.743 0 0 45.886" size="3.533" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_09" type="cylinder" fromto="0 0 45.886 0 0 47.029" size="3.261" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_10" type="cylinder" fromto="0 0 47.029 0 0 48.171" size="2.932" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_11" type="cylinder" fromto="0 0 48.171 0 0 49.314" size="2.524" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_12" type="cylinder" fromto="0 0 49.314 0 0 50.457" size="1.990" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_13" type="cylinder" fromto="0 0 50.457 0 0 51.600" size="1.169" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_nose_cap" type="ellipsoid" pos="0 0 51.35" size="1.15 1.15 0.78" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_00" type="box" pos="-0.628 -4.466 18.85" xyaxes="0.1392 0.9903 0 -0.9903 0.1392 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_01" type="box" pos="-1.863 -4.107 18.85" xyaxes="0.4131 0.9107 0 -0.9107 0.4131 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_02" type="box" pos="-2.947 -3.414 18.85" xyaxes="0.6534 0.7570 0 -0.7570 0.6534 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_03" type="box" pos="-3.791 -2.443 18.85" xyaxes="0.8406 0.5417 0 -0.5417 0.8406 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_04" type="box" pos="-4.327 -1.273 18.85" xyaxes="0.9593 0.2823 0 -0.2823 0.9593 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_05" type="box" pos="-4.510 0.000 18.85" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_06" type="box" pos="-4.327 1.273 18.85" xyaxes="0.9593 -0.2823 0 0.2823 0.9593 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_07" type="box" pos="-3.791 2.443 18.85" xyaxes="0.8406 -0.5417 0 0.5417 0.8406 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_08" type="box" pos="-2.947 3.414 18.85" xyaxes="0.6534 -0.7570 0 0.7570 0.6534 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_09" type="box" pos="-1.863 4.107 18.85" xyaxes="0.4131 -0.9107 0 0.9107 0.4131 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_bar_10" type="box" pos="-0.628 4.466 18.85" xyaxes="0.1392 -0.9903 0 0.9903 0.1392 0" size="0.06 0.68 16.70" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_0" type="box" pos="-1.093 -4.382 36.171" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_1" type="box" pos="-2.863 -3.493 36.171" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_2" type="box" pos="-4.082 -1.932 36.171" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_3" type="box" pos="-4.516 0.000 36.171" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_4" type="box" pos="-4.082 1.932 36.171" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_5" type="box" pos="-2.863 3.493 36.171" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_00_6" type="box" pos="-1.093 4.382 36.171" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 1.084 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_0" type="box" pos="-1.086 -4.356 37.314" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_1" type="box" pos="-2.845 -3.472 37.314" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_2" type="box" pos="-4.057 -1.921 37.314" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_3" type="box" pos="-4.489 0.000 37.314" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_4" type="box" pos="-4.057 1.921 37.314" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_5" type="box" pos="-2.845 3.472 37.314" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_01_6" type="box" pos="-1.086 4.356 37.314" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 1.077 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_0" type="box" pos="-1.073 -4.305 38.457" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_1" type="box" pos="-2.812 -3.432 38.457" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_2" type="box" pos="-4.010 -1.898 38.457" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_3" type="box" pos="-4.437 0.000 38.457" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_4" type="box" pos="-4.010 1.898 38.457" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_5" type="box" pos="-2.812 3.432 38.457" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_02_6" type="box" pos="-1.073 4.305 38.457" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 1.065 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_0" type="box" pos="-1.055 -4.230 39.600" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_1" type="box" pos="-2.763 -3.372 39.600" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_2" type="box" pos="-3.940 -1.865 39.600" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_3" type="box" pos="-4.359 0.000 39.600" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_4" type="box" pos="-3.940 1.865 39.600" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_5" type="box" pos="-2.763 3.372 39.600" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_03_6" type="box" pos="-1.055 4.230 39.600" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 1.046 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_0" type="box" pos="-1.030 -4.130 40.743" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_1" type="box" pos="-2.698 -3.292 40.743" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_2" type="box" pos="-3.847 -1.821 40.743" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_3" type="box" pos="-4.257 0.000 40.743" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_4" type="box" pos="-3.847 1.821 40.743" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_5" type="box" pos="-2.698 3.292 40.743" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_04_6" type="box" pos="-1.030 4.130 40.743" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 1.022 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_0" type="box" pos="-0.998 -4.004 41.886" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_1" type="box" pos="-2.616 -3.192 41.886" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_2" type="box" pos="-3.730 -1.766 41.886" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_3" type="box" pos="-4.127 0.000 41.886" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_4" type="box" pos="-3.730 1.766 41.886" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_5" type="box" pos="-2.616 3.192 41.886" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_05_6" type="box" pos="-0.998 4.004 41.886" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.990 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_0" type="box" pos="-0.960 -3.850 43.029" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_1" type="box" pos="-2.515 -3.069 43.029" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_2" type="box" pos="-3.587 -1.698 43.029" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_3" type="box" pos="-3.968 0.000 43.029" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_4" type="box" pos="-3.587 1.698 43.029" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_5" type="box" pos="-2.515 3.069 43.029" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_06_6" type="box" pos="-0.960 3.850 43.029" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.952 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_0" type="box" pos="-0.914 -3.665 44.171" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_1" type="box" pos="-2.394 -2.922 44.171" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_2" type="box" pos="-3.414 -1.616 44.171" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_3" type="box" pos="-3.777 0.000 44.171" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_4" type="box" pos="-3.414 1.616 44.171" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_5" type="box" pos="-2.394 2.922 44.171" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_07_6" type="box" pos="-0.914 3.665 44.171" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.907 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_0" type="box" pos="-0.858 -3.443 45.314" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_1" type="box" pos="-2.249 -2.745 45.314" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_2" type="box" pos="-3.207 -1.518 45.314" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_3" type="box" pos="-3.549 0.000 45.314" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_4" type="box" pos="-3.207 1.518 45.314" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_5" type="box" pos="-2.249 2.745 45.314" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_08_6" type="box" pos="-0.858 3.443 45.314" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.852 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_0" type="box" pos="-0.792 -3.178 46.457" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_1" type="box" pos="-2.076 -2.533 46.457" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_2" type="box" pos="-2.960 -1.401 46.457" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_3" type="box" pos="-3.275 0.000 46.457" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_4" type="box" pos="-2.960 1.401 46.457" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_5" type="box" pos="-2.076 2.533 46.457" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_09_6" type="box" pos="-0.792 3.178 46.457" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.786 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_0" type="box" pos="-0.712 -2.857 47.600" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_1" type="box" pos="-1.866 -2.278 47.600" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_2" type="box" pos="-2.661 -1.260 47.600" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_3" type="box" pos="-2.945 0.000 47.600" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_4" type="box" pos="-2.661 1.260 47.600" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_5" type="box" pos="-1.866 2.278 47.600" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_10_6" type="box" pos="-0.712 2.857 47.600" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.707 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_0" type="box" pos="-0.613 -2.460 48.743" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_1" type="box" pos="-1.607 -1.961 48.743" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_2" type="box" pos="-2.291 -1.085 48.743" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_3" type="box" pos="-2.535 0.000 48.743" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_4" type="box" pos="-2.291 1.085 48.743" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_5" type="box" pos="-1.607 1.961 48.743" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_11_6" type="box" pos="-0.613 2.460 48.743" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.608 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_0" type="box" pos="-0.484 -1.939 49.886" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_1" type="box" pos="-1.267 -1.546 49.886" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_2" type="box" pos="-1.807 -0.855 49.886" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_3" type="box" pos="-1.999 0.000 49.886" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_4" type="box" pos="-1.807 0.855 49.886" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_5" type="box" pos="-1.267 1.546 49.886" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_12_6" type="box" pos="-0.484 1.939 49.886" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.480 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_0" type="box" pos="-0.284 -1.139 51.029" xyaxes="0.2419 0.9703 0 -0.9703 0.2419 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_1" type="box" pos="-0.744 -0.908 51.029" xyaxes="0.6338 0.7735 0 -0.7735 0.6338 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_2" type="box" pos="-1.061 -0.502 51.029" xyaxes="0.9038 0.4279 0 -0.4279 0.9038 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_3" type="box" pos="-1.174 0.000 51.029" xyaxes="1.0000 -0.0000 0 0.0000 1.0000 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_4" type="box" pos="-1.061 0.502 51.029" xyaxes="0.9038 -0.4279 0 0.4279 0.9038 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_5" type="box" pos="-0.744 0.908 51.029" xyaxes="0.6338 -0.7735 0 0.7735 0.6338 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_tps_n_13_6" type="box" pos="-0.284 1.139 51.029" xyaxes="0.2419 -0.9703 0 0.9703 0.2419 0" size="0.06 0.282 0.640" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_hinge_left" type="capsule" fromto="-0.20 4.480 2.30 -0.20 4.480 15.10" size="0.34" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_hinge_left" type="capsule" fromto="-0.20 3.850 39.00 -0.20 2.250 47.00" size="0.28" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_left_0" type="box" pos="-0.15 6.669 3.660" size="0.22 2.219 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_left_0" type="box" pos="0.12 6.669 3.660" size="0.10 2.175 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_left_1" type="box" pos="-0.15 6.508 6.180" size="0.22 2.058 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_left_1" type="box" pos="0.12 6.508 6.180" size="0.10 2.017 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_left_2" type="box" pos="-0.15 6.348 8.700" size="0.22 1.897 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_left_2" type="box" pos="0.12 6.348 8.700" size="0.10 1.860 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_left_3" type="box" pos="-0.15 6.187 11.220" size="0.22 1.736 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_left_3" type="box" pos="0.12 6.187 11.220" size="0.10 1.702 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_left_4" type="box" pos="-0.15 6.026 13.740" size="0.22 1.575 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_left_4" type="box" pos="0.12 6.026 13.740" size="0.10 1.544 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_left_0" type="box" pos="-0.15 5.585 39.975" size="0.18 1.379 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_left_0" type="box" pos="0.08 5.585 39.975" size="0.08 1.324 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_left_1" type="box" pos="-0.15 5.198 41.925" size="0.18 1.187 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_left_1" type="box" pos="0.08 5.198 41.925" size="0.08 1.140 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_left_2" type="box" pos="-0.15 4.727 43.875" size="0.18 0.996 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_left_2" type="box" pos="0.08 4.727 43.875" size="0.08 0.956 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_left_3" type="box" pos="-0.15 4.151 45.825" size="0.18 0.804 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_left_3" type="box" pos="0.08 4.151 45.825" size="0.08 0.772 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_hinge_right" type="capsule" fromto="-0.20 -4.480 2.30 -0.20 -4.480 15.10" size="0.34" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_hinge_right" type="capsule" fromto="-0.20 -3.850 39.00 -0.20 -2.250 47.00" size="0.28" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_right_0" type="box" pos="-0.15 -6.669 3.660" size="0.22 2.219 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_right_0" type="box" pos="0.12 -6.669 3.660" size="0.10 2.175 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_right_1" type="box" pos="-0.15 -6.508 6.180" size="0.22 2.058 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_right_1" type="box" pos="0.12 -6.508 6.180" size="0.10 2.017 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_right_2" type="box" pos="-0.15 -6.348 8.700" size="0.22 1.897 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_right_2" type="box" pos="0.12 -6.348 8.700" size="0.10 1.860 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_right_3" type="box" pos="-0.15 -6.187 11.220" size="0.22 1.736 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_right_3" type="box" pos="0.12 -6.187 11.220" size="0.10 1.702 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_right_4" type="box" pos="-0.15 -6.026 13.740" size="0.22 1.575 1.32" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_aft_bk_right_4" type="box" pos="0.12 -6.026 13.740" size="0.10 1.544 1.30" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_right_0" type="box" pos="-0.15 -5.585 39.975" size="0.18 1.379 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_right_0" type="box" pos="0.08 -5.585 39.975" size="0.08 1.324 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_right_1" type="box" pos="-0.15 -5.198 41.925" size="0.18 1.187 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_right_1" type="box" pos="0.08 -5.198 41.925" size="0.08 1.140 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_right_2" type="box" pos="-0.15 -4.727 43.875" size="0.18 0.996 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_right_2" type="box" pos="0.08 -4.727 43.875" size="0.08 0.956 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_right_3" type="box" pos="-0.15 -4.151 45.825" size="0.18 0.804 1.05" material="ship_tps_mat" contype="0" conaffinity="0" />
-      <geom name="ship_flap_fwd_bk_right_3" type="box" pos="0.08 -4.151 45.825" size="0.08 0.772 1.02" material="ship_steel_mat" contype="0" conaffinity="0" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_skirt_ring" type="cylinder" pos="0 0 2.70" size="4.48 1.45" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_heat_puck" type="cylinder" pos="0 0 1.45" size="4.32 0.28" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_0_power" type="cylinder" pos="1.450 0.000 1.25" size="0.38 0.35" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_0_bell" type="cylinder" pos="1.450 0.000 0.58" size="0.66 0.58" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_0_lip" type="cylinder" pos="1.450 0.000 0.04" size="0.69 0.05" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_1_power" type="cylinder" pos="-0.725 1.256 1.25" size="0.38 0.35" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_1_bell" type="cylinder" pos="-0.725 1.256 0.58" size="0.66 0.58" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_1_lip" type="cylinder" pos="-0.725 1.256 0.04" size="0.69 0.05" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_2_power" type="cylinder" pos="-0.725 -1.256 1.25" size="0.38 0.35" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_2_bell" type="cylinder" pos="-0.725 -1.256 0.58" size="0.66 0.58" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_sl_2_lip" type="cylinder" pos="-0.725 -1.256 0.04" size="0.69 0.05" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_0_neck" type="cylinder" pos="1.525 2.641 1.38" size="0.62 0.28" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_0_upper" type="cylinder" pos="1.525 2.641 0.90" size="0.98 0.32" rgba="0.44 0.46 0.52 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_0_bell" type="cylinder" pos="1.525 2.641 0.38" size="1.18 0.34" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_0_lip" type="cylinder" pos="1.525 2.641 0.06" size="1.20 0.06" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_1_neck" type="cylinder" pos="-3.050 0.000 1.38" size="0.62 0.28" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_1_upper" type="cylinder" pos="-3.050 0.000 0.90" size="0.98 0.32" rgba="0.44 0.46 0.52 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_1_bell" type="cylinder" pos="-3.050 0.000 0.38" size="1.18 0.34" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_1_lip" type="cylinder" pos="-3.050 0.000 0.06" size="1.20 0.06" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_2_neck" type="cylinder" pos="1.525 -2.641 1.38" size="0.62 0.28" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_2_upper" type="cylinder" pos="1.525 -2.641 0.90" size="0.98 0.32" rgba="0.44 0.46 0.52 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_2_bell" type="cylinder" pos="1.525 -2.641 0.38" size="1.18 0.34" rgba="0.34 0.36 0.40 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_rvac_2_lip" type="cylinder" pos="1.525 -2.641 0.06" size="1.20 0.06" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_barrel_lower" type="cylinder" pos="0 0 2.15" size="4.50 2.15" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_barrel_lox" type="cylinder" pos="0 0 12.20" size="4.50 8.00" rgba="0.86 0.90 0.94 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_barrel_common" type="cylinder" pos="0 0 20.40" size="4.52 0.22" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_barrel_ch4" type="cylinder" pos="0 0 27.10" size="4.50 6.50" rgba="0.86 0.90 0.94 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_barrel_payload" type="cylinder" pos="0 0 34.60" size="4.50 1.00" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_4.2" type="cylinder" pos="0 0 4.20" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_8.2" type="cylinder" pos="0 0 8.20" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_12.2" type="cylinder" pos="0 0 12.20" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_16.2" type="cylinder" pos="0 0 16.20" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_24.0" type="cylinder" pos="0 0 24.00" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_28.0" type="cylinder" pos="0 0 28.00" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_32.0" type="cylinder" pos="0 0 32.00" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_weld_35.6" type="cylinder" pos="0 0 35.60" size="4.515 0.045" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r00" type="cylinder" pos="0 0 35.895" size="4.497 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r01" type="cylinder" pos="0 0 36.484" size="4.488 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r02" type="cylinder" pos="0 0 37.073" size="4.470 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r03" type="cylinder" pos="0 0 37.663" size="4.444 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r04" type="cylinder" pos="0 0 38.252" size="4.411 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r05" type="cylinder" pos="0 0 38.841" size="4.371 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r06" type="cylinder" pos="0 0 39.430" size="4.324 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r07" type="cylinder" pos="0 0 40.020" size="4.270 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r08" type="cylinder" pos="0 0 40.609" size="4.209 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r09" type="cylinder" pos="0 0 41.198" size="4.141 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r10" type="cylinder" pos="0 0 41.788" size="4.065 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r11" type="cylinder" pos="0 0 42.377" size="3.982 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r12" type="cylinder" pos="0 0 42.966" size="3.891 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r13" type="cylinder" pos="0 0 43.555" size="3.791 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r14" type="cylinder" pos="0 0 44.145" size="3.683 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r15" type="cylinder" pos="0 0 44.734" size="3.566 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r16" type="cylinder" pos="0 0 45.323" size="3.438 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r17" type="cylinder" pos="0 0 45.913" size="3.300 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r18" type="cylinder" pos="0 0 46.502" size="3.150 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r19" type="cylinder" pos="0 0 47.091" size="2.988 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r20" type="cylinder" pos="0 0 47.680" size="2.810 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r21" type="cylinder" pos="0 0 48.270" size="2.615 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r22" type="cylinder" pos="0 0 48.859" size="2.400 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r23" type="cylinder" pos="0 0 49.448" size="2.160 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r24" type="cylinder" pos="0 0 50.038" size="1.887 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r25" type="cylinder" pos="0 0 50.627" size="1.568 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r26" type="cylinder" pos="0 0 51.216" size="1.171 0.312" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_r27" type="cylinder" pos="0 0 51.805" size="0.474 0.312" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_nose_cap" type="ellipsoid" pos="0 0 51.85" size="0.52 0.52 0.35" rgba="0.78 0.80 0.84 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_0" type="box" pos="-0.159 4.542 18.90" euler="0 0 1.6057" size="0.065 0.80 16.70" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_0" type="box" pos="-0.158 4.518 36.779" euler="0 -0.0303 1.6057" size="0.065 0.804 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_1" type="box" pos="-0.153 4.387 39.136" euler="0 -0.0795 1.6057" size="0.065 0.780 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_2" type="box" pos="-0.145 4.142 41.493" euler="0 -0.1279 1.6057" size="0.065 0.737 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_3" type="box" pos="-0.132 3.777 43.850" euler="0 -0.1817 1.6057" size="0.065 0.672 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_4" type="box" pos="-0.114 3.266 46.207" euler="0 -0.2492 1.6057" size="0.065 0.581 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_5" type="box" pos="-0.089 2.552 48.564" euler="0 -0.3510 1.6057" size="0.065 0.454 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_0_6" type="box" pos="-0.050 1.434 50.921" euler="0 -0.6097 1.6057" size="0.065 0.255 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_1" type="box" pos="-1.849 4.152 18.90" euler="0 0 1.9897" size="0.065 0.80 16.70" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_0" type="box" pos="-1.839 4.130 36.779" euler="0 -0.0303 1.9897" size="0.065 0.804 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_1" type="box" pos="-1.785 4.010 39.136" euler="0 -0.0795 1.9897" size="0.065 0.780 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_2" type="box" pos="-1.686 3.787 41.493" euler="0 -0.1279 1.9897" size="0.065 0.737 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_3" type="box" pos="-1.537 3.453 43.850" euler="0 -0.1817 1.9897" size="0.065 0.672 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_4" type="box" pos="-1.329 2.986 46.207" euler="0 -0.2492 1.9897" size="0.065 0.581 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_5" type="box" pos="-1.039 2.333 48.564" euler="0 -0.3510 1.9897" size="0.065 0.454 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_1_6" type="box" pos="-0.584 1.311 50.921" euler="0 -0.6097 1.9897" size="0.065 0.255 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_2" type="box" pos="-3.269 3.157 18.90" euler="0 0 2.3736" size="0.065 0.80 16.70" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_0" type="box" pos="-3.252 3.140 36.779" euler="0 -0.0303 2.3736" size="0.065 0.804 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_1" type="box" pos="-3.158 3.049 39.136" euler="0 -0.0795 2.3736" size="0.065 0.780 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_2" type="box" pos="-2.982 2.879 41.493" euler="0 -0.1279 2.3736" size="0.065 0.737 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_3" type="box" pos="-2.719 2.625 43.850" euler="0 -0.1817 2.3736" size="0.065 0.672 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_4" type="box" pos="-2.351 2.270 46.207" euler="0 -0.2492 2.3736" size="0.065 0.581 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_5" type="box" pos="-1.837 1.774 48.564" euler="0 -0.3510 2.3736" size="0.065 0.454 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_2_6" type="box" pos="-1.032 0.997 50.921" euler="0 -0.6097 2.3736" size="0.065 0.255 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_3" type="box" pos="-4.214 1.703 18.90" euler="0 0 2.7576" size="0.065 0.80 16.70" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_0" type="box" pos="-4.191 1.693 36.779" euler="0 -0.0303 2.7576" size="0.065 0.804 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_1" type="box" pos="-4.070 1.644 39.136" euler="0 -0.0795 2.7576" size="0.065 0.780 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_2" type="box" pos="-3.843 1.553 41.493" euler="0 -0.1279 2.7576" size="0.065 0.737 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_3" type="box" pos="-3.504 1.416 43.850" euler="0 -0.1817 2.7576" size="0.065 0.672 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_4" type="box" pos="-3.030 1.224 46.207" euler="0 -0.2492 2.7576" size="0.065 0.581 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_5" type="box" pos="-2.367 0.956 48.564" euler="0 -0.3510 2.7576" size="0.065 0.454 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_3_6" type="box" pos="-1.330 0.538 50.921" euler="0 -0.6097 2.7576" size="0.065 0.255 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_4" type="box" pos="-4.545 0.000 18.90" euler="0 0 3.1416" size="0.065 0.80 16.70" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_0" type="box" pos="-4.521 0.000 36.779" euler="0 -0.0303 3.1416" size="0.065 0.804 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_1" type="box" pos="-4.390 0.000 39.136" euler="0 -0.0795 3.1416" size="0.065 0.780 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_2" type="box" pos="-4.145 0.000 41.493" euler="0 -0.1279 3.1416" size="0.065 0.737 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_3" type="box" pos="-3.779 0.000 43.850" euler="0 -0.1817 3.1416" size="0.065 0.672 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_4" type="box" pos="-3.268 0.000 46.207" euler="0 -0.2492 3.1416" size="0.065 0.581 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_5" type="box" pos="-2.553 0.000 48.564" euler="0 -0.3510 3.1416" size="0.065 0.454 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_4_6" type="box" pos="-1.435 0.000 50.921" euler="0 -0.6097 3.1416" size="0.065 0.255 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_5" type="box" pos="-4.214 -1.703 18.90" euler="0 0 3.5256" size="0.065 0.80 16.70" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_0" type="box" pos="-4.191 -1.693 36.779" euler="0 -0.0303 3.5256" size="0.065 0.804 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_1" type="box" pos="-4.070 -1.644 39.136" euler="0 -0.0795 3.5256" size="0.065 0.780 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_2" type="box" pos="-3.843 -1.553 41.493" euler="0 -0.1279 3.5256" size="0.065 0.737 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_3" type="box" pos="-3.504 -1.416 43.850" euler="0 -0.1817 3.5256" size="0.065 0.672 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_4" type="box" pos="-3.030 -1.224 46.207" euler="0 -0.2492 3.5256" size="0.065 0.581 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_5" type="box" pos="-2.367 -0.956 48.564" euler="0 -0.3510 3.5256" size="0.065 0.454 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_5_6" type="box" pos="-1.330 -0.538 50.921" euler="0 -0.6097 3.5256" size="0.065 0.255 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_6" type="box" pos="-3.269 -3.157 18.90" euler="0 0 3.9095" size="0.065 0.80 16.70" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_0" type="box" pos="-3.252 -3.140 36.779" euler="0 -0.0303 3.9095" size="0.065 0.804 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_1" type="box" pos="-3.158 -3.049 39.136" euler="0 -0.0795 3.9095" size="0.065 0.780 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_2" type="box" pos="-2.982 -2.879 41.493" euler="0 -0.1279 3.9095" size="0.065 0.737 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_3" type="box" pos="-2.719 -2.625 43.850" euler="0 -0.1817 3.9095" size="0.065 0.672 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_4" type="box" pos="-2.351 -2.270 46.207" euler="0 -0.2492 3.9095" size="0.065 0.581 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_5" type="box" pos="-1.837 -1.774 48.564" euler="0 -0.3510 3.9095" size="0.065 0.454 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_6_6" type="box" pos="-1.032 -0.997 50.921" euler="0 -0.6097 3.9095" size="0.065 0.255 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_7" type="box" pos="-1.849 -4.152 18.90" euler="0 0 4.2935" size="0.065 0.80 16.70" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_0" type="box" pos="-1.839 -4.130 36.779" euler="0 -0.0303 4.2935" size="0.065 0.804 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_1" type="box" pos="-1.785 -4.010 39.136" euler="0 -0.0795 4.2935" size="0.065 0.780 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_2" type="box" pos="-1.686 -3.787 41.493" euler="0 -0.1279 4.2935" size="0.065 0.737 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_3" type="box" pos="-1.537 -3.453 43.850" euler="0 -0.1817 4.2935" size="0.065 0.672 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_4" type="box" pos="-1.329 -2.986 46.207" euler="0 -0.2492 4.2935" size="0.065 0.581 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_5" type="box" pos="-1.039 -2.333 48.564" euler="0 -0.3510 4.2935" size="0.065 0.454 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_7_6" type="box" pos="-0.584 -1.311 50.921" euler="0 -0.6097 4.2935" size="0.065 0.255 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_barrel_8" type="box" pos="-0.159 -4.542 18.90" euler="0 0 4.6775" size="0.065 0.80 16.70" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_0" type="box" pos="-0.158 -4.518 36.779" euler="0 -0.0303 4.6775" size="0.065 0.804 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_1" type="box" pos="-0.153 -4.387 39.136" euler="0 -0.0795 4.6775" size="0.065 0.780 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_2" type="box" pos="-0.145 -4.142 41.493" euler="0 -0.1279 4.6775" size="0.065 0.737 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_3" type="box" pos="-0.132 -3.777 43.850" euler="0 -0.1817 4.6775" size="0.065 0.672 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_4" type="box" pos="-0.114 -3.266 46.207" euler="0 -0.2492 4.6775" size="0.065 0.581 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_5" type="box" pos="-0.089 -2.552 48.564" euler="0 -0.3510 4.6775" size="0.065 0.454 1.320" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nose_8_6" type="box" pos="-0.050 -1.434 50.921" euler="0 -0.6097 4.6775" size="0.065 0.255 1.320" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_tps_nosecap" type="ellipsoid" pos="-0.12 0 51.80" size="0.54 0.54 0.42" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_raceway_port" type="box" pos="4.48 1.15 19.50" size="0.16 0.24 14.50" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_catch_pin_port" type="cylinder" pos="0.35 4.78 31.20" euler="1.5708 0 0" size="0.22 0.34" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_raceway_stbd" type="box" pos="4.48 -1.15 19.50" size="0.16 0.24 14.50" rgba="0.52 0.54 0.58 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_catch_pin_stbd" type="cylinder" pos="0.35 -4.78 31.20" euler="1.5708 0 0" size="0.22 0.34" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_pez_door" type="box" pos="4.47 0.0 34.90" size="0.10 1.45 0.90" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_pez_inner" type="box" pos="4.52 0.0 34.90" size="0.06 1.28 0.72" rgba="0.06 0.06 0.08 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_qd_panel" type="box" pos="4.46 0.0 5.80" size="0.18 0.85 1.10" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_hinge_L" type="capsule" pos="-0.35 3.15 42.80" euler="0 0.29 0" size="0.28 3.60" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_ss_L" type="box" pos="-0.20 4.75 42.80" euler="0.0 0.0 -0.100" size="0.14 2.05 3.30" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_tps_L" type="box" pos="-0.36 4.75 42.80" euler="0.0 0.0 -0.100" size="0.09 2.05 3.30" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_tip_L" type="box" pos="-0.28 6.50 41.60" euler="0.420 0 0" size="0.18 0.55 2.40" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_hinge_L" type="capsule" pos="-0.35 4.55 8.20" size="0.34 5.20" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_ss_L" type="box" pos="-0.20 6.10 8.20" size="0.18 2.45 4.85" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_tps_L" type="box" pos="-0.39 6.10 8.20" size="0.10 2.45 4.85" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_sweep_L" type="box" pos="-0.29 7.50 6.60" euler="0.350 0 0" size="0.18 1.15 3.60" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_hinge_R" type="capsule" pos="-0.35 -3.15 42.80" euler="0 0.29 0" size="0.28 3.60" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_ss_R" type="box" pos="-0.20 -4.75 42.80" euler="0.0 0.0 0.100" size="0.14 2.05 3.30" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_tps_R" type="box" pos="-0.36 -4.75 42.80" euler="0.0 0.0 0.100" size="0.09 2.05 3.30" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_fwd_flap_tip_R" type="box" pos="-0.28 -6.50 41.60" euler="-0.420 0 0" size="0.18 0.55 2.40" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_hinge_R" type="capsule" pos="-0.35 -4.55 8.20" size="0.34 5.20" rgba="0.17 0.18 0.21 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_ss_R" type="box" pos="-0.20 -6.10 8.20" size="0.18 2.45 4.85" rgba="0.68 0.70 0.74 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_tps_R" type="box" pos="-0.39 -6.10 8.20" size="0.10 2.45 4.85" rgba="0.068 0.070 0.076 1" />
+      <geom contype="0" conaffinity="0" group="1" name="ship_aft_flap_sweep_R" type="box" pos="-0.29 -7.50 6.60" euler="-0.350 0 0" size="0.18 1.15 3.60" rgba="0.092 0.096 0.104 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_aft_0" type="box" pos="3.224 3.224 6.20" euler="0 0 0.7854" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_aft_1" type="box" pos="-3.224 3.224 6.20" euler="0 0 2.3562" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_aft_2" type="box" pos="-3.224 -3.224 6.20" euler="0 0 3.9270" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_aft_3" type="box" pos="3.224 -3.224 6.20" euler="0 0 5.4978" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_fwd_0" type="box" pos="3.224 3.224 36.20" euler="0 0 0.7854" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_fwd_1" type="box" pos="-3.224 3.224 36.20" euler="0 0 2.3562" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_fwd_2" type="box" pos="-3.224 -3.224 36.20" euler="0 0 3.9270" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_ship_fwd_3" type="box" pos="3.224 -3.224 36.20" euler="0 0 5.4978" size="0.16 0.24 0.38" rgba="0.58 0.60 0.66 1" />
+      <camera name="cam_ship_skirt_hs_ring" pos="5.200 -3.000 2.200" xyaxes="0.499722 0.866186 -0.000000 -0.467598 0.269768 0.841770" fovy="64.0" />
+      <camera name="cam_ship_flap_to_ring" pos="6.800 -5.800 12.500" xyaxes="0.648947 0.760834 -0.000000 -0.643262 0.548665 0.534024" fovy="60.0" />
+      <camera name="cam_ship_rvac_bay" pos="3.600 -2.100 -0.900" xyaxes="0.503871 0.863779 -0.000000 0.342481 -0.199780 0.918039" fovy="72.0" />
+      <camera name="cam_ship_tps_belly" pos="-16.000 -12.000 24.000" xyaxes="0.600000 -0.800000 0.000000 -0.000000 0.000000 1.000000" fovy="58.0" />
+      <camera name="cam_ship_pez_horizon" pos="6.200 -1.200 36.200" xyaxes="0.403258 -0.915086 0.000000 0.491037 0.216389 0.843836" fovy="66.0" />
+      <camera name="cam_ship_nose_nadir" pos="5.800 -3.600 48.000" xyaxes="0.000000 -0.997199 -0.074790 0.992819 0.008947 -0.119295" fovy="64.0" />
     </body>
     <camera name="cam_hero_stack" pos="195.00 -220.00 82.00" xyaxes="0.748347 0.663308 0.000000 0.059439 -0.067059 0.995977" fovy="45" />
     <camera name="cam_pad_low" pos="98.00 -140.00 14.00" xyaxes="0.819232 0.573462 0.000000 0.281864 -0.402663 0.870870" fovy="52" />
@@ -436,6 +434,7 @@
     <camera name="cam_aft_engines_pad" pos="24.00 -22.00 42.45" xyaxes="0.675725 0.737154 0.000000 0.216436 -0.198400 0.955925" fovy="45" />
     <camera name="cam_overview_pad2" pos="340.00 -420.00 260.00" xyaxes="0.777245 0.629198 0.000000 -0.229797 0.283867 0.930920" fovy="46" />
     <camera name="cam_sat_align" pos="0.00 0.00 18000.00" xyaxes="1 0 0 0 1 0" fovy="60" />
+    <camera name="cam_hs_ring_pad" pos="34.000 -38.000 118.200" xyaxes="0.745241 0.666795 -0.000000 0.011767 -0.013152 0.999844" fovy="48.0" />
   </worldbody>
   <include file="tower_pad2.xml" />
   <include file="booster_v3.xml" />

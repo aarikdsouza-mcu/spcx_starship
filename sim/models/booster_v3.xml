@@ -393,6 +393,16 @@
       <camera name="cam_aft_engines" pos="12.8000 -3.2000 0.8000" xyaxes="0.2425 0.9701 -0.0000 0.1024 -0.0256 0.9944" fovy="34" />
       <camera name="cam_catch_fin_l" pos="-3.5000 10.2000 65.5000" xyaxes="-0.7826 -0.6225 0.0000 0.3609 -0.4537 0.8148" fovy="62" />
       <camera name="cam_rudder_fin" pos="10.8000 2.5000 65.0000" xyaxes="-0.3451 0.9386 0.0000 -0.8634 -0.3174 0.3921" fovy="64" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_pod_0" type="box" pos="3.239 3.239 66.50" euler="0 0 0.7854" size="0.18 0.28 0.48" rgba="0.56 0.58 0.64 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_noz_0" type="cylinder" pos="3.366 3.366 66.50" euler="0 1.5708 0.7854" size="0.11 0.09" rgba="0.14 0.15 0.18 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_pod_1" type="box" pos="-3.239 3.239 66.50" euler="0 0 2.3562" size="0.18 0.28 0.48" rgba="0.56 0.58 0.64 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_noz_1" type="cylinder" pos="-3.366 3.366 66.50" euler="0 1.5708 2.3562" size="0.11 0.09" rgba="0.14 0.15 0.18 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_pod_2" type="box" pos="-3.239 -3.239 66.50" euler="0 0 3.9270" size="0.18 0.28 0.48" rgba="0.56 0.58 0.64 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_noz_2" type="cylinder" pos="-3.366 -3.366 66.50" euler="0 1.5708 3.9270" size="0.11 0.09" rgba="0.14 0.15 0.18 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_pod_3" type="box" pos="3.239 -3.239 66.50" euler="0 0 5.4978" size="0.18 0.28 0.48" rgba="0.56 0.58 0.64 1" />
+      <geom contype="0" conaffinity="0" group="1" name="rcs_cg_booster_noz_3" type="cylinder" pos="3.366 -3.366 66.50" euler="0 1.5708 5.4978" size="0.11 0.09" rgba="0.14 0.15 0.18 1" />
+      <camera name="cam_hs_booster_up" pos="3.700 -2.100 68.300" xyaxes="0.493606 0.869686 -0.000000 0.618229 -0.350887 0.703328" fovy="74.0" />
+      <camera name="cam_hs_ring_edge" pos="8.800 -5.000 70.650" xyaxes="0.494009 0.869457 -0.000000 0.000000 0.000000 1.000000" fovy="62.0" />
     </body>
   </worldbody>
 </mujoco>

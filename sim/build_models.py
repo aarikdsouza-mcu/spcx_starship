@@ -1569,14 +1569,41 @@ def _sat_patch_world_root(root):
         rgba=f"{lr:.3f} {lg:.3f} {lb:.3f} 1",
         specular="0.01", shininess="0.02", reflectance="0.0",
     )
-    hz_el = _v3_ET.Element(
-        "geom", name="ground_horizon", type="plane",
-        pos="0 0 -1.500",
-        size=f"{HORIZON_HALF_M:.0f} {HORIZON_HALF_M:.0f} 1.0",
-        material="ground_horizon_mat",
-        contype="0", conaffinity="0",
-    )
-    wb.insert(0, hz_el)
+    for _hn in ("hz_west", "hz_east", "hz_south", "hz_north"):
+        for _el in list(wb):
+            if _el.attrib.get("name") == _hn:
+                wb.remove(_el)
+    _sat_el = wb.find("./geom[@name='sat_overlay']")
+    if _sat_el is not None:
+        _sp = [float(_v) for _v in _sat_el.attrib.get("pos", "0 0 0").split()]
+        _ss = [float(_v) for _v in _sat_el.attrib.get("size", "20000 20000 0.1").split()]
+        _cx, _cy, _hx, _hy = _sp[0], _sp[1], _ss[0], _ss[1]
+        _H = float(HORIZON_HALF_M)
+        _x0, _x1 = _cx - _hx, _cx + _hx
+        _y0, _y1 = _cy - _hy, _cy + _hy
+        _slabs = [
+            ("hz_west",  0.5 * (-_H + _x0), 0.0,              0.5 * (_x0 + _H), _H),
+            ("hz_east",  0.5 * (_x1 + _H),  0.0,              0.5 * (_H - _x1), _H),
+            ("hz_south", _cx,               0.5 * (-_H + _y0), _hx,              0.5 * (_y0 + _H)),
+            ("hz_north", _cx,               0.5 * (_y1 + _H),  _hx,              0.5 * (_H - _y1)),
+        ]
+        for _sn, _px, _py, _shx, _shy in _slabs:
+            if _shx > 0.0 and _shy > 0.0:
+                wb.insert(0, _v3_ET.Element(
+                    "geom", name=_sn, type="box",
+                    pos=f"{_px:.3f} {_py:.3f} -2.000",
+                    size=f"{_shx:.3f} {_shy:.3f} 2.000",
+                    material="ground_horizon_mat",
+                    contype="0", conaffinity="0",
+                ))
+    else:
+        wb.insert(0, _v3_ET.Element(
+            "geom", name="ground_horizon", type="plane",
+            pos="0 0 0.000",
+            size=f"{HORIZON_HALF_M:.0f} {HORIZON_HALF_M:.0f} 1.0",
+            material="ground_horizon_mat",
+            contype="0", conaffinity="0",
+        ))
 
     # 2. Add visible Block 3 Ship stacked flush on Booster
     bx, by, bz, top_z = _v3_booster_mount_z(wb)
