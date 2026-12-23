@@ -1,0 +1,308 @@
+=== tower_pad2.xml TAIL (last 45 of 206 lines) ===
+          <geom name="arm_left_top_chord" type="capsule" fromto="1.2000 1.0500 -0.4500 30.8000 1.0500 -0.4500" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_bot_chord" type="capsule" fromto="1.2000 3.5500 -6.3000 30.8000 3.5500 -3.5000" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_back_chord" type="capsule" fromto="1.2000 3.5500 -0.4500 30.8000 3.5500 -0.4500" size="0.31" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_0" type="capsule" fromto="1.2000 3.5500 -6.3000 1.2000 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_0" type="capsule" fromto="1.2000 3.5500 -6.3000 7.1200 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_1" type="capsule" fromto="7.1200 3.5500 -5.7400 7.1200 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_1" type="capsule" fromto="7.1200 3.5500 -5.7400 13.0400 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_2" type="capsule" fromto="13.0400 3.5500 -5.1800 13.0400 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_2" type="capsule" fromto="13.0400 3.5500 -5.1800 18.9600 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_3" type="capsule" fromto="18.9600 3.5500 -4.6200 18.9600 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_3" type="capsule" fromto="18.9600 3.5500 -4.6200 24.8800 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_post_4" type="capsule" fromto="24.8800 3.5500 -4.0600 24.8800 1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_diag_4" type="capsule" fromto="24.8800 3.5500 -4.0600 30.8000 1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_tip_cap" type="capsule" fromto="30.8000 3.5500 -3.5000 30.8000 1.0500 -0.4500" size="0.23" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_left_skid_vis" type="box" pos="16.5000 -0.5600 -0.2500" size="14.4000 0.0400 0.1200" rgba="0.96 0.72 0.12 1" contype="0" conaffinity="0" />
+        </body>
+        <body name="arm_right" pos="0.0000 -5.8500 0.0000">
+          <joint name="arm_right_hinge" type="hinge" axis="0 0 1" range="-0.85 0.0" damping="1.5e7" armature="5.0e5" />
+          <inertial pos="12.0000 -1.2000 -2.5000" mass="200000.0" diaginertia="1.5e6 2.5e7 2.6e7" />
+          <geom name="arm_right_rail" type="box" pos="16.5000 0.0000 -0.3500" size="14.5000 0.5500 0.3500" material="rail_mat" condim="6" friction="1.15 0.04 0.04" priority="1" solref="0.02 1.2" solimp="0.95 0.995 0.001" contype="1" conaffinity="1" />
+          <geom name="arm_right_top_chord" type="capsule" fromto="1.2000 -1.0500 -0.4500 30.8000 -1.0500 -0.4500" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_bot_chord" type="capsule" fromto="1.2000 -3.5500 -6.3000 30.8000 -3.5500 -3.5000" size="0.35" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_back_chord" type="capsule" fromto="1.2000 -3.5500 -0.4500 30.8000 -3.5500 -0.4500" size="0.31" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_0" type="capsule" fromto="1.2000 -3.5500 -6.3000 1.2000 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_0" type="capsule" fromto="1.2000 -3.5500 -6.3000 7.1200 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_1" type="capsule" fromto="7.1200 -3.5500 -5.7400 7.1200 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_1" type="capsule" fromto="7.1200 -3.5500 -5.7400 13.0400 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_2" type="capsule" fromto="13.0400 -3.5500 -5.1800 13.0400 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_2" type="capsule" fromto="13.0400 -3.5500 -5.1800 18.9600 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_3" type="capsule" fromto="18.9600 -3.5500 -4.6200 18.9600 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_3" type="capsule" fromto="18.9600 -3.5500 -4.6200 24.8800 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_post_4" type="capsule" fromto="24.8800 -3.5500 -4.0600 24.8800 -1.0500 -0.4500" size="0.21" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_diag_4" type="capsule" fromto="24.8800 -3.5500 -4.0600 30.8000 -1.0500 -0.4500" size="0.19" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_tip_cap" type="capsule" fromto="30.8000 -3.5500 -3.5000 30.8000 -1.0500 -0.4500" size="0.23" material="arm_mat" contype="0" conaffinity="0" />
+          <geom name="arm_right_skid_vis" type="box" pos="16.5000 0.5600 -0.2500" size="14.4000 0.0400 0.1200" rgba="0.96 0.72 0.12 1" contype="0" conaffinity="0" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="carriage_act" joint="carriage_slide" kp="2.0e8" kv="3.0e7" ctrlrange="-90.0 25.0" forcerange="-3.0e7 3.0e7" />
+    <position name="arm_left_act" joint="arm_left_hinge" kp="1.0e8" kv="1.6e8" ctrlrange="0.0 0.85" forcerange="-1.5e8 1.5e8" />
+    <position name="arm_right_act" joint="arm_right_hinge" kp="1.0e8" kv="1.6e8" ctrlrange="-0.85 0.0" forcerange="-1.5e8 1.5e8" />
+  </actuator>
+</mujoco>
+
+=== world_v3.xml STRUCTURE ===
+-- <option> (1) --
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.80665" />
+-- <visual> (1) --
+  <visual>
+    <global offwidth="1920" offheight="1080" />
+    <quality shadowsize="4096" offsamples="4" />
+    <map znear="0.001351" zfar="11891.89" shadowclip="2.5" fogstart="1891.89" fogend="8108.11" />
+    <headlight a
+-- <include> (2) --
+  <include file="tower_pad2.xml" />
+  <include file="booster_v3.xml" />
+-- <asset> (1) --
+  <texture name="starbase_sky" type="skybox" builtin="gradient" rgb1="0.54 0.58 0.63" rgb2="0.82 0.84 0.86" width="512" height="512" />
+  <material name="steel_mat" rgba="0.72 0.72 0.69 1" specular="0.78" shininess="0.82" reflectance="0.22" />
+  <material name="dark_steel_mat" rgba="0.18 0.19 0.21 1" specular="0.45" shininess="0.50" />
+  <material name="aft_ring_mat" rgba="0.15 0.16 0.18 1" specular="0.42" shininess="0.48" />
+  <material name="raptor_mat" rgba="0.19 0.20 0.22 1" specular="0.50" shininess="0.58" />
+  <material name="diverter_steel_mat" rgba="0.24 0.25 0.27 1" specular="0.52" shininess="0.58" />
+  <material name="interstage_mat" rgba="0.28 0.30 0.32 1" specular="0.45" shininess="0.45" />
+  <material name="fin_mat" rgba="0.13 0.14 0.16 1" specular="0.38" shininess="0.44" />
+  <material name="tower_mat" rgba="0.34 0.36 0.39 1" specular="0.42" shininess="0.42" />
+  <material name="tower_armor_mat" rgba="0.26 0.28 0.31 1" specular="0.32" shininess="0.35" />
+  <material name="arm_mat" rgba="0.20 0.22 0.25 1" specular="0.52" shininess="0.55" />
+  <material name="rail_mat" rgba="0.84 0.49 0.14 1" specular="0.38" shininess="0.35" />
+  <material name="concrete_mat" rgba="0.69 0.68 0.65 1" specular="0.06" shininess="0.12" />
+  <material name="mount_concrete_mat" rgba="0.59 0.63 0.67 1" specular="0.08" shininess="0.14" />
+  <material name="blast_concrete_mat" rgba="0.53 0.54 0.52 1" specular="0.06" shininess="0.12" />
+  <material name="dark_concrete_mat" rgba="0.28 0.29 0.30 1" specular="0.06" shininess="0.10" />
+  <material name="refract_mat" rgba="0.22 0.21 0.20 1" specular="0.08" shininess="0.10" />
+  <material name="asphalt_mat" rgba="0.25 0.25 0.26 1" specular="0.06" shininess="0.10" />
+  <material name="salt_water_mat" rgba="0.58 0.62 0.64 1" specular="0.42" shininess="0.58" reflectance="0.14" />
+  <material name="tank_white_mat" rgba="0.90 0.90 0.89 1" specular="0.24" shininess="0.30" />
+  <texture name="starbase_sat_tex" type="2d" file="C:/Users/HP/GNC-Main/spcx_starship/sim/models/starbase_ground.png" />
+  <material name="starbase_sat_mat" texture="starbase_sat_tex" texuniform="false" texrepeat="1 1" rgba="1 1 1 1" specular="0.02" shininess="0.05" reflectance="0.0" />
+  <material name="ground_horizon_mat" rgba="0.510 0.498 0.404 1" specular="0.01" shininess="0.02" reflectance="0.0" />
+  <material name="ship_steel_mat" rgba="0.79 0.81 0.84 1" specular="0.72" shininess="0.65" reflectance="0.08" />
+  <material name="ship_tps_mat" rgba="0.08 0.085 0.095 1" specular="0.09" shininess="0.12" reflectance="0.0" />
+  <material name="ship_nozzle_mat" rgba="0.21 0.22 0.25 1" specular="0.45" shininess="0.45" />
+  <material name="ship_ring_mat" rgba="0.18 0.19 0.21 1" specular="0.30" shininess="0.35" />
+-- <worldbody> lights/ground/cameras/top bodies --
+  <geom name="hz_north" type="box" pos="0.000 510000.000 -2.000" size="20000.000 490000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+  <geom name="hz_south" type="box" pos="0.000 -510000.000 -2.000" size="20000.000 490000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+  <geom name="hz_east" type="box" pos="510000.000 0.000 -2.000" size="490000.000 1000000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+  <geom name="hz_west" type="box" pos="-510000.000 0.000 -2.000" size="490000.000 1000000.000 2.000" material="ground_horizon_mat" contype="0" conaffinity="0" />
+  <light name="sun" directional="true" pos="220 260 360" dir="-0.45 -0.52 -0.73" diffuse="0.92 0.89 0.85" specular="0.40 0.40 0.39" castshadow="true" />
+  <geom name="sat_overlay" type="plane" pos="0.000 0.000 0.000" xyaxes="1.000000 0.000000 0 -0.000000 1.000000 0" size="20000.000 20000.000 0.1" material="starbase_sat_mat" contype="0" conaffinity="0" />
+  <light name="fill" directional="true" pos="-200 -220 180" dir="0.55 0.48 -0.68" diffuse="0.30 0.33 0.36" specular="0.0 0.0 0.0" castshadow="false" />
+  <geom name="ground" type="plane" size="1000000 1000000 1.0" condim="3" friction="0.9 0.01 0.005" contype="1" conaffinity="1" rgba="0 0 0 0" />
+  <geom name="pad2_apron_main" type="box" pos="-48.0 0.0 0.125" size="110.0 58.0 0.125" material="concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_x_166" type="box" pos="-34.0000 0.0000 0.2580" size="0.07 56.0 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_x_186" type="box" pos="-14.0000 0.0000 0.2580" size="0.07 56.0 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_x_218" type="box" pos="18.0000 0.0000 0.2580" size="0.07 56.0 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_x_238" type="box" pos="38.0000 0.0000 0.2580" size="0.07 56.0 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_y_164" type="box" pos="-48.0000 -36.0000 0.2580" size="108.0 0.07 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_y_184" type="box" pos="-48.0000 -16.0000 0.2580" size="108.0 0.07 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_y_216" type="box" pos="-48.0000 16.0000 0.2580" size="108.0 0.07 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_seam_y_236" type="box" pos="-48.0000 36.0000 0.2580" size="108.0 0.07 0.008" rgba="0.50 0.49 0.46 0.65" contype="0" conaffinity="0" />
+  <geom name="pad2_trench_floor" type="box" pos="0.0 0.0 0.30" size="6.2000 34.0000 0.0600" material="refract_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_n" type="box" pos="0.0000 12.1265 4.0445" xyaxes="0.0000 0.9512 -0.3086 -1.0000 0.0000 0.0000" size="12.8788 6.0800 0.4000" material="diverter_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_n_0" type="box" pos="-4.0000 12.2685 4.4821" xyaxes="0.0000 0.9512 -0.3086 -1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_n_1" type="box" pos="-1.4000 12.2685 4.4821" xyaxes="0.0000 0.9512 -0.3086 -1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_n_2" type="box" pos="1.4000 12.2685 4.4821" xyaxes="0.0000 0.9512 -0.3086 -1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_n_3" type="box" pos="4.0000 12.2685 4.4821" xyaxes="0.0000 0.9512 -0.3086 -1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_s" type="box" pos="0.0000 -12.1265 4.0445" xyaxes="0.0000 -0.9512 -0.3086 1.0000 0.0000 0.0000" size="12.8788 6.0800 0.4000" material="diverter_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_s_0" type="box" pos="-4.0000 -12.2685 4.4821" xyaxes="0.0000 -0.9512 -0.3086 1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_s_1" type="box" pos="-1.4000 -12.2685 4.4821" xyaxes="0.0000 -0.9512 -0.3086 1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_s_2" type="box" pos="1.4000 -12.2685 4.4821" xyaxes="0.0000 -0.9512 -0.3086 1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_rib_s_3" type="box" pos="4.0000 -12.2685 4.4821" xyaxes="0.0000 -0.9512 -0.3086 1.0000 0.0000 0.0000" size="12.2788 0.1800 0.0700" rgba="0.16 0.17 0.19 1" contype="0" conaffinity="0" />
+  <geom name="pad2_diverter_apex" type="box" pos="0.0000 0.0000 7.9500" size="6.1000 0.8500 0.5200" material="diverter_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_trench_liner_w" type="box" pos="-6.0800 0.0000 7.6000" size="0.16 14.5 7.35" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_trench_liner_e" type="box" pos="6.0800 0.0000 7.6000" size="0.16 14.5 7.35" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_bastion_w" type="box" pos="-8.2000 0.0000 8.2500" size="2.0000 11.5000 8.2500" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_bastion_e" type="box" pos="8.2000 0.0000 8.2500" size="2.0000 11.5000 8.2500" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_buttress_e_slope" type="box" pos="11.5931 0.0000 7.8372" xyaxes="0.3362 0.0000 -0.9418 -0.0000 1.0000 0.0000" size="8.6270 9.2000 1.6000" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_parapet_w" type="box" pos="-8.2000 0.0000 18.0500" size="2.00 8.60 1.55" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_parapet_e" type="box" pos="8.2000 0.0000 18.0500" size="2.00 8.60 1.55" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_west_service_skirt" type="box" pos="-10.90 0.0 2.15" size="0.85 9.80 1.90" material="blast_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_n_0" type="box" pos="-8.2000 13.8125 6.5375" size="2.0000 2.4050 6.2875" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_n_1" type="box" pos="-8.2000 18.4375 4.7000" size="2.0000 2.4050 4.4500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_n_2" type="box" pos="-8.2000 23.0625 2.8625" size="2.0000 2.4050 2.6125" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_n_3" type="box" pos="-8.2000 27.6875 1.0250" size="2.0000 2.4050 0.7750" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_cap_w_n" type="box" pos="-8.2000 20.4078 8.7194" xyaxes="0.0000 0.7829 -0.6221 -1.0000 0.0000 0.0000" size="11.8146 2.0800 0.5500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_s_0" type="box" pos="-8.2000 -13.8125 6.5375" size="2.0000 2.4050 6.2875" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_s_1" type="box" pos="-8.2000 -18.4375 4.7000" size="2.0000 2.4050 4.4500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_s_2" type="box" pos="-8.2000 -23.0625 2.8625" size="2.0000 2.4050 2.6125" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_w_s_3" type="box" pos="-8.2000 -27.6875 1.0250" size="2.0000 2.4050 0.7750" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_cap_w_s" type="box" pos="-8.2000 -20.4078 8.7194" xyaxes="0.0000 -0.7829 -0.6221 1.0000 0.0000 0.0000" size="11.8146 2.0800 0.5500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_n_0" type="box" pos="8.2000 13.8125 6.5375" size="2.0000 2.4050 6.2875" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_n_1" type="box" pos="8.2000 18.4375 4.7000" size="2.0000 2.4050 4.4500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_n_2" type="box" pos="8.2000 23.0625 2.8625" size="2.0000 2.4050 2.6125" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_n_3" type="box" pos="8.2000 27.6875 1.0250" size="2.0000 2.4050 0.7750" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_cap_e_n" type="box" pos="8.2000 20.4078 8.7194" xyaxes="0.0000 0.7829 -0.6221 -1.0000 0.0000 0.0000" size="11.8146 2.0800 0.5500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_s_0" type="box" pos="8.2000 -13.8125 6.5375" size="2.0000 2.4050 6.2875" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_s_1" type="box" pos="8.2000 -18.4375 4.7000" size="2.0000 2.4050 4.4500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_s_2" type="box" pos="8.2000 -23.0625 2.8625" size="2.0000 2.4050 2.6125" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_fill_e_s_3" type="box" pos="8.2000 -27.6875 1.0250" size="2.0000 2.4050 0.7750" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_wing_cap_e_s" type="box" pos="8.2000 -20.4078 8.7194" xyaxes="0.0000 -0.7829 -0.6221 1.0000 0.0000 0.0000" size="11.8146 2.0800 0.5500" material="mount_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_trench_lip_n" type="box" pos="0.0000 33.8000 0.4500" size="10.0000 0.4500 0.2000" material="blast_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_trench_lip_s" type="box" pos="0.0000 -33.8000 0.4500" size="10.0000 0.4500 0.2000" material="blast_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_deck_n" type="box" pos="0.0000 8.4500 15.5000" size="6.2000 3.0500 1.0000" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_deck_s" type="box" pos="0.0000 -8.4500 15.5000" size="6.2000 3.0500 1.0000" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_deck_e" type="box" pos="5.8000 0.0000 15.5000" size="0.4000 5.4000 1.0000" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_deck_w" type="box" pos="-5.8000 0.0000 15.5000" size="0.4000 5.4000 1.0000" material="mount_concrete_mat" contype="1" conaffinity="1" />
+  <geom name="pad2_stool_seg_00" type="box" pos="5.4200 0.0000 17.2200" xyaxes="1.0000 0.0000 0.0000 -0.0000 1.0000 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_00" type="box" pos="5.0700 0.0000 18.0500" xyaxes="1.0000 0.0000 0.0000 -0.0000 1.0000 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_01" type="box" pos="5.1547 1.6749 17.2200" xyaxes="0.9511 0.3090 0.0000 -0.3090 0.9511 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_01" type="box" pos="4.8219 1.5667 18.0500" xyaxes="0.9511 0.3090 0.0000 -0.3090 0.9511 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_02" type="box" pos="4.3849 3.1858 17.2200" xyaxes="0.8090 0.5878 0.0000 -0.5878 0.8090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_02" type="box" pos="4.1017 2.9801 18.0500" xyaxes="0.8090 0.5878 0.0000 -0.5878 0.8090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_03" type="box" pos="3.1858 4.3849 17.2200" xyaxes="0.5878 0.8090 0.0000 -0.8090 0.5878 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_03" type="box" pos="2.9801 4.1017 18.0500" xyaxes="0.5878 0.8090 0.0000 -0.8090 0.5878 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_04" type="box" pos="1.6749 5.1547 17.2200" xyaxes="0.3090 0.9511 0.0000 -0.9511 0.3090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_04" type="box" pos="1.5667 4.8219 18.0500" xyaxes="0.3090 0.9511 0.0000 -0.9511 0.3090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_05" type="box" pos="0.0000 5.4200 17.2200" xyaxes="0.0000 1.0000 0.0000 -1.0000 0.0000 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_05" type="box" pos="0.0000 5.0700 18.0500" xyaxes="0.0000 1.0000 0.0000 -1.0000 0.0000 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_06" type="box" pos="-1.6749 5.1547 17.2200" xyaxes="-0.3090 0.9511 0.0000 -0.9511 -0.3090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_06" type="box" pos="-1.5667 4.8219 18.0500" xyaxes="-0.3090 0.9511 0.0000 -0.9511 -0.3090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_07" type="box" pos="-3.1858 4.3849 17.2200" xyaxes="-0.5878 0.8090 0.0000 -0.8090 -0.5878 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_07" type="box" pos="-2.9801 4.1017 18.0500" xyaxes="-0.5878 0.8090 0.0000 -0.8090 -0.5878 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_08" type="box" pos="-4.3849 3.1858 17.2200" xyaxes="-0.8090 0.5878 0.0000 -0.5878 -0.8090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_08" type="box" pos="-4.1017 2.9801 18.0500" xyaxes="-0.8090 0.5878 0.0000 -0.5878 -0.8090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_09" type="box" pos="-5.1547 1.6749 17.2200" xyaxes="-0.9511 0.3090 0.0000 -0.3090 -0.9511 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_09" type="box" pos="-4.8219 1.5667 18.0500" xyaxes="-0.9511 0.3090 0.0000 -0.3090 -0.9511 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_10" type="box" pos="-5.4200 0.0000 17.2200" xyaxes="-1.0000 0.0000 0.0000 -0.0000 -1.0000 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_10" type="box" pos="-5.0700 0.0000 18.0500" xyaxes="-1.0000 0.0000 0.0000 -0.0000 -1.0000 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_11" type="box" pos="-5.1547 -1.6749 17.2200" xyaxes="-0.9511 -0.3090 0.0000 0.3090 -0.9511 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_11" type="box" pos="-4.8219 -1.5667 18.0500" xyaxes="-0.9511 -0.3090 0.0000 0.3090 -0.9511 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_12" type="box" pos="-4.3849 -3.1858 17.2200" xyaxes="-0.8090 -0.5878 0.0000 0.5878 -0.8090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_12" type="box" pos="-4.1017 -2.9801 18.0500" xyaxes="-0.8090 -0.5878 0.0000 0.5878 -0.8090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_13" type="box" pos="-3.1858 -4.3849 17.2200" xyaxes="-0.5878 -0.8090 0.0000 0.8090 -0.5878 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_13" type="box" pos="-2.9801 -4.1017 18.0500" xyaxes="-0.5878 -0.8090 0.0000 0.8090 -0.5878 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_14" type="box" pos="-1.6749 -5.1547 17.2200" xyaxes="-0.3090 -0.9511 0.0000 0.9511 -0.3090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_14" type="box" pos="-1.5667 -4.8219 18.0500" xyaxes="-0.3090 -0.9511 0.0000 0.9511 -0.3090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_15" type="box" pos="-0.0000 -5.4200 17.2200" xyaxes="-0.0000 -1.0000 0.0000 1.0000 -0.0000 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_15" type="box" pos="-0.0000 -5.0700 18.0500" xyaxes="-0.0000 -1.0000 0.0000 1.0000 -0.0000 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_16" type="box" pos="1.6749 -5.1547 17.2200" xyaxes="0.3090 -0.9511 0.0000 0.9511 0.3090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_16" type="box" pos="1.5667 -4.8219 18.0500" xyaxes="0.3090 -0.9511 0.0000 0.9511 0.3090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_17" type="box" pos="3.1858 -4.3849 17.2200" xyaxes="0.5878 -0.8090 0.0000 0.8090 0.5878 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_17" type="box" pos="2.9801 -4.1017 18.0500" xyaxes="0.5878 -0.8090 0.0000 0.8090 0.5878 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_18" type="box" pos="4.3849 -3.1858 17.2200" xyaxes="0.8090 -0.5878 0.0000 0.5878 0.8090 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_18" type="box" pos="4.1017 -2.9801 18.0500" xyaxes="0.8090 -0.5878 0.0000 0.5878 0.8090 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_stool_seg_19" type="box" pos="5.1547 -1.6749 17.2200" xyaxes="0.9511 -0.3090 0.0000 0.3090 0.9511 0.0000" size="0.46 0.92 0.72" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_clamp_19" type="box" pos="4.8219 -1.5667 18.0500" xyaxes="0.9511 -0.3090 0.0000 0.3090 0.9511 0.0000" size="0.42 0.28 0.32" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_00" type="box" pos="-14.5500 18.8000 1.4500" xyaxes="1.0000 0.0000 0.0000 -0.0000 1.0000 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_01" type="box" pos="-14.9268 20.6943 1.4500" xyaxes="0.9239 0.3827 0.0000 -0.3827 0.9239 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_02" type="box" pos="-15.9998 22.3002 1.4500" xyaxes="0.7071 0.7071 0.0000 -0.7071 0.7071 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_03" type="box" pos="-17.6057 23.3732 1.4500" xyaxes="0.3827 0.9239 0.0000 -0.9239 0.3827 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_04" type="box" pos="-19.5000 23.7500 1.4500" xyaxes="0.0000 1.0000 0.0000 -1.0000 0.0000 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_05" type="box" pos="-21.3943 23.3732 1.4500" xyaxes="-0.3827 0.9239 0.0000 -0.9239 -0.3827 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_06" type="box" pos="-23.0002 22.3002 1.4500" xyaxes="-0.7071 0.7071 0.0000 -0.7071 -0.7071 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_07" type="box" pos="-24.0732 20.6943 1.4500" xyaxes="-0.9239 0.3827 0.0000 -0.3827 -0.9239 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_08" type="box" pos="-24.4500 18.8000 1.4500" xyaxes="-1.0000 0.0000 0.0000 -0.0000 -1.0000 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_09" type="box" pos="-24.0732 16.9057 1.4500" xyaxes="-0.9239 -0.3827 0.0000 0.3827 -0.9239 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_10" type="box" pos="-23.0002 15.2998 1.4500" xyaxes="-0.7071 -0.7071 0.0000 0.7071 -0.7071 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_11" type="box" pos="-21.3943 14.2268 1.4500" xyaxes="-0.3827 -0.9239 0.0000 0.9239 -0.3827 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_12" type="box" pos="-19.5000 13.8500 1.4500" xyaxes="-0.0000 -1.0000 0.0000 1.0000 -0.0000 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_13" type="box" pos="-17.6057 14.2268 1.4500" xyaxes="0.3827 -0.9239 0.0000 0.9239 0.3827 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_14" type="box" pos="-15.9998 15.2998 1.4500" xyaxes="0.7071 -0.7071 0.0000 0.7071 0.7071 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_stand_15" type="box" pos="-14.9268 16.9057 1.4500" xyaxes="0.9239 -0.3827 0.0000 0.3827 0.9239 0.0000" size="0.46 1.02 0.65" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_0" type="cylinder" fromto="-14.5500 18.8000 0.2500 -14.5500 18.8000 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_1" type="cylinder" fromto="-17.0250 23.0868 0.2500 -17.0250 23.0868 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_2" type="cylinder" fromto="-21.9750 23.0868 0.2500 -21.9750 23.0868 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_3" type="cylinder" fromto="-24.4500 18.8000 0.2500 -24.4500 18.8000 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_4" type="cylinder" fromto="-21.9750 14.5132 0.2500 -21.9750 14.5132 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_ring_leg_5" type="cylinder" fromto="-17.0250 14.5132 0.2500 -17.0250 14.5132 1.0500" size="0.32" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_00" type="capsule" fromto="31.2000 6.0000 0.9500 30.7713 7.6000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_01" type="capsule" fromto="30.7713 7.6000 0.9500 29.6000 8.7713 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_02" type="capsule" fromto="29.6000 8.7713 0.9500 28.0000 9.2000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_03" type="capsule" fromto="28.0000 9.2000 0.9500 26.4000 8.7713 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_04" type="capsule" fromto="26.4000 8.7713 0.9500 25.2287 7.6000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_05" type="capsule" fromto="25.2287 7.6000 0.9500 24.8000 6.0000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_06" type="capsule" fromto="24.8000 6.0000 0.9500 25.2287 4.4000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_07" type="capsule" fromto="25.2287 4.4000 0.9500 26.4000 3.2287 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_08" type="capsule" fromto="26.4000 3.2287 0.9500 28.0000 2.8000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_09" type="capsule" fromto="28.0000 2.8000 0.9500 29.6000 3.2287 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_10" type="capsule" fromto="29.6000 3.2287 0.9500 30.7713 4.4000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_red_ring_11" type="capsule" fromto="30.7713 4.4000 0.9500 31.2000 6.0000 0.9500" size="0.22" rgba="0.72 0.23 0.16 1" contype="0" conaffinity="0" />
+  <geom name="pad2_road_blast_wall" type="box" pos="-86.0 -56.5 2.75" size="66.0 0.70 2.50" material="dark_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_road_wall_wing" type="box" pos="-14.5 -52.5 2.75" xyaxes="0.8829 -0.4695 0.0000 0.4695 0.8829 0.0000" size="7.2 0.70 2.50" material="dark_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_yard_divider_wall" type="box" pos="-46.0 12.0 3.40" size="0.70 40.0 3.15" material="blast_concrete_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_subcooler_0" type="cylinder" fromto="-54.0000 20.0000 0.2500 -54.0000 20.0000 16.5000" size="2.75" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_subcooler_1" type="cylinder" fromto="-54.0000 31.0000 0.2500 -54.0000 31.0000 16.5000" size="2.75" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_0_0" type="cylinder" fromto="-84.0000 -14.0000 0.2500 -84.0000 -14.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_0_1" type="cylinder" fromto="-84.0000 -6.0000 0.2500 -84.0000 -6.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_0_2" type="cylinder" fromto="-84.0000 2.0000 0.2500 -84.0000 2.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_0_3" type="cylinder" fromto="-84.0000 10.0000 0.2500 -84.0000 10.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_1_0" type="cylinder" fromto="-76.0000 -14.0000 0.2500 -76.0000 -14.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_1_1" type="cylinder" fromto="-76.0000 -6.0000 0.2500 -76.0000 -6.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_1_2" type="cylinder" fromto="-76.0000 2.0000 0.2500 -76.0000 2.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_1_3" type="cylinder" fromto="-76.0000 10.0000 0.2500 -76.0000 10.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_2_0" type="cylinder" fromto="-68.0000 -14.0000 0.2500 -68.0000 -14.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_2_1" type="cylinder" fromto="-68.0000 -6.0000 0.2500 -68.0000 -6.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_2_2" type="cylinder" fromto="-68.0000 2.0000 0.2500 -68.0000 2.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_2_3" type="cylinder" fromto="-68.0000 10.0000 0.2500 -68.0000 10.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_3_0" type="cylinder" fromto="-60.0000 -14.0000 0.2500 -60.0000 -14.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_3_1" type="cylinder" fromto="-60.0000 -6.0000 0.2500 -60.0000 -6.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_3_2" type="cylinder" fromto="-60.0000 2.0000 0.2500 -60.0000 2.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_col_3_3" type="cylinder" fromto="-60.0000 10.0000 0.2500 -60.0000 10.0000 10.5000" size="0.22" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_0_3" type="box" pos="-72.0000 -14.0000 3.6000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_1_3" type="box" pos="-72.0000 -6.0000 3.6000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_2_3" type="box" pos="-72.0000 2.0000 3.6000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_3_3" type="box" pos="-72.0000 10.0000 3.6000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_0_3" type="box" pos="-84.0000 -2.0000 3.6000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_1_3" type="box" pos="-76.0000 -2.0000 3.6000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_2_3" type="box" pos="-68.0000 -2.0000 3.6000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_3_3" type="box" pos="-60.0000 -2.0000 3.6000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_0_7" type="box" pos="-72.0000 -14.0000 7.0000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_1_7" type="box" pos="-72.0000 -6.0000 7.0000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_2_7" type="box" pos="-72.0000 2.0000 7.0000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_3_7" type="box" pos="-72.0000 10.0000 7.0000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_0_7" type="box" pos="-84.0000 -2.0000 7.0000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_1_7" type="box" pos="-76.0000 -2.0000 7.0000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_2_7" type="box" pos="-68.0000 -2.0000 7.0000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_3_7" type="box" pos="-60.0000 -2.0000 7.0000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_0_10" type="box" pos="-72.0000 -14.0000 10.4000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_1_10" type="box" pos="-72.0000 -6.0000 10.4000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_2_10" type="box" pos="-72.0000 2.0000 10.4000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_bx_3_10" type="box" pos="-72.0000 10.0000 10.4000" size="12.2 0.18 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_0_10" type="box" pos="-84.0000 -2.0000 10.4000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_1_10" type="box" pos="-76.0000 -2.0000 10.4000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_2_10" type="box" pos="-68.0000 -2.0000 10.4000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_by_3_10" type="box" pos="-60.0000 -2.0000 10.4000" size="0.18 12.2 0.20" material="dark_steel_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_pipe_0" type="cylinder" fromto="-84.0000 -10.5000 7.4500 -60.0000 -10.5000 7.4500" size="0.32" rgba="0.62 0.65 0.68 1" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_pipe_1" type="cylinder" fromto="-84.0000 -6.0000 7.4500 -60.0000 -6.0000 7.4500" size="0.32" rgba="0.62 0.65 0.68 1" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_pipe_2" type="cylinder" fromto="-84.0000 -1.5000 7.4500 -60.0000 -1.5000 7.4500" size="0.32" rgba="0.62 0.65 0.68 1" contype="0" conaffinity="0" />
+  <geom name="pad2_rack_pipe_3" type="cylinder" fromto="-84.0000 4.5000 7.4500 -60.0000 4.5000 7.4500" size="0.32" rgba="0.62 0.65 0.68 1" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_pad" type="box" pos="-88.0 32.0 0.35" size="19.0 16.5 0.12" rgba="0.52 0.51 0.49 1" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_0" type="cylinder" pos="-88.0000 20.0000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_1" type="cylinder" pos="-88.0000 24.8000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_2" type="cylinder" pos="-88.0000 29.6000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_3" type="cylinder" pos="-88.0000 34.4000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_4" type="cylinder" pos="-88.0000 39.2000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_a_5" type="cylinder" pos="-88.0000 44.0000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_pad" type="box" pos="-132.0 31.0 0.35" size="19.0 21.0 0.12" rgba="0.52 0.51 0.49 1" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_0" type="cylinder" pos="-132.0000 14.0000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_1" type="cylinder" pos="-132.0000 18.8000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_2" type="cylinder" pos="-132.0000 23.6000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_3" type="cylinder" pos="-132.0000 28.4000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_4" type="cylinder" pos="-132.0000 33.2000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_5" type="cylinder" pos="-132.0000 38.0000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_6" type="cylinder" pos="-132.0000 42.8000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_htank_b_7" type="cylinder" pos="-132.0000 47.6000 2.6500" xyaxes="0.0000 0.0000 -1.0000 0.0000 1.0000 0.0000" size="1.95 16.0" material="tank_white_mat" contype="0" conaffinity="0" />
+  <geom name="pad2_shed_dark" type="box" pos="-132.0 -26.0 3.75" size="11.0 12.0 3.50" rgba="0.21 0.22 0.24 1" contype="0" conaffinity="0" />
+  <geom name="pad2_bldg_main" type="box" pos="-104.0 -28.0 4.50" size="10.0 11.0 4.25" rgba="0.72 0.68 0.60 1" contype="0" conaffinity="0" />
+  <geom name="pad2_prop_0" type="box" pos="-36.0000 -45.0000 1.7500" size="2.2000 5.8000 1.5000" rgba="0.86 0.87 0.89 1" contype="0" conaffinity="0" />
+  <geom name="pad2_prop_1" type="box" pos="-42.0000 -42.0000 1.7500" size="1.8000 4.2000 1.5000" rgba="0.20 0.21 0.23 1" contype="0" conaffinity="0" />
+  <geom name="pad2_prop_2" type="box" pos="-38.0000 44.0000 1.7500" size="1.8000 4.8000 1.5000" rgba="0.86 0.87 0.89 1" contype="0" conaffinity="0" />
+  <geom name="pad2_prop_3" type="box" pos="-102.0000 -48.0000 1.8500" size="2.4000 5.0000 1.6000" rgba="0.19 0.20 0.22 1" contype="0" conaffinity="0" />
+  <camera name="cam_pad2_trench" pos="32.0000 56.0000 24.0000" xyaxes="-0.8548 0.5190 0.0000 -0.1085 -0.1786 0.9779" fovy="48" />
+  <camera name="cam_catch_zone" pos="36.0000 48.0000 108.0000" xyaxes="-0.7840 0.6207 0.0000 0.0203 0.0256 0.9995" fovy="44" />
+  <camera name="cam_pad_tele" pos="320.0000 480.0000 18.0000" xyaxes="-0.8321 0.5547 0.0000 0.0545 0.0818 0.9952" fovy="22" />
+  <body name=ship pos=0.0000 0.0000 120.7500 mocap=true> (175 children)
+  <camera name="cam_hero_stack" pos="195.00 -220.00 82.00" xyaxes="0.748347 0.663308 0.000000 0.059439 -0.067059 0.995977" fovy="45" />
+  <camera name="cam_pad_low" pos="98.00 -140.00 14.00" xyaxes="0.819232 0.573462 0.000000 0.281864 -0.402663 0.870870" fovy="52" />
+  <camera name="cam_hotstage_seam" pos="36.00 -40.00 118.75" xyaxes="0.743294 0.668965 0.000000 0.049587 -0.055097 0.997249" fovy="44" />
+  <camera name="cam_ship_tps" pos="-68.00 -54.00 148.75" xyaxes="0.621882 -0.783111 0.000000 0.009018 0.007161 0.999934" fovy="46" />
+  <camera name="cam_aft_engines_pad" pos="24.00 -22.00 42.45" xyaxes="0.675725 0.737154 0.000000 0.216436 -0.198400 0.955925" fovy="45" />
+  <camera name="cam_overview_pad2" pos="340.00 -420.00 260.00" xyaxes="0.777245 0.629198 0.000000 -0.229797 0.283867 0.930920" fovy="46" />
+  <camera name="cam_sat_align" pos="0.00 0.00 18000.00" xyaxes="1 0 0 0 1 0" fovy="60" />
+  <camera name="cam_hs_ring_pad" pos="34.000 -38.000 118.200" xyaxes="0.745241 0.666795 -0.000000 0.011767 -0.013152 0.999844" fovy="48.0" />
