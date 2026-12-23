@@ -1597,14 +1597,16 @@ def _sat_patch_world_root(root):
     vmap.attrib["fogstart"] = f"{350_000.0 / ext:.2f}"
     vmap.attrib["fogend"] = f"{1_500_000.0 / ext:.2f}"
 
-    # 4. Replace static cameras with properly framed full-stack (124.4 m) angles
-    for el in list(wb):
-        if el.tag == "camera" and el.attrib.get("name", "") in (
-            "cam_hero_stack", "cam_pad_low", "cam_hotstage_seam",
-            "cam_ship_tps", "cam_aft_engines", "cam_overview_pad2", "cam_sat_align",
-            "cam_pad_wide", "cam_pad2_overhead",
-        ):
-            wb.remove(el)
+    # 4. Replace matching cameras recursively across worldbody (handles nested <body> cams)
+    cam_names = {
+        "cam_hero_stack", "cam_pad_low", "cam_hotstage_seam",
+        "cam_ship_tps", "cam_aft_engines", "cam_overview_pad2", "cam_sat_align",
+        "cam_pad_wide", "cam_pad2_overhead",
+    }
+    for parent in list(wb.iter()):
+        for child in list(parent):
+            if child.tag == "camera" and child.attrib.get("name", "") in cam_names:
+                parent.remove(child)
 
     cams = [
         ("cam_hero_stack",    (bx + 195.0, by - 220.0, 82.0),           (bx, by, bz + 60.0),       "45"),

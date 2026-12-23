@@ -5,3 +5,4 @@ __pycache__/
 *.bak*
 runs/
 _ship_ctx.txt
+MUJOCO_LOG.TXT
