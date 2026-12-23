@@ -1613,7 +1613,7 @@ def _sat_patch_world_root(root):
         ("cam_pad_low",       (bx + 98.0,  by - 140.0, 14.0),           (bx, by, bz + 62.0),       "52"),
         ("cam_hotstage_seam", (bx + 36.0,  by - 40.0,  ship_z0 - 2.0),  (bx, by, ship_z0 + 2.0),   "44"),
         ("cam_ship_tps",      (bx - 68.0,  by - 54.0,  ship_z0 + 28.0), (bx, by, ship_z0 + 27.0),  "46"),
-        ("cam_aft_engines",   (bx + 24.0,  by - 22.0,  bz - 6.0),       (bx, by, bz + 4.0),        "45"),
+        ("cam_aft_engines_pad",   (bx + 24.0,  by - 22.0,  bz - 6.0),       (bx, by, bz + 4.0),        "45"),
         ("cam_overview_pad2", (bx + 340.0, by - 420.0, 260.0),          (bx, by, 48.0),            "46"),
         ("cam_sat_align",     (0.0,        0.0,        18000.0),        (0.0, 0.0, 0.0),           "60"),
     ]

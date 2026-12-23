@@ -433,7 +433,7 @@
     <camera name="cam_pad_low" pos="98.00 -140.00 14.00" xyaxes="0.819232 0.573462 0.000000 0.281864 -0.402663 0.870870" fovy="52" />
     <camera name="cam_hotstage_seam" pos="36.00 -40.00 118.75" xyaxes="0.743294 0.668965 0.000000 0.049587 -0.055097 0.997249" fovy="44" />
     <camera name="cam_ship_tps" pos="-68.00 -54.00 148.75" xyaxes="0.621882 -0.783111 0.000000 0.009018 0.007161 0.999934" fovy="46" />
-    <camera name="cam_aft_engines" pos="24.00 -22.00 42.45" xyaxes="0.675725 0.737154 0.000000 0.216436 -0.198400 0.955925" fovy="45" />
+    <camera name="cam_aft_engines_pad" pos="24.00 -22.00 42.45" xyaxes="0.675725 0.737154 0.000000 0.216436 -0.198400 0.955925" fovy="45" />
     <camera name="cam_overview_pad2" pos="340.00 -420.00 260.00" xyaxes="0.777245 0.629198 0.000000 -0.229797 0.283867 0.930920" fovy="46" />
     <camera name="cam_sat_align" pos="0.00 0.00 18000.00" xyaxes="1 0 0 0 1 0" fovy="60" />
   </worldbody>
