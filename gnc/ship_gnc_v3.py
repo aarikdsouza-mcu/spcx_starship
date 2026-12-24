@@ -467,6 +467,37 @@ def build_lqr_gain(I_xy: float, I_z: float) -> np.ndarray:
     return np.linalg.inv(R) @ B.T @ P
 
 
+def build_hover_trans_lqr(
+    mass_kg: float,
+    I_xy: float,
+    L_tvc: float,
+    q_x: float = 0.025,
+    q_v: float = 0.16,
+    q_th: float = 1.0,
+    q_om: float = 0.5,
+    r_u: float = 35.0,
+) -> tuple[float, float, float, float]:
+    """4-state [x, vx, theta, omega] LQR including TVC non-minimum-phase lateral kick."""
+    m_use = max(float(mass_kg), 1.0)
+    I_use = max(float(I_xy), 1.0)
+    L_use = max(float(L_tvc), 4.0)
+    A = np.array([
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, G0,  0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+    ], dtype=float)
+    B = np.array([[0.0], [-(I_use / (m_use * L_use))], [0.0], [1.0]], dtype=float)
+    Q = np.diag([q_x, q_v, q_th, q_om])
+    R = np.array([[r_u]], dtype=float)
+    P = solve_continuous_are(A, B, Q, R)
+    K = (np.linalg.inv(R) @ B.T @ P)[0]
+    k_x, k_v, k_th, k_om = float(K[0]), float(K[1]), float(K[2]), float(K[3])
+    if not (np.all(np.isfinite(K)) and k_x > 0.0 and k_v > 0.0 and k_th > 0.0 and k_om > 0.0):
+        return (0.0141, 0.089, 2.03, 2.84)
+    return (k_x, k_v, k_th, k_om)
+
+
 # ============================================================================
 # Long-Range Bellyflop Glide Guidance (fixed dt_outer bug + V3 keyhole)
 # ============================================================================
@@ -590,57 +621,44 @@ class LCVxHoverSolver:
         v_xy_mag = float(np.linalg.norm(vel_ship[:2]))
         vz = float(vel_ship[2])
 
-        # Fixed hover-gate latch: only lock into Stage 2 once Stage 1 arrest has finished
+        # Fixed hover-gate latch: lock into Stage 2 once upright, slow, and centered over the slot
+        hover_alt = 12.0
         if (
             not self._hover_locked
             and n_eng == 1
-            and alt_above < HOVER_GATE_OFFSET + 3.0
-            and abs(vz) < 2.5
-            and lat_err < 0.75
-            and v_xy_mag < 0.85
+            and alt_above < hover_alt + 6.0
+            and abs(vz) < 3.0
+            and lat_err < 1.0
+            and v_xy_mag < 1.2
         ):
             self._hover_locked = True
 
         # Max thrust respects both engine rating and structural MAX_G_LOAD
         t_cap = min(t_max, self.max_g_load * mass_kg * G0)
 
-        # Track estimated CoM XY while tilted/fast (eliminates +/-13 m pin lever-arm whip);
-        # smoothly blend onto catch pin once nearly upright and close to the slot.
         dp = pin_pos - pos_ship
         dp_n = float(np.linalg.norm(dp))
         z_hat = (dp / dp_n) if dp_n > 1e-6 else np.array([0.0, 0.0, 1.0], dtype=float)
-        com_z_loc = float(globals().get("COM_LOCAL_Z", 0.50 * PIN_BOTTOM_LOCAL_Z))
-        com_xy = pos_ship[:2] + com_z_loc * z_hat[:2]
-        tilt_est_deg = math.degrees(math.acos(float(np.clip(z_hat[2], -1.0, 1.0))))
-        w_pin = (
-            1.0
-            if self._hover_locked
-            else (
-                float(np.clip((10.0 - lat_err) / 6.0, 0.0, 1.0))
-                if (alt_above < 22.0 and tilt_est_deg < 10.0)
-                else 0.0
-            )
-        )
-        ctrl_xy = (1.0 - w_pin) * com_xy + w_pin * pin_pos[:2]
-        err_xy = HOVER_TARGET[:2] - ctrl_xy
-        err_mag = float(np.linalg.norm(err_xy))
+        tilt_est_rad = math.acos(float(np.clip(z_hat[2], -1.0, 1.0)))
+        tilt_est_deg = math.degrees(tilt_est_rad)
 
+        # Cliff-free vertical law: never drop hover altitude just because pos_ship passes x=0 while tilted
         if self._hover_locked:
             self.last_stage = "SLOT_DESCEND"
-            vz_des = -float(np.clip(0.65 + 2.35 * (alt_above / max(HOVER_GATE_OFFSET, 1.0)), 0.65, 3.0))
-            a_z = G0 + 3.0 * (vz_des - vz)
-            wn = 0.85
-            zeta = 1.15
-            max_tilt = math.radians(4.5)
-            a_xy_raw = (wn ** 2) * err_xy - (2.0 * zeta * wn) * vel_ship[:2]
+            vz_des = -float(np.clip(1.10 + 2.70 * (alt_above / hover_alt), 1.10, 3.80))
+            a_z = G0 + 3.2 * (vz_des - vz)
+            th_cap_rad = math.radians(5.0)
             f_z_req = mass_kg * a_z
         else:
             self.last_stage = "HOVER_ARREST"
-            gate_off = HOVER_GATE_OFFSET if lat_err > 1.5 else min(HOVER_GATE_OFFSET, max(4.0, alt_above))
-            z_goal_pin = RAIL_Z_TOP_W + gate_off
-            z_err = z_goal_pin - float(pin_pos[2])
-            if alt_above < 45.0 and err_mag > 2.0:
-                z_err += min(18.0, 1.0 * err_mag)
+            upright_c = (
+                float(np.clip((8.0 - tilt_est_deg) / 5.0, 0.0, 1.0))
+                * float(np.clip((3.0 - lat_err) / 2.0, 0.0, 1.0))
+            )
+            base_off = (1.0 - upright_c) * hover_alt + upright_c * min(hover_alt, max(4.0, alt_above))
+            far_xy = max(float(np.linalg.norm(pos_ship[:2] - HOVER_TARGET[:2])), lat_err)
+            extra_off = min(14.0, 0.70 * max(0.0, far_xy - 4.0)) if alt_above < 45.0 else 0.0
+            z_err = (RAIL_Z_TOP_W + base_off + extra_off) - float(pin_pos[2])
 
             a_avail_net = max(2.0, (0.85 * t_cap / mass_kg) - G0)
             a_brk = min(0.72 * a_avail_net, 14.0 if alt_above > 120.0 else (8.0 if alt_above > 45.0 else 4.2))
@@ -649,87 +667,62 @@ class LCVxHoverSolver:
             else:
                 vz_des = min(2.0, 0.8 * z_err)
 
-            if alt_above < 14.0 and lat_err < 2.0:
-                w = float(np.clip((14.0 - alt_above) / 14.0, 0.0, 1.0))
-                vz_des = (1.0 - w) * vz_des + w * (-1.0)
-
-            kp_z = 2.2 if alt_above > 40.0 else 3.2
+            kp_z = 2.2 if alt_above > 40.0 else 2.6
             a_z = G0 + kp_z * (vz_des - vz)
 
-            wn = float(np.interp(alt_above, [15.0, 80.0, 220.0, 550.0], [0.75, 0.55, 0.40, 0.30]))
-            zeta = 1.15
-            tilt_deg_cap = float(np.interp(alt_above, [8.0, 22.0, 90.0, 350.0], [7.0, 24.0, 28.0, 32.0]))
-            max_tilt = math.radians(tilt_deg_cap)
-
-            # Stopping-distance-limited lateral speed curve (accounts for ~0.65 s reversal lag)
-            a_lat_plan = 0.55 * G0 * math.tan(math.radians(min(tilt_deg_cap, 24.0)))
-            if err_mag < 3.0:
-                a_xy_raw = (wn ** 2) * err_xy - (2.0 * zeta * wn) * vel_ship[:2]
-            else:
-                t_lag = 0.65
-                v_brk = -a_lat_plan * t_lag + math.sqrt((a_lat_plan * t_lag) ** 2 + 2.0 * a_lat_plan * err_mag)
-                v_lin = 0.70 * err_mag
-                v_cap = 22.0 if alt_above > 100.0 else 15.0
-                v_des = (err_xy / err_mag) * min(v_lin, v_brk, v_cap)
-                a_xy_raw = 2.0 * (v_des - vel_ship[:2])
-
+            tilt_deg_cap = float(np.interp(alt_above, [8.0, 22.0, 90.0, 350.0], [7.0, 24.0, 26.0, 30.0]))
+            th_cap_rad = math.radians(tilt_deg_cap)
             f_z_req = mass_kg * a_z
 
-        # Hoverslam floor + keep hover thrust alive while braking hard laterally near the slot
+            # Keep hover thrust floor alive while translating or tilted, cosine-compensated, and cap 1-eng surge
+            if alt_above < 60.0 and (v_xy_mag > 2.0 or tilt_est_deg > 8.0 or lat_err > 2.0):
+                f_z_req = max(f_z_req, 0.88 * mass_kg * G0)
+            f_z_req = f_z_req / max(0.80, math.cos(min(tilt_est_rad, math.radians(32.0))))
+            if n_eng == 1 and alt_above > 15.0 and vz > -4.0:
+                f_z_req = min(f_z_req, 1.35 * mass_kg * G0)
+
+        # Hoverslam floor stays uncapped if vertical stopping distance is tight
         a_net_cur = max(1.0, (0.94 * t_cap / mass_kg) - G0)
         d_stop_cur = (min(0.0, vz) ** 2) / (2.0 * a_net_cur)
         if alt_above <= 1.35 * d_stop_cur:
-            f_z_req = max(f_z_req, 0.92 * t_cap * math.cos(max_tilt))
-        if (not self._hover_locked) and alt_above < 60.0 and v_xy_mag > 3.5:
-            f_z_req = max(f_z_req, 0.90 * mass_kg * G0)
+            f_z_req = max(f_z_req, 0.92 * t_cap * math.cos(th_cap_rad))
 
-        f_z = max(float(f_z_req), t_min * math.cos(max_tilt))
+        thr_cmd = float(np.clip(f_z_req, t_min, t_cap))
 
-        # Cap lateral authority at <=1.05 g * tan(max_tilt) so 3-4 g flares don't slingshot westbound
-        a_xy_cap = max(0.5, min(1.05 * G0, f_z / mass_kg) * math.tan(max_tilt))
+        # 4-state NMP-aware hover-translation LQR tilt reference:
+        # Capping ||e_vec|| at v_cap * (k_v / k_x) naturally caps cruise speed at <= 24 m/s with zero corner
+        k_x, k_v, k_th, _ = getattr(self, "_trans_k", (0.0141, 0.089, 2.03, 2.84))
+        pos_ref = pin_pos[:2] if self._hover_locked else pos_ship[:2]
+        e_vec = (pos_ref - HOVER_TARGET[:2]).astype(float)
+        e_norm = float(np.linalg.norm(e_vec))
+        e_cap_v = 24.0 * (k_v / k_x)
+        if e_norm > e_cap_v and e_norm > 1e-9:
+            e_vec *= e_cap_v / e_norm
 
-        # Pad 2 carriage east-face keep-out + predictive westbound braking barrier
+        th_d = -(k_x * e_vec + k_v * vel_ship[:2]) / k_th
+
+        # Gentle damped carriage keep-out guard (never slingshots east once vx >= 1.2 m/s)
         x_west = min(float(pos_ship[0]), float(pin_pos[0])) - R_HULL
-        vx = float(vel_ship[0])
         clr = x_west - CARRIAGE_EAST_X
-        if vx < -0.5:
-            a_brk_w = max(1.0, 0.65 * a_xy_cap)
-            d_stop_w = abs(vx) * 0.80 + (vx * vx) / (2.0 * a_brk_w)
-            if clr - d_stop_w < CARRIAGE_CLEAR_MARGIN:
-                a_xy_raw[0] = max(float(a_xy_raw[0]), a_xy_cap)
-        if clr < CARRIAGE_CLEAR_MARGIN:
+        vx = float(vel_ship[0])
+        if clr < CARRIAGE_CLEAR_MARGIN and vx < 1.2:
             pen = CARRIAGE_CLEAR_MARGIN - clr
-            push = 2.5 * pen + max(0.0, -vx) * 1.4 - max(0.0, vx) * 0.8
-            a_xy_raw[0] = max(float(a_xy_raw[0]), min(push, a_xy_cap))
+            a_push = min(0.65 * pen + max(0.0, -vx) * 1.2 - max(0.0, vx) * 1.1, 3.5)
+            th_d[0] = max(float(th_d[0]), math.atan2(max(0.0, a_push), G0))
 
-        # Clamp BEFORE filtering and re-clamp stored state (eliminates _a_xy_filt windup)
-        raw_n = float(np.linalg.norm(a_xy_raw))
-        if raw_n > a_xy_cap and raw_n > 1e-9:
-            a_xy_raw = a_xy_raw * (a_xy_cap / raw_n)
+        th_mag = float(np.linalg.norm(th_d))
+        if th_mag > th_cap_rad and th_mag > 1e-9:
+            th_d = th_d * (th_cap_rad / th_mag)
+            th_mag = th_cap_rad
 
-        alpha_f = min(1.0, dt_use / 0.10)
-        da = alpha_f * (a_xy_raw - self._a_xy_filt)
-        dn = float(np.linalg.norm(da))
-        max_da = 12.0 * dt_use
-        if dn > max_da and dn > 1e-9:
-            da *= max_da / dn
-        self._a_xy_filt = self._a_xy_filt + da
+        if th_mag > 1e-9:
+            z_xy = (th_d / th_mag) * math.sin(th_mag)
+            z_z = math.cos(th_mag)
+        else:
+            z_xy = np.zeros(2, dtype=float)
+            z_z = 1.0
 
-        filt_n = float(np.linalg.norm(self._a_xy_filt))
-        if filt_n > a_xy_cap and filt_n > 1e-9:
-            self._a_xy_filt = self._a_xy_filt * (a_xy_cap / filt_n)
-
-        f_xy = mass_kg * self._a_xy_filt.copy()
-        f_xy_mag = float(np.linalg.norm(f_xy))
-        max_xy = min(f_z, 1.05 * mass_kg * G0) * math.tan(max_tilt)
-        if f_xy_mag > max_xy and f_xy_mag > 1e-6:
-            f_xy *= max_xy / f_xy_mag
-
-        f_vec = np.array([float(f_xy[0]), float(f_xy[1]), f_z], dtype=float)
-        mag = float(np.linalg.norm(f_vec))
-        if mag < 1e-6:
-            return np.array([0.0, 0.0, t_min], dtype=float)
-        return f_vec * (float(np.clip(mag, t_min, t_cap)) / mag)
+        return thr_cmd * np.array([float(z_xy[0]), float(z_xy[1]), float(z_z)], dtype=float)
 
 
 # ============================================================================
@@ -1207,6 +1200,12 @@ class ShipV3GNCExecutive:
             n_eng = 3 if self.phase == "BURN_3" else (2 if self.phase == "BURN_2" else 1)
             self._n_eng = min(n_eng, n_max_avail)
             t_min, t_max = engine.limits(self._n_eng)
+            I_xy_live = float(I_b[1, 1])
+            L_tvc_live = max(4.0, float(com_b[2]) - SL_THROAT_Z_B)
+            k_trans = build_hover_trans_lqr(mass_kg, I_xy_live, L_tvc_live)
+            self.hover._trans_k = k_trans
+            self._K_lqr[0, 0] = self._K_lqr[1, 1] = I_xy_live * k_trans[2]
+            self._K_lqr[0, 3] = self._K_lqr[1, 4] = I_xy_live * k_trans[3]
             f_des_w = self.hover.solve(
                 pos_nav, vel_nav, pin_nav, mass_kg, t_min, t_max, self._n_eng, DT_OUTER
             )

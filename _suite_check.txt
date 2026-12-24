@@ -1,0 +1,82 @@
+=== sim.ship_catch_gnc_v3 --suite rc=0 ===
+============================================================================
+[f16_nom_321] PASS | nav=ES-EKF | engine_out=None | header=22.0 t | wall=206.04s
+  Phase timestamps: {'BELLYFLOP': 0.0, 'FLIP': 17.6, 'BURN_3': 21.1, 'BURN_2': 30.2, 'BURN_1': 31.4, 'CAUGHT': 53.75}
+  Bellyflop tilt  : [86.0°, 96.3°]
+  Pin err @ rail  : x=+0.11 m, y=+0.18 m (z=110.00 m) | min carriage clr=+7.42 m
+  Touchdown       : vz=-0.75 m/s | |vxy|=0.07 m/s | tilt=0.11°
+  Burn / Prop     : burn=36.15 s | used=18.73 t (rem=3.27 t) | peak_g=3.29
+  [CSV] runs\ship_catch_gnc_v3\f16_nom_321.csv (1077 rows)
+============================================================================
+[f16_eo_21] PASS | nav=ES-EKF | engine_out=2 | header=22.0 t | wall=209.42s
+  Phase timestamps: {'BELLYFLOP': 0.0, 'FLIP': 12.45, 'BURN_2': 16.15, 'BURN_1': 27.3, 'CAUGHT': 50.36}
+  Bellyflop tilt  : [86.0°, 90.2°]
+  Pin err @ rail  : x=+0.09 m, y=-0.01 m (z=110.00 m) | min carriage clr=+7.39 m
+  Touchdown       : vz=-0.66 m/s | |vxy|=0.05 m/s | tilt=0.15°
+  Burn / Prop     : burn=37.91 s | used=18.89 t (rem=3.11 t) | peak_g=3.78
+  [CSV] runs\ship_catch_gnc_v3\f16_eo_21.csv (1009 rows)
+
+
+
+=== runs/ship_catch_gnc_v3/f16_nom_321.csv | mtime=2026-12-24 16:22:00 | rows=1077 ===
+  MAX_X   : t=26.70 BURN_3    n=3 x=+174.97 y=+31.36 px=+159.73 py=+30.17 clr=+167.11 pz=230.58 vx= +0.0 vy= -2.6 vz=-30.1 th=26.7 thr=1839.0kN p=15.96
+  MAX_|Y| : t=23.10 BURN_3    n=3 x=+137.93 y=+36.85 px=+124.95 py=+34.88 clr=+132.33 pz=354.73 vx=+22.9 vy= +0.0 vz=-36.9 th=22.8 thr=1839.0kN p=18.14
+  MIN_CLR : t=53.75 BURN_1    n=1 x= +0.04 y= +0.19 px= +0.11 py= +0.18 clr= +7.42 pz=110.00 vx= -0.1 vy= -0.0 vz= -0.8 th= 0.2 thr=2142.4kN p= 3.27
+  FINAL   : t=53.75 CAUGHT    n=0 x= +0.04 y= +0.19 px= +0.11 py= +0.18 clr= +7.42 pz=110.00 vx= -0.1 vy= -0.0 vz= -0.8 th= 0.2 thr=   0.0kN p= 3.27
+  BURN_1+ TRACE (step~1.0s + last):
+    t=31.40 BURN_1 x=+115.5 y=+16.9 px=+112.3 py=+17.1 clr=+119.7 pz=137.1 vx=-24.1 vy= -3.3 vz= -5.0 th= 5.5 thr=1944.1kN p=12.58
+    t=32.40 BURN_1 x= +92.1 y=+13.7 px= +94.6 py=+14.2 clr= +99.4 pz=134.3 vx=-22.5 vy= -3.1 vz= -1.1 th= 4.2 thr=1748.1kN p=12.00
+    t=33.40 BURN_1 x= +71.4 y=+10.7 px= +78.0 py=+11.6 clr= +78.8 pz=134.1 vx=-18.6 vy= -2.8 vz= +1.3 th=11.2 thr=1457.5kN p=11.47
+    t=34.40 BURN_1 x= +54.8 y= +8.2 px= +62.6 py= +9.3 clr= +62.2 pz=135.0 vx=-14.8 vy= -2.3 vz= +0.9 th=13.2 thr=1279.7kN p=11.04
+    t=35.40 BURN_1 x= +41.5 y= +6.1 px= +49.2 py= +7.4 clr= +48.9 pz=135.6 vx=-11.8 vy= -1.9 vz= +0.4 th=13.3 thr=1293.0kN p=10.63
+    t=36.40 BURN_1 x= +31.1 y= +4.4 px= +38.1 py= +5.7 clr= +38.5 pz=136.0 vx= -9.1 vy= -1.4 vz= +0.1 th=12.0 thr=1285.0kN p=10.21
+    t=37.40 BURN_1 x= +23.1 y= +3.3 px= +29.1 py= +4.3 clr= +30.4 pz=135.9 vx= -7.0 vy= -1.0 vz= -0.1 th=10.3 thr=1370.9kN p= 9.80
+    t=38.40 BURN_1 x= +17.0 y= +2.5 px= +21.9 py= +3.2 clr= +24.3 pz=136.0 vx= -5.3 vy= -0.7 vz= -0.5 th= 8.4 thr=1129.6kN p= 9.40
+    t=39.40 BURN_1 x= +12.2 y= +1.8 px= +16.3 py= +2.4 clr= +19.6 pz=135.0 vx= -4.2 vy= -0.6 vz= -1.7 th= 7.0 thr=1122.2kN p= 9.03
+    t=40.40 BURN_1 x=  +8.5 y= +1.3 px= +12.0 py= +1.8 clr= +15.9 pz=132.9 vx= -3.2 vy= -0.5 vz= -2.8 th= 5.8 thr=1116.5kN p= 8.67
+    t=41.40 BURN_1 x=  +5.7 y= +0.9 px=  +8.6 py= +1.4 clr= +13.1 pz=129.5 vx= -2.4 vy= -0.3 vz= -4.0 th= 5.0 thr=1111.9kN p= 8.31
+    t=42.40 BURN_1 x=  +3.6 y= +0.7 px=  +6.1 py= +1.0 clr= +11.0 pz=125.0 vx= -1.6 vy= -0.2 vz= -4.4 th= 4.2 thr=1515.5kN p= 7.92
+    t=43.40 BURN_1 x=  +2.5 y= +0.5 px=  +4.2 py= +0.7 clr=  +9.9 pz=122.1 vx= -0.7 vy= -0.1 vz= -1.1 th= 2.9 thr=1745.3kN p= 7.38
+    t=44.40 BURN_1 x=  +2.0 y= +0.4 px=  +2.9 py= +0.6 clr=  +9.4 pz=121.9 vx= -0.3 vy= -0.0 vz= +0.1 th= 1.4 thr=1263.2kN p= 6.94
+    t=45.40 BURN_1 x=  +1.7 y= +0.4 px=  +2.1 py= +0.4 clr=  +9.1 pz=121.9 vx= -0.3 vy= -0.1 vz= +0.0 th= 0.6 thr=1237.1kN p= 6.54
+    t=46.40 BURN_1 x=  +1.4 y= +0.3 px=  +1.6 py= +0.4 clr=  +8.8 pz=122.0 vx= -0.4 vy= -0.1 vz= +0.0 th= 0.3 thr=1234.7kN p= 6.14
+    t=47.40 BURN_1 x=  +1.0 y= +0.3 px=  +1.2 py= +0.3 clr=  +8.4 pz=122.0 vx= -0.3 vy= -0.1 vz= +0.0 th= 0.3 thr=1229.7kN p= 5.74
+    t=48.40 BURN_1 x=  +0.7 y= +0.2 px=  +1.0 py= +0.3 clr=  +8.1 pz=121.9 vx= -0.3 vy= -0.0 vz= -1.0 th= 0.4 thr= 614.4kN p= 5.38
+    t=49.40 BURN_1 x=  +0.5 y= +0.2 px=  +0.7 py= +0.2 clr=  +7.9 pz=119.1 vx= -0.2 vy= -0.0 vz= -3.3 th= 0.3 thr=1286.5kN p= 5.08
+    t=50.40 BURN_1 x=  +0.3 y= +0.2 px=  +0.5 py= +0.2 clr=  +7.7 pz=116.1 vx= -0.2 vy= -0.0 vz= -2.7 th= 0.2 thr=1303.0kN p= 4.66
+    t=51.40 BURN_1 x=  +0.2 y= +0.2 px=  +0.3 py= +0.2 clr=  +7.6 pz=113.8 vx= -0.1 vy= -0.0 vz= -2.1 th= 0.3 thr=1282.5kN p= 4.24
+    t=52.40 BURN_1 x=  +0.1 y= +0.2 px=  +0.2 py= +0.2 clr=  +7.5 pz=111.9 vx= -0.1 vy= +0.0 vz= -1.6 th= 0.2 thr=1261.4kN p= 3.83
+    t=53.40 BURN_1 x=  +0.1 y= +0.2 px=  +0.1 py= +0.2 clr=  +7.4 pz=110.4 vx= -0.1 vy= -0.0 vz= -1.3 th= 0.2 thr=1248.5kN p= 3.42
+    t=53.75 CAUGHT x=  +0.0 y= +0.2 px=  +0.1 py= +0.2 clr=  +7.4 pz=110.0 vx= -0.1 vy= -0.0 vz= -0.8 th= 0.2 thr=   0.0kN p= 3.27
+
+=== runs/ship_catch_gnc_v3/f16_eo_21.csv | mtime=2026-12-24 16:25:30 | rows=1009 ===
+  MAX_X   : t=24.85 BURN_2    n=2 x=+169.31 y=+27.06 px=+154.13 py=+25.87 clr=+161.51 pz=219.04 vx= -0.1 vy= -2.0 vz=-56.3 th=26.5 thr=4848.2kN p=16.17
+  MAX_|Y| : t=18.95 BURN_2    n=2 x=+132.09 y=+33.85 px=+114.27 py=+30.59 clr=+121.65 pz=572.72 vx=+12.4 vy= +0.0 vz=-56.6 th=32.0 thr=1226.0kN p=18.86
+  MIN_CLR : t=50.36 CAUGHT    n=0 x= +0.01 y= -0.00 px= +0.09 py= -0.01 clr= +7.39 pz=110.00 vx= -0.0 vy= -0.0 vz= -0.7 th= 0.1 thr=   0.0kN p= 3.11
+  FINAL   : t=50.36 CAUGHT    n=0 x= +0.01 y= -0.00 px= +0.09 py= -0.01 clr= +7.39 pz=110.00 vx= -0.0 vy= -0.0 vz= -0.7 th= 0.1 thr=   0.0kN p= 3.11
+  BURN_1+ TRACE (step~1.0s + last):
+    t=27.30 BURN_1 x=+134.4 y=+19.7 px=+128.1 py=+20.0 clr=+135.5 pz=141.3 vx=-25.6 vy= -3.2 vz=-11.3 th=10.7 thr=3245.6kN p=12.97
+    t=28.30 BURN_1 x=+109.3 y=+16.9 px=+109.3 py=+16.7 clr=+116.7 pz=135.2 vx=-24.5 vy= -2.7 vz= -2.9 th= 0.3 thr=1771.3kN p=12.22
+    t=29.30 BURN_1 x= +86.2 y=+14.0 px= +91.0 py=+13.9 clr= +93.5 pz=133.6 vx=-21.5 vy= -3.1 vz= +0.3 th= 8.1 thr=1743.6kN p=11.66
+    t=30.30 BURN_1 x= +66.8 y=+11.0 px= +74.1 py=+11.5 clr= +74.2 pz=134.4 vx=-17.4 vy= -3.0 vz= +1.4 th=12.4 thr=1311.0kN p=11.18
+    t=31.30 BURN_1 x= +51.2 y= +8.1 px= +59.0 py= +9.4 clr= +58.5 pz=135.3 vx=-14.0 vy= -2.5 vz= +0.7 th=13.4 thr=1270.0kN p=10.76
+    t=32.30 BURN_1 x= +38.7 y= +5.9 px= +46.2 py= +7.4 clr= +46.1 pz=135.8 vx=-11.1 vy= -2.0 vz= +0.2 th=12.9 thr=1285.0kN p=10.35
+    t=33.30 BURN_1 x= +28.9 y= +4.2 px= +35.6 py= +5.6 clr= +36.3 pz=136.0 vx= -8.6 vy= -1.4 vz= -0.2 th=11.8 thr=1161.6kN p= 9.94
+    t=34.30 BURN_1 x= +21.3 y= +3.0 px= +27.1 py= +4.1 clr= +28.7 pz=136.0 vx= -6.5 vy= -1.0 vz= -0.1 th= 9.9 thr=1342.4kN p= 9.52
+    t=35.30 BURN_1 x= +15.6 y= +2.2 px= +20.4 py= +3.0 clr= +23.0 pz=135.9 vx= -5.0 vy= -0.7 vz= -0.8 th= 8.2 thr=1126.2kN p= 9.13
+    t=36.30 BURN_1 x= +11.2 y= +1.5 px= +15.1 py= +2.2 clr= +18.6 pz=134.6 vx= -3.9 vy= -0.6 vz= -1.9 th= 6.7 thr=1119.3kN p= 8.77
+    t=37.30 BURN_1 x=  +7.8 y= +1.1 px= +11.1 py= +1.6 clr= +15.1 pz=132.1 vx= -3.0 vy= -0.4 vz= -3.1 th= 5.5 thr=1113.8kN p= 8.41
+    t=38.30 BURN_1 x=  +5.2 y= +0.7 px=  +7.9 py= +1.1 clr= +12.5 pz=128.5 vx= -2.2 vy= -0.3 vz= -4.3 th= 4.7 thr=1109.1kN p= 8.05
+    t=39.30 BURN_1 x=  +3.3 y= +0.5 px=  +5.6 py= +0.8 clr= +10.7 pz=124.0 vx= -1.4 vy= -0.2 vz= -3.9 th= 3.8 thr=1591.4kN p= 7.62
+    t=40.30 BURN_1 x=  +2.4 y= +0.3 px=  +3.8 py= +0.5 clr=  +9.7 pz=122.0 vx= -0.5 vy= -0.1 vz= -0.4 th= 2.5 thr=1430.6kN p= 7.08
+    t=41.30 BURN_1 x=  +1.9 y= +0.3 px=  +2.6 py= +0.4 clr=  +9.3 pz=121.9 vx= -0.4 vy= -0.0 vz= +0.0 th= 1.2 thr=1240.8kN p= 6.67
+    t=42.30 BURN_1 x=  +1.6 y= +0.2 px=  +1.9 py= +0.2 clr=  +9.0 pz=122.0 vx= -0.3 vy= -0.0 vz= +0.0 th= 0.6 thr=1236.6kN p= 6.27
+    t=43.30 BURN_1 x=  +1.2 y= +0.2 px=  +1.4 py= +0.2 clr=  +8.6 pz=122.0 vx= -0.4 vy= -0.1 vz= +0.0 th= 0.3 thr=1235.3kN p= 5.87
+    t=44.30 BURN_1 x=  +0.9 y= +0.1 px=  +1.1 py= +0.1 clr=  +8.3 pz=122.0 vx= -0.3 vy= -0.0 vz= +0.0 th= 0.4 thr=1229.5kN p= 5.47
+    t=45.30 BURN_1 x=  +0.6 y= +0.1 px=  +0.8 py= +0.1 clr=  +8.0 pz=121.4 vx= -0.2 vy= -0.0 vz= -2.5 th= 0.4 thr= 639.3kN p= 5.17
+    t=46.30 BURN_1 x=  +0.4 y= +0.0 px=  +0.6 py= +0.1 clr=  +7.8 pz=118.1 vx= -0.2 vy= -0.0 vz= -3.2 th= 0.2 thr=1310.0kN p= 4.80
+    t=47.30 BURN_1 x=  +0.3 y= +0.0 px=  +0.4 py= +0.0 clr=  +7.6 pz=115.3 vx= -0.1 vy= -0.0 vz= -2.5 th= 0.3 thr=1292.1kN p= 4.38
+    t=48.30 BURN_1 x=  +0.1 y= +0.0 px=  +0.3 py= +0.0 clr=  +7.5 pz=113.1 vx= -0.1 vy= -0.0 vz= -1.9 th= 0.2 thr=1271.0kN p= 3.97
+    t=49.30 BURN_1 x=  +0.1 y= +0.0 px=  +0.2 py= +0.0 clr=  +7.5 pz=111.4 vx= -0.1 vy= -0.0 vz= -1.5 th= 0.1 thr=1260.4kN p= 3.56
+    t=50.30 BURN_1 x=  +0.0 y= -0.0 px=  +0.1 py= -0.0 clr=  +7.4 pz=110.1 vx= -0.1 vy= +0.0 vz= -1.1 th= 0.1 thr=1868.9kN p= 3.15
+    t=50.36 CAUGHT x=  +0.0 y= -0.0 px=  +0.1 py= -0.0 clr=  +7.4 pz=110.0 vx= -0.0 vy= -0.0 vz= -0.7 th= 0.1 thr=   0.0kN p= 3.11

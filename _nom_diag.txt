@@ -1,0 +1,108 @@
+=== runs/ship_catch_gnc_v3/f16_nom.csv | mtime=2026-12-24 13:46:46 | rows=1190 ===
+COLS: ['t_s', 'phase', 'n_eng', 'x_m', 'y_m', 'alt_above_rail_m', 'z_m', 'vx', 'vy', 'vz', 'qw', 'qx', 'qy', 'qz', 'tilt_deg', 'thrust_kn', 'prop_rem_t', 'arm_deg', 'flap_aft_left', 'flap_aft_right', 'flap_fwd_left', 'flap_fwd_right']
+  MAX_X   : t=26.65 BURN_3    n=3 x=+172.7 y= +31.4 px=+158.1 py= +30.2 clr=+165.52 z= 197.5 pz= 228.4 vx=  +0.1 vy= -2.5 vz= -31.0 tilt= 25.4 thr=1839.0 prop=15.99
+  MAX_|Y| : t=59.41 CAUGHT    n=0 x= +50.9 y= -66.9 px= +43.7 py= -45.4 clr=+51.06 z=  84.5 pz= 110.0 vx=  +7.0 vy=-11.5 vz= -23.2 tilt= 41.7 thr=   0.0 prop= 0.00
+  MIN_CLR : t=50.05 BURN_1    n=1 x= -34.1 y= +17.0 px= -22.1 py= +11.1 clr=-26.68 z= 106.6 pz= 138.0 vx=  -0.0 vy= -1.5 vz=  +2.1 tilt= 23.0 thr=1276.7 prop= 3.02
+  DRY     : t=57.00 BURN_1    n=1 x= +34.3 y= -39.0 px= +26.5 py= -27.7 clr=+33.88 z= 112.2 pz= 143.5 vx=  +6.9 vy=-12.0 vz=  +0.2 tilt= 23.6 thr= 288.0 prop= 0.01
+  FINAL   : t=59.41 CAUGHT    n=0 x= +50.9 y= -66.9 px= +43.7 py= -45.4 clr=+51.06 z=  84.5 pz= 110.0 vx=  +7.0 vy=-11.5 vz= -23.2 tilt= 41.7 thr=   0.0 prop= 0.00
+  TRANSITIONS:
+    t= 0.00 BELLYFLOP n=0 x=+150.0 y=+22.0 px=+184.1 py=+22.0 clr=+157.4 pz=1675.9 vx=  -8.0 vy= -1.5 vz= -54.0 tilt= 90.0 thr=   0.0 prop=22.00
+    t=17.60 FLIP      n=3 x= +29.8 y=+33.0 px= +63.7 py=+34.0 clr= +37.2 pz= 609.4 vx=  -3.5 vy= +1.0 vz= -59.9 tilt= 96.1 thr=   0.0 prop=22.00
+    t=21.10 BURN_3    n=3 x= +84.5 y=+35.8 px= +91.5 py=+35.7 clr= +91.8 pz= 436.8 vx= +29.3 vy= +0.3 vz= -44.8 tilt= 11.8 thr=3310.2 prop=19.39
+    t=29.20 BURN_2    n=2 x=+158.0 y=+24.7 px=+145.3 py=+25.2 clr=+152.7 pz= 158.8 vx= -11.4 vy= +0.1 vz= -24.5 tilt= 22.0 thr=1979.7 prop=14.45
+    t=30.40 BURN_1    n=1 x=+136.9 y=+22.7 px=+133.8 py=+19.8 clr=+141.2 pz= 143.0 vx= -21.6 vy= -5.4 vz=  -1.4 tilt=  7.2 thr=3403.0 prop=12.86
+    t=59.41 CAUGHT    n=0 x= +50.9 y=-66.9 px= +43.7 py=-45.4 clr= +51.1 pz= 110.0 vx=  +7.0 vy=-11.5 vz= -23.2 tilt= 41.7 thr=   0.0 prop= 0.00
+  TRACE FROM FLIP TO END (every ~1.5s, plus dense around MIN_CLR):
+    t=17.50 BELLYFLOP n=0 x= +30.1 y=+32.9 px= +64.1 py=+33.9 clr= +37.5 pz=615.4 vx= -3.6 vy= +1.0 vz=-60.0 th=96.1 thr=   0.0 p=22.0
+    t=19.00 FLIP   n=3 x= +36.0 y=+34.0 px= +69.6 py=+35.2 clr= +43.4 pz=531.6 vx=+13.1 vy= +0.6 vz=-64.2 th=80.1 thr=1839.0 p=21.2
+    t=20.50 FLIP   n=3 x= +67.1 y=+35.5 px= +84.3 py=+35.4 clr= +74.4 pz=462.6 vx=+28.1 vy= +0.7 vz=-54.4 th=30.2 thr=3310.2 p=20.0
+    t=22.00 BURN_3 n=3 x=+110.7 y=+36.4 px=+105.5 py=+35.6 clr=+112.9 pz=399.5 vx=+29.0 vy= +1.0 vz=-40.0 th= 9.0 thr=1839.0 p=18.8
+    t=23.50 BURN_3 n=3 x=+146.8 y=+36.8 px=+130.0 py=+34.5 clr=+137.3 pz=337.5 vx=+18.0 vy= -0.7 vz=-38.0 th=29.9 thr=1839.0 p=17.9
+    t=25.00 BURN_3 n=3 x=+165.6 y=+34.8 px=+150.6 py=+33.3 clr=+157.9 pz=282.8 vx= +8.6 vy= -1.7 vz=-35.3 th=26.3 thr=1839.0 p=17.0
+    t=26.50 BURN_3 n=3 x=+172.6 y=+31.7 px=+158.0 py=+30.5 clr=+165.4 pz=233.0 vx= +0.8 vy= -2.5 vz=-31.4 th=25.5 thr=1839.0 p=16.1
+    t=28.00 BURN_3 n=3 x=+168.6 y=+27.3 px=+154.5 py=+27.8 clr=+161.9 pz=189.3 vx= -6.2 vy= -3.9 vz=-27.4 th=24.4 thr=1839.0 p=15.2
+    t=29.50 BURN_2 n=2 x=+154.3 y=+24.8 px=+142.6 py=+23.5 clr=+149.9 pz=152.0 vx=-14.3 vy= +0.4 vz=-22.5 th=20.3 thr=4631.6 p=14.2
+    t=31.00 BURN_1 n=1 x=+123.9 y=+18.7 px=+127.0 py=+19.2 clr=+131.3 pz=143.6 vx=-21.3 vy= -7.3 vz= +1.9 th= 5.3 thr=1524.1 p=12.5
+    t=32.50 BURN_1 n=1 x= +98.4 y= +9.3 px=+108.2 py=+20.8 clr=+105.8 pz=142.9 vx=-12.1 vy= -4.1 vz= +1.5 th=26.2 thr=1621.7 p=11.7
+    t=34.00 BURN_1 n=1 x= +85.9 y=+11.4 px= +87.7 py=+25.3 clr= +93.3 pz=145.1 vx= -5.6 vy= +7.0 vz= +0.8 th=24.3 thr=1434.3 p=10.9
+    t=35.50 BURN_1 n=1 x= +76.9 y=+27.5 px= +66.8 py=+28.1 clr= +74.2 pz=146.1 vx= -8.2 vy=+12.9 vz= -1.4 th=17.2 thr=1334.9 p=10.3
+    t=37.00 BURN_1 n=1 x= +56.9 y=+42.6 px= +51.2 py=+28.4 clr= +58.6 pz=143.9 vx=-17.1 vy= +5.1 vz= +0.8 th=26.7 thr=1755.2 p= 9.4
+    t=38.50 BURN_1 n=1 x= +30.8 y=+40.8 px= +39.1 py=+29.2 clr= +38.2 pz=145.4 vx=-16.0 vy= -6.7 vz= +0.3 th=24.6 thr=1493.5 p= 8.7
+    t=40.00 BURN_1 n=1 x= +13.9 y=+29.5 px= +28.7 py=+26.7 clr= +21.3 pz=145.3 vx= -5.9 vy= -7.0 vz= +0.1 th=26.1 thr=1554.1 p= 7.9
+    t=41.50 BURN_1 n=1 x= +12.7 y=+19.5 px= +19.7 py=+16.0 clr= +20.1 pz=147.2 vx= +3.4 vy= -7.2 vz= -1.4 th=13.2 thr=1238.6 p= 7.3
+    t=43.00 BURN_1 n=1 x= +18.8 y= +6.4 px=  +8.4 py= +7.1 clr= +15.8 pz=144.0 vx= +1.7 vy=-10.0 vz= -1.6 th=17.7 thr=1230.7 p= 6.6
+    t=44.50 BURN_1 n=1 x= +14.3 y= -7.6 px=  +0.3 py= +3.7 clr=  +7.6 pz=136.4 vx= -8.6 vy= -7.0 vz= -3.3 th=31.8 thr=1591.8 p= 5.9
+    t=46.00 BURN_1 n=1 x=  -4.6 y=-10.3 px=  -6.7 py= +3.9 clr=  +0.7 pz=132.4 vx=-15.5 vy= +5.4 vz= -2.7 th=24.8 thr=2451.9 p= 5.1
+    t=46.55 BURN_1 n=1 x= -13.0 y= -5.6 px=  -8.9 py= +3.7 clr=  -5.6 pz=133.5 vx=-14.4 vy=+11.1 vz= +0.5 th=17.1 thr=2069.8 p= 4.7
+    t=47.05 BURN_1 n=1 x= -19.5 y= +0.3 px= -11.7 py= +3.2 clr= -12.1 pz=134.6 vx=-11.6 vy=+12.0 vz= +1.8 th=14.0 thr=1475.2 p= 4.4
+    t=47.55 BURN_1 n=1 x= -24.7 y= +6.0 px= -14.8 py= +3.4 clr= -17.3 pz=135.0 vx= -9.3 vy=+10.5 vz= +1.9 th=17.3 thr=1375.4 p= 4.2
+    t=48.05 BURN_1 n=1 x= -28.8 y=+10.9 px= -17.6 py= +4.2 clr= -21.4 pz=135.0 vx= -7.0 vy= +8.9 vz= +1.7 th=22.4 thr=1413.6 p= 4.0
+    t=48.55 BURN_1 n=1 x= -31.6 y=+14.6 px= -20.2 py= +5.5 clr= -24.2 pz=135.0 vx= -4.4 vy= +6.1 vz= +1.5 th=25.5 thr=1514.8 p= 3.7
+    t=49.05 BURN_1 n=1 x= -33.2 y=+16.9 px= -22.1 py= +7.1 clr= -25.9 pz=135.6 vx= -2.1 vy= +2.9 vz= +1.4 th=25.8 thr=1562.0 p= 3.5
+    t=49.55 BURN_1 n=1 x= -33.9 y=+17.5 px= -23.0 py= +9.1 clr= -26.5 pz=136.9 vx= -0.7 vy= -0.2 vz= +1.7 th=23.8 thr=1480.7 p= 3.2
+    t=50.05 BURN_1 n=1 x= -34.1 y=+17.0 px= -22.1 py=+11.1 clr= -26.7 pz=138.0 vx= -0.0 vy= -1.5 vz= +2.1 th=23.0 thr=1276.7 p= 3.0
+    t=50.55 BURN_1 n=1 x= -33.5 y=+16.4 px= -20.2 py=+12.1 clr= -26.1 pz=138.8 vx= +2.5 vy= -1.0 vz= +1.9 th=24.1 thr=1357.5 p= 2.8
+    t=51.05 BURN_1 n=1 x= -31.5 y=+16.0 px= -17.8 py=+11.8 clr= -24.1 pz=139.5 vx= +5.5 vy= -0.5 vz= +1.7 th=24.9 thr=1414.3 p= 2.6
+    t=51.55 BURN_1 n=1 x= -28.0 y=+15.9 px= -15.2 py=+10.2 clr= -20.6 pz=140.5 vx= +8.7 vy= -0.2 vz= +1.7 th=24.2 thr=1428.8 p= 2.4
+    t=52.05 BURN_1 n=1 x= -22.9 y=+15.7 px= -12.5 py= +7.3 clr= -15.5 pz=141.7 vx=+11.5 vy= -0.3 vz= +1.8 th=23.1 thr=1397.6 p= 2.1
+    t=52.55 BURN_1 n=1 x= -16.9 y=+15.2 px=  -9.6 py= +3.5 clr=  -9.5 pz=142.5 vx=+12.1 vy= -2.2 vz= +2.0 th=23.9 thr=1267.2 p= 1.9
+    t=54.05 BURN_1 n=1 x=  +1.4 y= +5.7 px=  +4.5 py= -8.3 clr=  +8.8 pz=143.2 vx=+13.0 vy=-10.6 vz= -0.9 th=24.9 thr=1178.3 p= 1.3
+    t=55.55 BURN_1 n=1 x= +21.0 y=-16.0 px= +16.3 py=-19.0 clr= +23.7 pz=144.3 vx=+11.4 vy=-18.5 vz= +1.2 th= 9.3 thr=1492.9 p= 0.6
+    t=57.05 BURN_1 n=1 x= +34.7 y=-39.6 px= +26.8 py=-28.0 clr= +34.2 pz=143.4 vx= +6.9 vy=-11.9 vz= -0.2 th=24.0 thr= 152.8 p= 0.0
+    t=58.55 BURN_1 n=1 x= +45.0 y=-57.0 px= +37.3 py=-38.8 clr= +44.7 pz=128.7 vx= +6.9 vy=-11.5 vz=-14.9 th=35.3 thr=   0.0 p= 0.0
+    t=59.41 CAUGHT n=0 x= +50.9 y=-66.9 px= +43.7 py=-45.4 clr= +51.1 pz=110.0 vx= +7.0 vy=-11.5 vz=-23.2 th=41.7 thr=   0.0 p= 0.0
+
+=== COM / FRAME CHECK ===
+  -- gnc/ship_gnc_v3.py --
+     248:         self.dry_com_b = R0.T @ (self.data.subtree_com[self.ship_bid] - p0)
+     260:             rb = R0.T @ (self.data.xipos[bid] - p0) - self.dry_com_b
+     300:         com_b = (self.dry_mass_kg * self.dry_com_b + m_lox * LOX_HEADER_POS_B + m_ch4 * CH4_HEADER_POS_B) / m_tot
+     302:         for mi, ri in ((self.dry_mass_kg, self.dry_com_b), (m_lox, LOX_HEADER_POS_B), (m_ch4, CH4_HEADER_POS_B)):
+     303:             d = ri - com_b
+     305:         return m_tot, com_b, 0.5 * (I_b + I_b.T)
+     314:         com_b: np.ndarray,
+     329:             r_s = np.array([0.0, 0.0, z_s], dtype=float) - com_b
+     349:             tau_tot += np.cross(np.array([0.0, 0.0, 24.5]) - com_b, f_lift)
+     358:             r_cp = fl.hinge_pos_b + Rz @ fl.cp_local - com_b
+     612:         com_z_loc = float(globals().get("COM_LOCAL_Z", 0.50 * PIN_BOTTOM_LOCAL_Z))
+     922:         com_b: np.ndarray,
+     929:             B[:, j] = np.cross(pos_b - com_b, fdir_b)
+     947:                 tau_tot += np.cross(pos_b - com_b, fj)
+    1029:     com_b: np.ndarray,
+    1034:     _, tau0, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, q_cur, com_b)
+    1043:         _, tp, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, qp, com_b)
+    1142:         com_b: np.ndarray,
+    1180:                 self.flap_q = solve_flap_trim(self.plant, v_rel_b, w_nav, rho, a_snd, com_b, tau_fl_des, self.flap_q, DT_OUTER)
+    1230:         com_b: np.ndarray,
+    1245:             _, tau_rcs, _ = self.rcs.allocate(self.phase, I_b @ (0.5 * e_b - 0.8 * w_nav), com_b)
+    1248:             L_tvc = max(1.0, float(com_b[2]) - SL_THROAT_Z_B)
+    1253:             tau_tvc = self.clamp_tvc_torque(tau_cmd, thrust_actual_n, n_eng_actual, com_b)
+    1255:             _, tau_rcs, _ = self.rcs.allocate(self.phase, tau_cmd - tau_tvc, com_b)
+    1260:             tau_tvc = self.clamp_tvc_torque(tau_cmd, thrust_actual_n, n_eng_actual, com_b)
+    1261:             _, tau_rcs, _ = self.rcs.allocate(self.phase, np.array([0.0, 0.0, tau_cmd[2] - tau_tvc[2]]), com_b)
+    1279:     def clamp_tvc_torque(tau_cmd: np.ndarray, thrust_n: float, n_eng: int, com_b: np.ndarray) -> np.ndarray:
+    1282:         L_tvc = max(1.0, float(com_b[2]) - SL_THROAT_Z_B)
+  -- sim/ship_catch_gnc_v3.py --
+      52:     tag: str = "f16_nom_321",
+      61:     # Initial bellyflop state matching f16_nom_321 start envelope
+      62:     r_w = np.array([150.0, 22.0, Z_SHIP_CATCH_W + from_alt_m], dtype=float)
+      84:         mass_kg, com_b, I_b = plant.mass_state(engine.m_prop)
+      97:             pos_nav = r_w if truth_nav else ekf.p
+      98:             vel_nav = v_w if truth_nav else ekf.v
+     101:             gnc.step_outer(t, pos_nav, vel_nav, q_nav, w_nav, mass_kg, com_b, I_b, rho, a_snd, wind_w, engine)
+     103:         pos_nav = r_w if truth_nav else ekf.p
+     108:         cmd = gnc.step_inner(t, q_nav, w_nav, pin_nav, com_b, I_b, engine.thrust_actual, engine.n_eng_active, DT_SIM)
+     112:         L_tvc = max(1.0, float(com_b[2]) - SL_THROAT_Z_B)
+     131:         f_aero_b, tau_aero_b, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, cmd.flap_cmd, com_b)
+     132:         f_rcs_b, tau_rcs_b, _ = gnc.rcs.allocate(gnc.phase, cmd.tau_rcs_b, com_b)
+     185:         r_w = r_w + v_w * DT_SIM
+     232:     ap.add_argument("--suite", action="store_true")
+     233:     ap.add_argument("--from-alt", type=float, default=1600.0)
+     234:     ap.add_argument("--header-t", type=float, default=22.0)
+     235:     ap.add_argument("--cd-scale", type=float, default=1.0)
+     236:     ap.add_argument("--wind", nargs=2, type=float, default=[0.0, 0.0], metavar=("WX", "WY"))
+     237:     ap.add_argument("--engine-out", type=int, default=None)
+     238:     ap.add_argument("--truth", action="store_true")
+     239:     ap.add_argument("--seed", type=int, default=0)
+     242:     if args.suite:
+     243:         run_case(args.from_alt, args.header_t, None, args.cd_scale, tuple(args.wind), args.truth, args.seed, tag="f16_nom_321")
