@@ -735,6 +735,10 @@
   </asset>
   <worldbody>
     <body name="ship_v3" pos="0 0 75.86">
+      <camera name="cam_ship_aft_flap" pos="5.20 -5.80 14.50" xyaxes="0.000000 -0.988372 -0.152057 0.991166 0.020167 -0.131086" fovy="74" />
+      <camera name="cam_ship_fwd_flap" pos="5.40 -5.00 41.50" xyaxes="0.000000 -0.992560 -0.121754 0.992669 0.014715 -0.119962" fovy="66" />
+      <camera name="cam_ship_engine_bay" pos="5.10 -1.60 -0.50" xyaxes="0.000000 -0.993050 -0.117695 0.936282 0.041340 -0.348807" fovy="82" />
+      <camera name="cam_ship_belly_nadir" pos="-5.40 -3.20 26.00" xyaxes="0.087099 0.996200 -0.000000 -0.107823 0.009427 0.994125" fovy="78" />
       <freejoint name="ship_freejoint" />
       <inertial pos="-0.39163 0.00000 20.59245" mass="101800.00" fullinertia="20772807.01 20852103.91 1580604.97 0.00 -34185.00 0.00" />
       <geom name="hull_steel" type="cylinder" pos="0 0 19.8500" size="4.50 16.2500" material="stainless_steel_mat" contype="1" conaffinity="1" condim="4" friction="0.75 0.02 0.02" />

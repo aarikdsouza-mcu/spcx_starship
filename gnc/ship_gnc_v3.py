@@ -495,13 +495,13 @@ def build_hover_trans_lqr(
 # Long-Range Bellyflop Glide Guidance (fixed dt_outer bug + V3 keyhole)
 # ============================================================================
 class LongRangeGlideGuidance:
-    """Closed-loop bellyflop bank/pitch guidance steering toward the FLIP keyhole."""
+    """Closed-loop bellyflop yaw-pitch guidance steering toward the FLIP keyhole."""
 
     def __init__(
         self,
-        keyhole_xy: tuple[float, float] = (5.0, 0.0),
+        keyhole_xy: tuple[float, float] = (8.0, 0.0),
         dt_outer: float = DT_OUTER,
-        max_tilt_deg: float = 18.0,
+        max_tilt_deg: float = 12.0,
     ):
         self.target_xy = np.array(keyhole_xy, dtype=float)
         self.dt_outer = float(dt_outer)
@@ -511,6 +511,8 @@ class LongRangeGlideGuidance:
     def reset(self) -> None:
         self.wind_int_xy = np.zeros(2, dtype=float)
         self._a_xy_filt = np.zeros(2, dtype=float)
+        self._dyaw_rad = 0.0
+        self.yaw_des_rad = CATCH_YAW_RAD
 
     def compute_leeward_dir(
         self,
@@ -522,32 +524,44 @@ class LongRangeGlideGuidance:
         dt_use = self.dt_outer if dt is None else float(dt)
         err_xy = self.target_xy - pos_w[:2]
         vz_mag = max(abs(float(vel_w[2])), 15.0)
-        t_rem = float(np.clip((alt_above_rail - 370.0) / vz_mag, 3.5, 60.0))
+        t_rem = float(np.clip((alt_above_rail - 360.0) / vz_mag, 3.5, 60.0))
 
-        # Desired horizontal velocity toward keyhole, capped gently for bellyflop L/D
-        v_des_xy = np.clip(err_xy / max(0.65 * t_rem, 3.0), -22.0, 22.0)
-        a_raw = 0.50 * (v_des_xy - vel_w[:2])
+        # Match natural bellyflop glide pace (avoids early dive + late overshoot)
+        v_des_xy = np.clip(err_xy / max(0.85 * t_rem, 4.0), -18.0, 18.0)
+        a_raw = 0.35 * (v_des_xy - vel_w[:2])
 
-        # Wind-drift integrator using actual outer loop dt (enough authority for crosswind trim)
-        self.wind_int_xy = np.clip(self.wind_int_xy + 0.06 * err_xy * dt_use, -5.0, 5.0)
-        a_raw = a_raw + 0.15 * self.wind_int_xy
+        # Anti-windup wind integrator (only integrate small errors when unsaturated)
+        a_max = G0 * math.tan(self.max_tilt_rad)
+        if float(np.linalg.norm(err_xy)) < 40.0 and float(np.linalg.norm(self._a_xy_filt)) < 0.85 * a_max:
+            self.wind_int_xy = np.clip(self.wind_int_xy + 0.008 * err_xy * dt_use, -0.8, 0.8)
+        a_raw = a_raw + 0.10 * self.wind_int_xy
 
-        # Rate-limit tilt acceleration with actual outer loop dt
+        # Slew-limit and immediately clamp internal state (prevents slew windup)
         da = a_raw - self._a_xy_filt
         dn = float(np.linalg.norm(da))
-        max_step = 4.0 * dt_use
+        max_step = 2.0 * dt_use
         if dn > max_step and dn > 1e-9:
             da *= max_step / dn
-        self._a_xy_filt = self._a_xy_filt + da
-
-        # Convert desired lateral accel into leeward (+X_b) tilt away from vertical
-        a_max = G0 * math.tan(self.max_tilt_rad)
-        a_xy = self._a_xy_filt.copy()
+        a_xy = self._a_xy_filt + da
         am = float(np.linalg.norm(a_xy))
         if am > a_max and am > 1e-9:
             a_xy *= a_max / am
-        # Note: tilting +X_b leeward toward +dx angles belly drag force toward +dx
-        n_up = np.array([float(a_xy[0]), float(a_xy[1]), G0], dtype=float)
+        self._a_xy_filt = a_xy
+
+        # Smooth yaw-pitch crossrange steering (axisymmetric crossflow ignores pure roll!)
+        ax_c, ay_c = float(a_xy[0]), float(a_xy[1])
+        dyaw_raw = math.atan2(ay_c * math.tanh(ax_c / 0.5), max(abs(ax_c), 0.7))
+        dyaw_raw = float(np.clip(dyaw_raw, -math.radians(30.0), math.radians(30.0)))
+        dyaw_fade = float(np.clip((alt_above_rail - 430.0) / 140.0, 0.0, 1.0))
+        dyaw_tgt = dyaw_raw * dyaw_fade
+        max_dyaw = math.radians(15.0) * dt_use
+        self._dyaw_rad += float(np.clip(dyaw_tgt - self._dyaw_rad, -max_dyaw, max_dyaw))
+        self.yaw_des_rad = CATCH_YAW_RAD + self._dyaw_rad
+
+        # Pure-pitch command along yaw_des_rad (zero parasitic roll flap saturation)
+        cd, sd = math.cos(self._dyaw_rad), math.sin(self._dyaw_rad)
+        a_along = float(np.clip(ax_c * cd + ay_c * sd, -a_max, a_max))
+        n_up = np.array([a_along * cd, a_along * sd, G0], dtype=float)
         return n_up / float(np.linalg.norm(n_up))
 
 
@@ -586,11 +600,14 @@ class LCVxHoverSolver:
         if phase == "BURN_3" and n_max_avail >= 3:
             a_net_2 = (2.0 * 0.90 * THRUST_SL_NOM_N / mass_kg) - G0
             if (
-                t_in >= 1.5
-                and vz > -40.0
-                and tilt_deg < 26.0
+                t_in >= 3.5
+                and tilt_deg < 24.0
                 and a_net_2 > 8.0
-                and (alt_above <= 260.0 or vz > -26.0)
+                and (
+                    (vz > -28.0 and lat_err <= 28.0 and alt_above <= 190.0)
+                    or vz > -18.0
+                    or (t_in >= 6.5 and vz > -26.0 and alt_above <= 220.0)
+                )
             ):
                 return "BURN_2"
         elif phase == "BURN_2":
@@ -598,22 +615,22 @@ class LCVxHoverSolver:
             d_stop_1 = (min(0.0, vz) ** 2) / max(2.0 * a_net_1, 1.0)
             aligned_drop = (
                 t_in >= 2.0
-                and alt_above <= 36.0
+                and alt_above <= 20.0
                 and alt_above > 1.25 * d_stop_1
-                and vz > -11.0
-                and tilt_deg < 11.0
-                and lat_err <= 6.5
-                and vxy <= 3.8
+                and vz > -8.5
+                and tilt_deg < 8.0
+                and lat_err <= 2.5
+                and vxy <= 1.8
                 and a_net_1 > 3.5
             )
             low_commit = (
                 t_in >= 1.5
-                and alt_above <= 20.0
+                and alt_above <= 14.0
                 and alt_above > 1.15 * d_stop_1
-                and vz > -7.5
-                and tilt_deg < 12.0
-                and lat_err <= 10.0
-                and vxy <= 4.5
+                and vz > -6.5
+                and tilt_deg < 10.0
+                and lat_err <= 4.5
+                and vxy <= 2.5
                 and a_net_1 > 3.5
             )
             if aligned_drop or low_commit:
@@ -639,14 +656,14 @@ class LCVxHoverSolver:
         vz = float(vel_ship[2])
 
         # Fixed hover-gate latch: lock into Stage 2 once upright, slow, and centered over the slot
-        hover_alt = 12.0
+        hover_alt = 6.0
         if (
             not self._hover_locked
             and n_eng == 1
-            and alt_above < hover_alt + 6.0
-            and abs(vz) < 3.0
-            and lat_err < 1.0
-            and v_xy_mag < 1.2
+            and alt_above < hover_alt + 4.0
+            and abs(vz) < 4.0
+            and lat_err < 1.6
+            and v_xy_mag < 1.8
         ):
             self._hover_locked = True
 
@@ -662,7 +679,7 @@ class LCVxHoverSolver:
         # Cliff-free vertical law: never drop hover altitude just because pos_ship passes x=0 while tilted
         if self._hover_locked:
             self.last_stage = "SLOT_DESCEND"
-            vz_des = -float(np.clip(1.10 + 2.70 * (alt_above / hover_alt), 1.10, 3.80))
+            vz_des = -float(np.clip(1.80 + 3.40 * (alt_above / hover_alt), 1.80, 5.20))
             a_z = G0 + 3.2 * (vz_des - vz)
             th_cap_rad = math.radians(5.0)
             f_z_req = mass_kg * a_z
@@ -672,9 +689,9 @@ class LCVxHoverSolver:
                 float(np.clip((8.0 - tilt_est_deg) / 5.0, 0.0, 1.0))
                 * float(np.clip((3.0 - lat_err) / 2.0, 0.0, 1.0))
             )
-            base_off = (1.0 - upright_c) * hover_alt + upright_c * min(hover_alt, max(4.0, alt_above))
+            base_off = (1.0 - upright_c) * hover_alt + upright_c * min(hover_alt, max(1.5, alt_above))
             far_xy = max(float(np.linalg.norm(pos_ship[:2] - HOVER_TARGET[:2])), lat_err)
-            extra_off = min(14.0, 0.70 * max(0.0, far_xy - 4.0)) if alt_above < 45.0 else 0.0
+            extra_off = min(5.0, 0.35 * max(0.0, far_xy - 5.0)) if alt_above < 35.0 else 0.0
             z_err = (RAIL_Z_TOP_W + base_off + extra_off) - float(pin_pos[2])
 
             a_avail_net = max(2.0, (0.85 * t_cap / mass_kg) - G0)
@@ -1173,20 +1190,23 @@ class ShipV3GNCExecutive:
             thr_plan = 0.56 if n_ign >= 3 else 0.68
             a_plan = max(6.0, (thr_plan * n_ign * THRUST_SL_NOM_N / mass_kg) - G0)
             h_stop = (vz_abs ** 2) / (2.0 * a_plan)
-            h_flip = vz_abs * 1.9
-            h_trig = max(370.0, h_stop + h_flip + 80.0)
+            h_flip = vz_abs * 1.6
+            h_trig = max(340.0, h_stop + h_flip + 70.0)
             if alt_above <= h_trig:
                 self._enter("FLIP", t)
                 self._n_eng = n_ign
                 self.hover.reset()
             else:
                 x_lee_des = self.glide.compute_leeward_dir(pos_nav, vel_nav, alt_above, DT_OUTER)
-                self._q_des = belly_vec_to_quat(x_lee_des, CATCH_YAW_RAD)
+                self._q_des = belly_vec_to_quat(x_lee_des, self.glide.yaw_des_rad)
                 self._n_eng = 0
                 self._thrust_cmd = 0.0
-                # Flap trim targets desired bellyflop attitude
+                # Braking-limited flap rate controller (stops 72/120 deg overshoot)
                 e_b = att_err_body(q_nav, self._q_des)
-                tau_fl_des = I_b @ (3.2 * e_b - 2.6 * w_nav)
+                e_abs = np.abs(e_b)
+                w_lim = np.minimum(0.14, np.minimum(1.6 * e_abs, np.sqrt(2.0 * 0.032 * e_abs)))
+                w_des = np.sign(e_b) * w_lim
+                tau_fl_des = I_b @ (3.5 * (w_des - w_nav))
                 v_rel_b = R_nav.T @ (vel_nav - wind_w)
                 self.flap_q = solve_flap_trim(self.plant, v_rel_b, w_nav, rho, a_snd, com_b, tau_fl_des, self.flap_q, DT_OUTER)
 
@@ -1194,8 +1214,8 @@ class ShipV3GNCExecutive:
             # Hold upright target with pure-pitch flip (no yaw twist)
             self._q_des = thrust_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
             self._n_eng = n_max_avail
-            # Lower throttle while nose is horizontal (reduces east drift), raise at tilt <= 55 deg for TVC braking
-            thr_frac = 0.25 if tilt_deg > 55.0 else (0.35 if n_max_avail >= 3 else 0.45)
+            # Low throttle while horizontal limits east drift; stronger once nose rises
+            thr_frac = 0.25 if tilt_deg > 55.0 else (0.42 if n_max_avail >= 3 else 0.52)
             self._thrust_cmd = thr_frac * n_max_avail * THRUST_SL_NOM_N
             # Fold aft flaps leeward & open fwd flaps windward to assist flip rotation
             self.flap_q = {

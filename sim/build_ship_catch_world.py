@@ -58,14 +58,14 @@ def make_standalone_root() -> ET.Element:
     ET.SubElement(vis, "quality", {"shadowsize": "8192", "offsamples": "8"})
     ET.SubElement(vis, "global", {"offwidth": "1920", "offheight": "1080", "fovy": "45"})
     ET.SubElement(vis, "headlight", {"ambient": "0.28 0.30 0.34", "diffuse": "0.35 0.35 0.36", "specular": "0.18 0.18 0.20"})
-    ET.SubElement(vis, "rgba", {"haze": "0.74 0.82 0.92 1"})
-    ET.SubElement(vis, "map", {"znear": "0.0015", "zfar": "20000", "shadowscale": "0.6", "fogstart": "12000", "fogend": "85000"})
+    ET.SubElement(vis, "rgba", {"fog": "0.58 0.78 0.96 1", "haze": "0.62 0.81 0.96 1"})
+    ET.SubElement(vis, "map", {"znear": "0.0015", "zfar": "428.6", "shadowscale": "0.6", "fogstart": "200.0", "fogend": "400.0"})
     ET.SubElement(root, "statistic", {"center": "0 0 95", "extent": "140"})
 
     asset = ET.SubElement(root, "asset")
     ET.SubElement(asset, "texture", {
         "name": "starbase_sky", "type": "skybox", "builtin": "gradient",
-        "rgb1": "0.12 0.30 0.64", "rgb2": "0.86 0.80 0.72", "width": "1024", "height": "1024",
+        "rgb1": "0.08 0.28 0.72", "rgb2": "0.58 0.78 0.96", "width": "1024", "height": "1024",
     })
     if SAT_PNG.exists():
         ET.SubElement(asset, "texture", {"name": "starbase_sat_tex", "type": "2d", "file": SAT_PNG.name})
@@ -76,7 +76,7 @@ def make_standalone_root() -> ET.Element:
     else:
         ET.SubElement(asset, "texture", {
             "name": "fallback_grid", "type": "2d", "builtin": "checker",
-            "rgb1": "0.32 0.34 0.30", "rgb2": "0.27 0.29 0.26", "width": "512", "height": "512",
+            "rgb1": "0.08 0.28 0.72", "rgb2": "0.58 0.78 0.96", "width": "512", "height": "512",
         })
         ET.SubElement(asset, "material", {
             "name": "fallback_ground_mat", "texture": "fallback_grid", "texrepeat": "400 400",
@@ -254,9 +254,40 @@ def build() -> None:
     if vmap is None:
         vmap = ET.SubElement(vis, "map")
     znear_frac = float(np.clip(0.20 / extent, 1.0e-4, 0.01))
-    zfar_frac = max(250000.0, 2.2 * max_ground) / extent
+    zfar_frac = 60000.0 / extent  # capped to prevent MuJoCo 4.1 skybox clipping
     vmap.attrib["znear"] = f"{znear_frac:.6f}"
     vmap.attrib["zfar"] = f"{zfar_frac:.1f}"
+    vmap.attrib["fogstart"] = f"{28000.0 / extent:.3f}"
+    vmap.attrib["fogend"] = f"{56000.0 / extent:.3f}"
+
+    # [UPGRADE: blue sky + SE sun + side cams]
+    _asset_u = root.find("asset")
+    if _asset_u is not None:
+        _sky_u = _asset_u.find("./texture[@name='starbase_sky']")
+        if _sky_u is not None:
+            _sky_u.attrib.update({"builtin": "gradient", "rgb1": "0.08 0.28 0.72", "rgb2": "0.58 0.78 0.96", "width": "1024", "height": "1024"})
+    _rgba_u = vis.find("rgba")
+    if _rgba_u is None:
+        _rgba_u = ET.SubElement(vis, "rgba")
+    _rgba_u.attrib["fog"] = "0.58 0.78 0.96 1"
+    _rgba_u.attrib["haze"] = "0.62 0.81 0.96 1"
+    _sun_u = wb.find("./light[@name='sun']")
+    if _sun_u is not None:
+        _sun_u.attrib.update({"pos": "240 -260 360", "dir": "-0.4755 0.5151 -0.7132", "diffuse": "0.96 0.92 0.86"})
+    _fill_u = wb.find("./light[@name='fill']")
+    if _fill_u is not None:
+        _fill_u.attrib.update({"pos": "-220 240 210", "dir": "0.5678 -0.6195 -0.5420", "diffuse": "0.34 0.39 0.46"})
+    _side_cams = [
+        ("cam_tower_side_far",   {"pos": "-4.00 -290.00 86.00", "xyaxes": "1.000000 0.000000 0.000000 0.000000 0.000000 1.000000", "fovy": "42"}),
+        ("cam_tower_side_track", {"pos": "-4.00 -310.00 45.00", "mode": "targetbody", "target": "ship_v3", "fovy": "38"}),
+        ("cam_tower_side_hero",  {"pos": "-4.00 -210.00 38.00", "xyaxes": "1.000000 0.000000 0.000000 0.000000 -0.213974 0.976839", "fovy": "46"}),
+    ]
+    _sc_names = {n for n, _ in _side_cams}
+    for _c in list(wb.findall("camera")):
+        if _c.attrib.get("name") in _sc_names:
+            wb.remove(_c)
+    for _idx, (_nm, _attrs) in enumerate(_side_cams):
+        wb.insert(_idx, ET.Element("camera", {"name": _nm, **_attrs}))
 
     # Add dedicated Ship catch cameras (skip if name already present)
     existing_cams = inc_cams | {c.attrib.get("name", "") for c in wb.findall("camera")}

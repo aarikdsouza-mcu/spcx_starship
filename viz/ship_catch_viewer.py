@@ -633,7 +633,7 @@ def render_user_scene(
             (0.18, 6.80, 7.00),
             (CARRIAGE_EAST_X, 0.0, rail_z - 1.2),
             np.eye(3), wall_rgba, emission=0.8 if intrude else 0.25,
-            label="CARRIAGE STRIKE!" if intrude else "KEEP-OUT x=-11.88m",
+            label="CARRIAGE STRIKE!" if intrude else "",
         )
         # Catch target crosshair at (0, 0, rail_z)
         tx = np.array([2.2, 0.0, 0.0])
@@ -751,22 +751,31 @@ def render_user_scene(
     return idx
 
 
-def director_target(st: dict, pin_w: np.ndarray) -> tuple[np.ndarray, float, float, float]:
+def director_target(
+    st: dict,
+    pin_w: np.ndarray,
+    ship_R: np.ndarray | None = None,
+) -> tuple[np.ndarray, float, float, float]:
     """Return (lookat, distance, azimuth_deg, elevation_deg) tuned per catch phase."""
     ph = st["phase"]
-    ship_mid = st["pos"] + np.array([0.0, 0.0, 22.0])
+    if ship_R is not None:
+        ship_mid = st["pos"] + ship_R @ np.array([0.0, 0.0, 22.0])
+    else:
+        ship_mid = st["pos"] + np.array([0.0, 0.0, 22.0])
+    rail_anchor = np.array([0.0, 0.0, RAIL_TOP_Z])
     if ph in ("BELLYFLOP", "GLIDE"):
-        return ship_mid, 128.0, 148.0, -8.0
+        return ship_mid, 165.0, 142.0, -10.0
     if ph == "FLIP":
-        return ship_mid - np.array([0.0, 0.0, 4.0]), 118.0, 118.0, 6.0
+        look = 0.85 * ship_mid + 0.15 * rail_anchor
+        return look, 145.0, 126.0, -8.0
     if ph == "BURN_3":
-        look = 0.65 * ship_mid + 0.35 * np.array([0.0, 0.0, RAIL_TOP_Z])
-        return look, 148.0, 130.0, -5.0
+        look = 0.72 * ship_mid + 0.28 * rail_anchor
+        return look, 168.0, 122.0, -10.0
     if ph == "BURN_2":
-        look = 0.50 * np.array([pin_w[0], pin_w[1], pin_w[2]]) + 0.50 * np.array([0.0, 0.0, RAIL_TOP_Z])
-        return look, 98.0, 108.0, -4.0
-    # BURN_1 / CATCH: side-south view right down the chopstick rail gap
-    return np.array([float(pin_w[0]) * 0.4, 0.0, RAIL_TOP_Z - 3.0]), 66.0, 96.0, -4.0
+        look = 0.55 * np.array([pin_w[0], pin_w[1], pin_w[2]]) + 0.45 * np.array([0.0, 0.0, RAIL_TOP_Z - 6.0])
+        return look, 142.0, 108.0, -8.0
+    # BURN_1 / CATCH: elevated 3/4 south view fitting full 52.1 m Ship, plumes, tower crown, and apron
+    return np.array([float(pin_w[0]) * 0.35, 0.0, RAIL_TOP_Z - 10.0]), 118.0, 102.0, -7.0
 
 
 def run_settle_mode(m: mujoco.MjModel, d: mujoco.MjData, h: dict) -> None:
@@ -979,7 +988,7 @@ def main() -> None:
                         # User switched to a fixed XML camera with [ / ]
                         state["director"] = False
                     else:
-                        tgt, dist, az, el = director_target(st, pin_w)
+                        tgt, dist, az, el = director_target(st, pin_w, ship_R)
                         if not cam_init:
                             viewer.cam.lookat[:] = tgt
                             viewer.cam.distance = dist

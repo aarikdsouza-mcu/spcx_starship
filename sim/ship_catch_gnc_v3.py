@@ -41,14 +41,14 @@ OUT_DIR = Path("runs/ship_catch_gnc_v3")
 
 
 def run_case(
-    from_alt_m: float = 1600.0,
+    from_alt_m: float = 3500.0,
     header_t: float = 22.0,
     engine_out: int | None = None,
     cd_scale: float = 1.0,
     wind: tuple[float, float] = (0.0, 0.0),
     truth_nav: bool = False,
     seed: int = 0,
-    max_time_s: float = 60.0,
+    max_time_s: float = 140.0,
     tag: str = "f16_nom_321",
 ) -> dict:
     plant = ShipV3Plant("sim/models/ship_v3.xml", cd_scale=cd_scale)
@@ -60,7 +60,7 @@ def run_case(
 
     # Initial bellyflop state matching f16_nom_321 start envelope
     r_w = np.array([150.0, 22.0, Z_SHIP_CATCH_W + from_alt_m], dtype=float)
-    v_w = np.array([-8.0, -1.5, -54.0], dtype=float)
+    v_w = np.array([-8.0, -1.5, -62.0], dtype=float)
     q_wb = belly_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
     w_b = np.zeros(3, dtype=float)
     wind_w = np.array([wind[0], wind[1], 0.0], dtype=float)
@@ -230,7 +230,7 @@ def run_case(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite", action="store_true")
-    ap.add_argument("--from-alt", type=float, default=1600.0)
+    ap.add_argument("--from-alt", type=float, default=3500.0)
     ap.add_argument("--header-t", type=float, default=22.0)
     ap.add_argument("--cd-scale", type=float, default=1.0)
     ap.add_argument("--wind", nargs=2, type=float, default=[0.0, 0.0], metavar=("WX", "WY"))
