@@ -237,14 +237,13 @@ class ShipV3AeroModel:
         cd_eff = (
             cd_ax * S_REF_AXIAL * abs(u[2]) + cd_belly * S_BELLY_BODY * (s_lat_norm ** 2)
         ) / max(s_eff, 1e-4)
-        f_body_drag = -q * s_eff * cd_eff * u
-
-        # Windward belly lift (+X skyward for alpha < 90 deg, u_x < 0)
-        c_l_body = 0.85 * math.sin(alpha) * math.cos(alpha) * (1.0 if mach > 1.5 else 0.7)
-        n_belly_lee = np.array([1.0, 0.0, 0.0])
-        l_dir = n_belly_lee - np.dot(n_belly_lee, u) * u
-        ln = float(np.linalg.norm(l_dir))
-        f_body_lift = (q * S_BELLY_BODY * c_l_body * (l_dir / ln)) if ln > 1e-4 else np.zeros(3)
+        # Axial + crossflow normal decomposition (no sign flip across alpha = 90 deg)
+        f_body_drag = np.array([
+            -q * S_BELLY_BODY * cd_belly * s_lat_norm * u[0],
+            -q * S_BELLY_BODY * cd_belly * s_lat_norm * u[1],
+            -q * S_REF_AXIAL * cd_ax * abs(u[2]) * u[2],
+        ], dtype=float)
+        f_body_lift = np.zeros(3, dtype=float)
 
         # Body center of pressure (hypersonic aft shift vs subsonic/supersonic nose shift)
         cp_z = (0.480 if mach > 5.0 else (0.505 if mach > 1.2 else 0.495)) * L_TOTAL

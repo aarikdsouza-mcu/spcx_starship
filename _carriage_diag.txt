@@ -1,0 +1,380 @@
+=== runs/ship_catch_gnc_v3/f16_nom_321.csv | mtime=2026-12-24 13:16:53 | rows=1200 ===
+  MIN_X         : t=47.60 p=BURN_1    n=1 x= -43.31 pin_x= -34.31 clr=-39.93 z=111.46 pin_z=144.39 vx= +0.04 vz= +1.68 tilt=15.24 thr=1108.5 prop= 5.30
+  MIN_CLR(-7.88): t=47.60 p=BURN_1    n=1 x= -43.31 pin_x= -34.31 clr=-39.93 z=111.46 pin_z=144.39 vx= +0.04 vz= +1.68 tilt=15.24 thr=1108.5 prop= 5.30
+  MAX_X         : t=29.40 p=BURN_2    n=2 x=+243.75 pin_x=+231.82 clr=+235.20 z=149.07 pin_z=181.04 vx= -0.05 vz=-32.67 tilt=20.53 thr=2479.2 prop=14.60
+  FINAL         : t=59.95 p=BURN_1    n=1 x=+122.00 pin_x=+120.77 clr=+124.15 z=111.92 pin_z=146.02 vx=+24.15 vz= +0.14 tilt= 2.85 thr=1010.2 prop= 0.49
+  TRANSITIONS:
+    t= 0.00 BELLYFLOP n=0 x=+150.00 pin_x=+184.14 clr=+153.38 z=1675.86 pin_z=1675.86 vx= -8.00 vz=-54.00 tilt=90.00 thr=   0.0 prop=22.00
+    t=17.60 FLIP      n=3 x= +29.78 pin_x= +63.71 clr=+33.16 z=613.11 pin_z=609.44 vx= -3.52 vz=-59.94 tilt=96.11 thr=   0.0 prop=22.00
+    t=21.25 BURN_3    n=3 x=+107.88 pin_x=+108.85 clr=+111.26 z=407.43 pin_z=441.56 vx=+32.10 vz=-32.06 tilt= 1.62 thr=3825.1 prop=18.45
+    t=22.50 BURN_2    n=2 x=+146.55 pin_x=+137.46 clr=+140.84 z=372.17 pin_z=405.06 vx=+29.41 vz=-25.89 tilt=15.64 thr=1839.0 prop=17.63
+    t=38.75 BURN_1    n=1 x= +80.23 pin_x= +72.27 clr=+75.65 z=112.85 pin_z=145.99 vx=-26.32 vz= -0.17 tilt=13.99 thr=1381.5 prop= 9.15
+  WINDOW AROUND MIN_CLR (every ~0.4s):
+    t=43.10 BURN_1 n=1 x= -15.0 px=  -5.8 clr=-11.6 z=108.8 pz=141.7 vx=-14.7 ax=+2.00 vz= -6.2 tilt=15.6 thr= 613.0
+    t=43.50 BURN_1 n=1 x= -20.6 px= -11.5 clr=-17.2 z=106.4 pz=139.3 vx=-13.0 ax=+5.82 vz= -5.0 tilt=15.5 thr=2447.7
+    t=43.90 BURN_1 n=1 x= -25.3 px= -16.4 clr=-22.0 z=105.1 pz=138.0 vx=-10.7 ax=+5.54 vz= -1.6 tilt=15.2 thr=2452.0
+    t=44.30 BURN_1 n=1 x= -29.2 px= -20.4 clr=-25.8 z=105.1 pz=138.1 vx= -8.7 ax=+3.82 vz= +1.2 tilt=14.9 thr=1749.2
+    t=44.70 BURN_1 n=1 x= -32.4 px= -23.8 clr=-29.0 z=105.7 pz=138.8 vx= -7.5 ax=+2.66 vz= +1.9 tilt=14.6 thr=1353.5
+    t=45.10 BURN_1 n=1 x= -35.2 px= -26.7 clr=-31.9 z=106.5 pz=139.6 vx= -6.5 ax=+2.56 vz= +2.0 tilt=14.7 thr=1293.0
+    t=45.50 BURN_1 n=1 x= -37.6 px= -29.0 clr=-34.2 z=107.3 pz=140.3 vx= -5.5 ax=+2.52 vz= +2.0 tilt=14.7 thr=1279.9
+    t=45.90 BURN_1 n=1 x= -39.6 px= -30.9 clr=-36.2 z=108.1 pz=141.1 vx= -4.5 ax=+2.50 vz= +2.0 tilt=14.6 thr=1276.2
+    t=46.30 BURN_1 n=1 x= -41.2 px= -32.4 clr=-37.8 z=108.9 pz=141.9 vx= -3.4 ax=+2.68 vz= +2.0 tilt=14.9 thr=1280.5
+    t=46.70 BURN_1 n=1 x= -42.3 px= -33.4 clr=-38.9 z=109.7 pz=142.7 vx= -2.3 ax=+2.80 vz= +2.0 tilt=15.2 thr=1281.8
+    t=47.10 BURN_1 n=1 x= -43.0 px= -34.1 clr=-39.6 z=110.5 pz=143.5 vx= -1.2 ax=+2.66 vz= +2.0 tilt=15.2 thr=1276.7
+    t=47.50 BURN_1 n=1 x= -43.3 px= -34.3 clr=-39.9 z=111.3 pz=144.2 vx= -0.2 ax=+2.36 vz= +1.8 tilt=15.2 thr=1126.1
+    t=47.60 BURN_1 n=1 x= -43.3 px= -34.3 clr=-39.9 z=111.5 pz=144.4 vx= +0.0 ax=+2.26 vz= +1.7 tilt=15.2 thr=1108.5
+    t=48.00 BURN_1 n=1 x= -43.1 px= -34.1 clr=-39.7 z=112.0 pz=145.0 vx= +1.0 ax=+2.30 vz= +1.2 tilt=15.3 thr=1121.4
+    t=48.40 BURN_1 n=1 x= -42.5 px= -33.4 clr=-39.1 z=112.4 pz=145.3 vx= +1.9 ax=+2.54 vz= +0.8 tilt=15.5 thr=1159.9
+    t=48.80 BURN_1 n=1 x= -41.5 px= -32.4 clr=-38.2 z=112.7 pz=145.6 vx= +3.0 ax=+2.60 vz= +0.5 tilt=15.5 thr=1205.2
+    t=49.20 BURN_1 n=1 x= -40.1 px= -31.0 clr=-36.8 z=112.8 pz=145.7 vx= +4.0 ax=+2.52 vz= +0.3 tilt=15.4 thr=1219.1
+    t=49.60 BURN_1 n=1 x= -38.3 px= -29.2 clr=-35.0 z=112.9 pz=145.8 vx= +5.0 ax=+2.56 vz= +0.2 tilt=15.4 thr=1231.9
+    t=50.00 BURN_1 n=1 x= -36.1 px= -27.0 clr=-32.7 z=113.0 pz=145.9 vx= +6.1 ax=+2.58 vz= +0.1 tilt=15.5 thr=1240.2
+    t=50.40 BURN_1 n=1 x= -33.5 px= -24.3 clr=-30.1 z=113.1 pz=145.9 vx= +7.1 ax=+2.54 vz= +0.1 tilt=15.5 thr=1243.8
+    t=50.80 BURN_1 n=1 x= -30.4 px= -21.3 clr=-27.1 z=113.1 pz=146.0 vx= +8.1 ax=+2.54 vz= +0.1 tilt=15.6 thr=1248.9
+    t=51.20 BURN_1 n=1 x= -27.0 px= -17.8 clr=-23.6 z=113.1 pz=146.0 vx= +9.1 ax=+2.46 vz= +0.0 tilt=15.6 thr=1252.2
+    t=51.60 BURN_1 n=1 x= -23.2 px= -14.0 clr=-19.8 z=113.1 pz=146.0 vx=+10.0 ax=+1.84 vz= -0.1 tilt=15.5 thr= 806.0
+    t=52.00 BURN_1 n=1 x= -19.1 px=  -9.9 clr=-15.7 z=112.7 pz=145.6 vx=+10.5 ax=+0.96 vz= -2.0 tilt=15.5 thr= 613.0
+=== runs/ship_catch_gnc_v3/f16_eo_21.csv | mtime=2026-12-24 13:20:10 | rows=1200 ===
+  MIN_X         : t=42.10 p=BURN_1    n=1 x= -62.19 pin_x= -53.04 clr=-58.81 z=112.82 pin_z=145.71 vx= +0.04 vz= +0.33 tilt=15.54 thr=1242.8 prop= 5.96
+  MIN_CLR(-7.88): t=42.10 p=BURN_1    n=1 x= -62.19 pin_x= -53.04 clr=-58.81 z=112.82 pin_z=145.71 vx= +0.04 vz= +0.33 tilt=15.54 thr=1242.8 prop= 5.96
+  MAX_X         : t=59.95 p=BURN_1    n=1 x=+240.04 pin_x=+229.92 clr=+233.30 z= 82.13 pin_z=113.23 vx=+23.32 vz=-24.00 tilt=24.31 thr=   0.0 prop= 0.00
+  FINAL         : t=59.95 p=BURN_1    n=1 x=+240.04 pin_x=+229.92 clr=+233.30 z= 82.13 pin_z=113.23 vx=+23.32 vz=-24.00 tilt=24.31 thr=   0.0 prop= 0.00
+  TRANSITIONS:
+    t= 0.00 BELLYFLOP n=0 x=+150.00 pin_x=+184.14 clr=+153.38 z=1675.86 pin_z=1675.86 vx= -8.00 vz=-54.00 tilt=90.00 thr=   0.0 prop=22.00
+    t=12.45 FLIP      n=2 x= +59.99 pin_x= +94.12 clr=+63.37 z=923.55 pin_z=924.20 vx= -7.25 vz=-61.36 tilt=89.00 thr=   0.0 prop=22.00
+    t=16.45 BURN_2    n=2 x=+105.97 pin_x=+107.70 clr=+109.35 z=688.14 pin_z=722.24 vx=+22.41 vz=-41.91 tilt= 2.85 thr=3040.5 prop=19.14
+    t=32.80 BURN_1    n=1 x= +72.46 pin_x= +64.38 clr=+67.76 z=113.92 pin_z=147.07 vx=-27.98 vz= +0.67 tilt=13.82 thr=1226.0 prop= 9.92
+  WINDOW AROUND MIN_CLR (every ~0.4s):
+    t=37.60 BURN_1 n=1 x= -35.9 px= -27.0 clr=-32.5 z=105.8 pz=138.8 vx=-12.1 ax=+3.66 vz= +1.5 tilt=15.1 thr=1589.2
+    t=38.00 BURN_1 n=1 x= -40.5 px= -31.7 clr=-37.1 z=106.5 pz=139.5 vx=-10.9 ax=+2.80 vz= +1.9 tilt=14.8 thr=1344.1
+    t=38.40 BURN_1 n=1 x= -44.6 px= -35.9 clr=-41.2 z=107.3 pz=140.3 vx= -9.8 ax=+2.78 vz= +2.0 tilt=14.8 thr=1307.2
+    t=38.80 BURN_1 n=1 x= -48.3 px= -39.5 clr=-44.9 z=108.1 pz=141.1 vx= -8.7 ax=+2.78 vz= +2.0 tilt=14.8 thr=1298.4
+    t=39.20 BURN_1 n=1 x= -51.5 px= -42.7 clr=-48.2 z=108.9 pz=141.8 vx= -7.5 ax=+2.80 vz= +2.0 tilt=14.9 thr=1296.5
+    t=39.60 BURN_1 n=1 x= -54.3 px= -45.4 clr=-51.0 z=109.7 pz=142.6 vx= -6.4 ax=+2.86 vz= +2.0 tilt=15.1 thr=1295.3
+    t=40.00 BURN_1 n=1 x= -56.7 px= -47.7 clr=-53.3 z=110.5 pz=143.4 vx= -5.3 ax=+2.78 vz= +2.0 tilt=15.3 thr=1293.5
+    t=40.40 BURN_1 n=1 x= -58.5 px= -49.6 clr=-55.2 z=111.2 pz=144.2 vx= -4.2 ax=+2.34 vz= +1.8 tilt=15.2 thr=1145.6
+    t=40.80 BURN_1 n=1 x= -60.0 px= -51.0 clr=-56.7 z=111.9 pz=144.8 vx= -3.3 ax=+2.26 vz= +1.3 tilt=15.2 thr=1116.1
+    t=41.20 BURN_1 n=1 x= -61.2 px= -52.1 clr=-57.8 z=112.3 pz=145.2 vx= -2.3 ax=+2.50 vz= +0.9 tilt=15.3 thr=1159.9
+    t=41.60 BURN_1 n=1 x= -61.9 px= -52.8 clr=-58.5 z=112.6 pz=145.5 vx= -1.3 ax=+2.56 vz= +0.6 tilt=15.4 thr=1200.4
+    t=42.00 BURN_1 n=1 x= -62.2 px= -53.0 clr=-58.8 z=112.8 pz=145.7 vx= -0.2 ax=+2.70 vz= +0.4 tilt=15.5 thr=1239.7
+    t=42.10 BURN_1 n=1 x= -62.2 px= -53.0 clr=-58.8 z=112.8 pz=145.7 vx= +0.0 ax=+2.70 vz= +0.3 tilt=15.5 thr=1242.8
+    t=42.50 BURN_1 n=1 x= -62.0 px= -52.8 clr=-58.6 z=112.9 pz=145.8 vx= +1.1 ax=+2.66 vz= +0.2 tilt=15.6 thr=1253.5
+    t=42.90 BURN_1 n=1 x= -61.3 px= -52.1 clr=-57.9 z=113.0 pz=145.9 vx= +2.2 ax=+2.60 vz= +0.2 tilt=15.5 thr=1252.9
+    t=43.30 BURN_1 n=1 x= -60.2 px= -51.1 clr=-56.8 z=113.0 pz=145.9 vx= +3.2 ax=+2.68 vz= +0.1 tilt=15.6 thr=1266.8
+    t=43.70 BURN_1 n=1 x= -58.7 px= -49.5 clr=-55.3 z=113.1 pz=146.0 vx= +4.3 ax=+2.62 vz= +0.1 tilt=15.5 thr=1262.2
+    t=44.10 BURN_1 n=1 x= -56.8 px= -47.6 clr=-53.4 z=113.1 pz=146.0 vx= +5.4 ax=+2.72 vz= +0.0 tilt=15.7 thr=1268.9
+    t=44.50 BURN_1 n=1 x= -54.4 px= -45.2 clr=-51.0 z=113.1 pz=146.0 vx= +6.4 ax=+2.56 vz= +0.0 tilt=15.5 thr=1262.2
+    t=44.90 BURN_1 n=1 x= -51.7 px= -42.5 clr=-48.3 z=113.1 pz=146.0 vx= +7.4 ax=+2.62 vz= -0.0 tilt=15.6 thr=1286.7
+    t=45.30 BURN_1 n=1 x= -48.5 px= -39.3 clr=-45.1 z=113.1 pz=146.0 vx= +8.5 ax=+2.62 vz= +0.0 tilt=15.7 thr=1279.1
+    t=45.70 BURN_1 n=1 x= -44.9 px= -35.7 clr=-41.5 z=113.1 pz=146.0 vx= +9.5 ax=+2.32 vz= +0.0 tilt=15.5 thr=1212.0
+    t=46.10 BURN_1 n=1 x= -40.9 px= -31.8 clr=-37.5 z=113.1 pz=146.0 vx=+10.3 ax=+2.56 vz= -0.2 tilt=15.5 thr=1350.7
+    t=46.50 BURN_1 n=1 x= -36.6 px= -27.4 clr=-33.2 z=113.0 pz=145.9 vx=+11.3 ax=+2.38 vz= +0.0 tilt=15.5 thr=1279.9
+
+=== CONSTANTS CHECK ===
+  -- gnc/ship_gnc_v3.py --
+      28: R_HULL = 4.50
+      29: HULL_DIAMETER = 2.0 * R_HULL    # 9.00 m
+      33: S_REF_AXIAL = math.pi * R_HULL * R_HULL
+      34: S_BELLY_BODY = 2.0 * R_HULL * L_BARREL + 0.5 * math.pi * R_HULL * L_NOSE
+      38: CARRIAGE_EAST_X = -11.88
+      39: RAIL_Z_TOP_W = 110.00
+      43: PIN_BOTTOM_LOCAL_Z = PIN_CENTER_LOCAL_Z - PIN_RADIUS  # 34.14 m
+      44: Z_SHIP_CATCH_W = RAIL_Z_TOP_W - PIN_BOTTOM_LOCAL_Z    # 75.86 m
+      45: HOVER_TARGET = np.array([0.0, 0.0, RAIL_Z_TOP_W], dtype=float)
+      46: HOVER_GATE_OFFSET = 18.0        # Stage 1 hover arrest pin altitude above rail (m)
+      47: CARRIAGE_CLEAR_MARGIN = 4.0     # Keep hull west edge east of -7.88 m during burn
+      59: MAX_G_LOAD = 4.0
+     286:             self._strip_area.append(2.0 * R_HULL * dz_b)
+     288:             w = 2.0 * R_HULL * math.sqrt(max(0.0, 1.0 - (zn / L_NOSE) ** 2))
+     478:         keyhole_xy: tuple[float, float] = (35.0, 0.0),
+     482:         self.target_xy = np.array(keyhole_xy, dtype=float)
+     534:     """Two-stage analytic ZEM/ZEV + hover-gate solver with tower keep-out & MAX_G_LOAD."""
+     536:     def __init__(self, dt_outer: float = DT_OUTER, max_g_load: float = MAX_G_LOAD):
+     557:         alt_above = max(0.0, pin_z - RAIL_Z_TOP_W)
+     587:         alt_above = max(0.0, float(pin_pos[2]) - RAIL_Z_TOP_W)
+     588:         lat_err_vec = HOVER_TARGET[:2] - pin_pos[:2]
+     597:             and alt_above < HOVER_GATE_OFFSET + 3.0
+     604:         # Max thrust respects both engine rating and structural MAX_G_LOAD
+     609:             vz_des = -float(np.clip(0.45 + 1.15 * (alt_above / max(HOVER_GATE_OFFSET, 1.0)), 0.45, 1.65))
+     616:             # Aim smoothly at HOVER_GATE_OFFSET above rail; taper down if near slot
+     617:             gate_off = HOVER_GATE_OFFSET if lat_err > 1.2 else min(HOVER_GATE_OFFSET, max(4.0, alt_above))
+     618:             z_goal_pin = RAIL_Z_TOP_W + gate_off
+     647:         x_west = min(float(pos_ship[0]), float(pin_pos[0])) - R_HULL
+     648:         clr = x_west - CARRIAGE_EAST_X
+     649:         if clr < CARRIAGE_CLEAR_MARGIN:
+     650:             pen = CARRIAGE_CLEAR_MARGIN - clr
+     952:         alt_above = float(pin_pos[2]) - RAIL_Z_TOP_W
+     953:         err_xy = float(np.linalg.norm(pin_pos[:2] - HOVER_TARGET[:2]))
+    1028:         keyhole_xy: tuple[float, float] = (35.0, 0.0),
+    1032:         self.glide = LongRangeGlideGuidance(keyhole_xy=keyhole_xy, dt_outer=DT_OUTER)
+    1033:         self.hover = LCVxHoverSolver(dt_outer=DT_OUTER, max_g_load=MAX_G_LOAD)
+    1098:         pin_nav = pos_nav + R_nav[:, 2] * PIN_BOTTOM_LOCAL_Z
+    1099:         alt_above = float(pin_nav[2]) - RAIL_Z_TOP_W
+  -- sim/ship_catch_gnc_v3.py --
+      17:     CARRIAGE_EAST_X,
+      22:     PIN_BOTTOM_LOCAL_Z,
+      23:     RAIL_Z_TOP_W,
+      24:     R_HULL,
+      56:     gnc = ShipV3GNCExecutive(plant, engine_out_idx=engine_out, keyhole_xy=(35.0, 0.0))
+      82:         pin_true = r_w + R_true[:, 2] * PIN_BOTTOM_LOCAL_Z
+     106:         pin_nav = pos_nav + quat_to_rotmat(q_nav)[:, 2] * PIN_BOTTOM_LOCAL_Z
+     140:         x_west = min(float(r_w[0]), float(pin_true[0])) - R_HULL
+     141:         min_clr = min(min_clr, x_west - CARRIAGE_EAST_X)
+     163:         if gnc.phase != "BELLYFLOP" and float(pin_true[2]) <= RAIL_Z_TOP_W:
+     192:     pin_end = r_w + R_end[:, 2] * PIN_BOTTOM_LOCAL_Z
+  -- viz/ship_catch_viewer.py --
+      22: RAIL_TOP_Z = 110.00
+      23: CARRIAGE_EAST_X = -11.88
+      24: HULL_R = 4.50
+      27: PIN_BOTTOM_LOCAL_Z = PIN_LOCAL_Z - PIN_RADIUS  # 34.14 m (tangent to rail top at ship z = 75.86 m)
+     273:         pos[:, 2] += (RAIL_TOP_Z - PIN_BOTTOM_LOCAL_Z)
+     276:         shift_local_z = PIN_BOTTOM_LOCAL_Z
+     284:             shift_local_z = PIN_BOTTOM_LOCAL_Z
+     290:             shift_local_z = PIN_BOTTOM_LOCAL_Z
+     470:         flap_near = (aft_bot_z < RAIL_TOP_Z + 18.0) and (aft_top_z > RAIL_TOP_Z - 2.0)
+     473:         elif flap_near or pz > RAIL_TOP_Z + 14.0:
+     475:         elif pz > RAIL_TOP_Z + 2.5 and abs(float(pin_w[0])) > 1.8:
+     478:             u = float(np.clip((pz - (RAIL_TOP_Z + 0.5)) / 13.5, 0.0, 1.0))
+     484:         carr_slide = cz - RAIL_TOP_Z if cz > 40.0 else cz
+     580:     pin_w = st["pos"] + ship_R[:, 2] * PIN_BOTTOM_LOCAL_Z
+     610:     carr_clr = (float(pin_w[0]) - HULL_R) - CARRIAGE_EAST_X
+     628:         rail_z = RAIL_TOP_Z + carr_slide
+     634:             (CARRIAGE_EAST_X, 0.0, rail_z - 1.2),
+     636:             label="CARRIAGE STRIKE!" if intrude else "KEEP-OUT x=-11.88m",
+     763:         look = 0.65 * ship_mid + 0.35 * np.array([0.0, 0.0, RAIL_TOP_Z])
+     766:         look = 0.50 * np.array([pin_w[0], pin_w[1], pin_w[2]]) + 0.50 * np.array([0.0, 0.0, RAIL_TOP_Z])
+     769:     return np.array([float(pin_w[0]) * 0.4, 0.0, RAIL_TOP_Z - 3.0]), 66.0, 96.0, -4.0
+     775:     d.qpos[fq:fq+3] = np.array([0.0, 0.0, RAIL_TOP_Z - PIN_BOTTOM_LOCAL_Z + 0.02])  # 2 cm gentle drop
+     787:         viewer.cam.lookat[:] = [0.0, 0.0, RAIL_TOP_Z - 1.0]
+     865:         pw = tr.pos[i] + R[:, 2] * PIN_BOTTOM_LOCAL_Z
+     866:         pin_x_min_clr = min(pin_x_min_clr, (float(pw[0]) - HULL_R) - CARRIAGE_EAST_X)
+     868:     last_pin = tr.pos[-1] + last_R[:, 2] * PIN_BOTTOM_LOCAL_Z
+     997:                     viewer.cam.lookat[:] = [0.0, 0.0, RAIL_TOP_Z]
+    1009:                 carr_clr = (float(pin_w[0]) - HULL_R) - CARRIAGE_EAST_X
+
+=== XML CARRIAGE/RAIL LINES ===
+   261: <camera name="cam_catch_rail" pos="2 -42 108" xyaxes="0.997459 0.071247 -0.000000 0.003380 -0.047324 0.998874" fovy="38" />
+
+=== gnc/ship_gnc_v3.py evaluate_burn_phase + solve (L546-L710) ===
+ 546:     def evaluate_burn_phase(
+ 547:         self,
+ 548:         phase: str,
+ 549:         t_in: float,
+ 550:         pin_z: float,
+ 551:         vz: float,
+ 552:         tilt_deg: float,
+ 553:         mass_kg: float,
+ 554:         n_max_avail: int,
+ 555:     ) -> str:
+ 556:         """Physics-gated 3 -> 2 -> 1 staging (never blind altitude cutoffs)."""
+ 557:         alt_above = max(0.0, pin_z - RAIL_Z_TOP_W)
+ 558:         if phase == "BURN_3" and n_max_avail >= 3:
+ 559:             a_net_2 = (2.0 * 0.90 * THRUST_SL_NOM_N / mass_kg) - G0
+ 560:             if t_in >= 1.2 and vz > -28.0 and tilt_deg < 22.0 and a_net_2 > 8.0:
+ 561:                 return "BURN_2"
+ 562:         elif phase == "BURN_2":
+ 563:             a_net_1 = (0.90 * THRUST_SL_NOM_N / mass_kg) - G0
+ 564:             d_stop_1 = (min(0.0, vz) ** 2) / max(2.0 * a_net_1, 1.0)
+ 565:             if (
+ 566:                 t_in >= 1.2
+ 567:                 and vz > -11.5
+ 568:                 and tilt_deg < 14.0
+ 569:                 and a_net_1 > 3.5
+ 570:                 and alt_above > 1.30 * d_stop_1
+ 571:             ):
+ 572:                 return "BURN_1"
+ 573:         return phase
+ 574: 
+ 575:     def solve(
+ 576:         self,
+ 577:         pos_ship: np.ndarray,
+ 578:         vel_ship: np.ndarray,
+ 579:         pin_pos: np.ndarray,
+ 580:         mass_kg: float,
+ 581:         t_min: float,
+ 582:         t_max: float,
+ 583:         n_eng: int,
+ 584:         dt: float | None = None,
+ 585:     ) -> np.ndarray:
+ 586:         dt_use = self.dt_outer if dt is None else float(dt)
+ 587:         alt_above = max(0.0, float(pin_pos[2]) - RAIL_Z_TOP_W)
+ 588:         lat_err_vec = HOVER_TARGET[:2] - pin_pos[:2]
+ 589:         lat_err = float(np.linalg.norm(lat_err_vec))
+ 590:         v_xy_mag = float(np.linalg.norm(vel_ship[:2]))
+ 591:         vz = float(vel_ship[2])
+ 592: 
+ 593:         # Fixed hover-gate latch: only lock into Stage 2 once Stage 1 arrest has finished
+ 594:         if (
+ 595:             not self._hover_locked
+ 596:             and n_eng == 1
+ 597:             and alt_above < HOVER_GATE_OFFSET + 3.0
+ 598:             and abs(vz) < 2.5
+ 599:             and lat_err < 0.75
+ 600:             and v_xy_mag < 0.85
+ 601:         ):
+ 602:             self._hover_locked = True
+ 603: 
+ 604:         # Max thrust respects both engine rating and structural MAX_G_LOAD
+ 605:         t_cap = min(t_max, self.max_g_load * mass_kg * G0)
+ 606: 
+ 607:         if self._hover_locked:
+ 608:             self.last_stage = "SLOT_DESCEND"
+ 609:             vz_des = -float(np.clip(0.45 + 1.15 * (alt_above / max(HOVER_GATE_OFFSET, 1.0)), 0.45, 1.65))
+ 610:             a_z = G0 + 3.0 * (vz_des - vz)
+ 611:             wn = 0.85
+ 612:             zeta = 1.15
+ 613:             max_tilt = math.radians(4.5)
+ 614:         else:
+ 615:             self.last_stage = "HOVER_ARREST"
+ 616:             # Aim smoothly at HOVER_GATE_OFFSET above rail; taper down if near slot
+ 617:             gate_off = HOVER_GATE_OFFSET if lat_err > 1.2 else min(HOVER_GATE_OFFSET, max(4.0, alt_above))
+ 618:             z_goal_pin = RAIL_Z_TOP_W + gate_off
+ 619:             z_err = z_goal_pin - float(pin_pos[2])
+ 620:             if alt_above < 45.0 and lat_err > 2.0:
+ 621:                 z_err += min(18.0, 1.2 * lat_err)
+ 622: 
+ 623:             # Stopping-distance-aware braking curve scaled to live engine authority
+ 624:             a_avail_net = max(2.0, (0.85 * t_cap / mass_kg) - G0)
+ 625:             a_brk = min(0.72 * a_avail_net, 14.0 if alt_above > 120.0 else (8.0 if alt_above > 45.0 else 4.2))
+ 626:             if z_err <= 0.0:
+ 627:                 vz_des = -min(120.0, math.sqrt(2.0 * a_brk * (-z_err)))
+ 628:             else:
+ 629:                 vz_des = min(2.0, 0.8 * z_err)
+ 630: 
+ 631:             # Blend smoothly toward soft capture if already low & close laterally
+ 632:             if alt_above < 14.0 and lat_err < 2.0:
+ 633:                 w = float(np.clip((14.0 - alt_above) / 14.0, 0.0, 1.0))
+ 634:                 vz_des = (1.0 - w) * vz_des + w * (-1.0)
+ 635: 
+ 636:             kp_z = 2.2 if alt_above > 40.0 else 3.2
+ 637:             a_z = G0 + kp_z * (vz_des - vz)
+ 638: 
+ 639:             wn = float(np.interp(alt_above, [15.0, 80.0, 220.0, 550.0], [0.68, 0.50, 0.36, 0.28]))
+ 640:             zeta = 1.15
+ 641:             max_tilt = math.radians(float(np.interp(alt_above, [8.0, 30.0, 120.0, 400.0], [6.0, 15.0, 24.0, 28.0])))
+ 642: 
+ 643:         # Horizontal PD + ZEM-style damping
+ 644:         a_xy_raw = (wn ** 2) * lat_err_vec - (2.0 * zeta * wn) * vel_ship[:2]
+ 645: 
+ 646:         # Pad 2 carriage east-face keep-out (eastward push if west edge approaches -7.88 m)
+ 647:         x_west = min(float(pos_ship[0]), float(pin_pos[0])) - R_HULL
+ 648:         clr = x_west - CARRIAGE_EAST_X
+ 649:         if clr < CARRIAGE_CLEAR_MARGIN:
+ 650:             pen = CARRIAGE_CLEAR_MARGIN - clr
+ 651:             a_xy_raw[0] = max(float(a_xy_raw[0]), 2.5 * pen + max(0.0, -float(vel_ship[0])) * 1.4)
+ 652: 
+ 653:         # Filtered lateral command with rate limit scaled to dt_use
+ 654:         alpha_f = min(1.0, dt_use / 0.12)
+ 655:         da = alpha_f * (a_xy_raw - self._a_xy_filt)
+ 656:         dn = float(np.linalg.norm(da))
+ 657:         max_da = 10.0 * dt_use
+ 658:         if dn > max_da and dn > 1e-9:
+ 659:             da *= max_da / dn
+ 660:         self._a_xy_filt = self._a_xy_filt + da
+ 661: 
+ 662:         # Hoverslam / authority floor so we never under-throttle into rail
+ 663:         a_net_cur = max(1.0, (0.94 * t_cap / mass_kg) - G0)
+ 664:         d_stop_cur = (min(0.0, vz) ** 2) / (2.0 * a_net_cur)
+ 665:         f_z_req = mass_kg * a_z
+ 666:         if alt_above <= 1.35 * d_stop_cur:
+ 667:             f_z_req = max(f_z_req, 0.92 * t_cap * math.cos(max_tilt))
+ 668: 
+ 669:         f_z = max(float(f_z_req), t_min * math.cos(max_tilt))
+ 670:         f_xy = mass_kg * self._a_xy_filt.copy()
+ 671:         f_xy_mag = float(np.linalg.norm(f_xy))
+ 672:         max_xy = f_z * math.tan(max_tilt)
+ 673:         if f_xy_mag > max_xy and f_xy_mag > 1e-6:
+ 674:             f_xy *= max_xy / f_xy_mag
+ 675: 
+ 676:         f_vec = np.array([float(f_xy[0]), float(f_xy[1]), f_z], dtype=float)
+ 677:         mag = float(np.linalg.norm(f_vec))
+ 678:         if mag < 1e-6:
+ 679:             return np.array([0.0, 0.0, t_min], dtype=float)
+ 680:         return f_vec * (float(np.clip(mag, t_min, t_cap)) / mag)
+ 681: 
+ 682: 
+ 683: # ============================================================================
+ 684: # Simulated Sensor Suite + 15-State ShadowESEKF (lag & warm-up fixes)
+ 685: # ============================================================================
+ 686: class SimulatedSensorSuite:
+ 687:     def __init__(self, rng: np.random.Generator, dt: float = DT_SIM, gps_delay_s: float = 0.040):
+ 688:         self.rng = rng
+ 689:         self.dt = float(dt)
+ 690:         self.gps_delay_steps = max(1, round(gps_delay_s / dt))
+ 691:         self.reset()
+ 692: 
+ 693:     def reset(self) -> None:
+ 694:         self.gps_buffer: deque[tuple[np.ndarray, np.ndarray, float]] = deque(maxlen=self.gps_delay_steps + 1)
+ 695:         self.b_gyro = np.zeros(3, dtype=float)
+ 696:         self.b_accel = np.zeros(3, dtype=float)
+ 697:         self._last_imu = (np.zeros(3), np.array([0.0, 0.0, G0]))
+ 698: 
+ 699:     def push_truth(self, pos_w: np.ndarray, vel_w: np.ndarray, R_wb: np.ndarray) -> None:
+ 700:         yaw = math.atan2(float(R_wb[1, 1]), float(R_wb[0, 1]))
+ 701:         self.gps_buffer.append((pos_w.copy(), vel_w.copy(), yaw))
+ 702: 
+ 703:     def read_imu(self, spec_force_b: np.ndarray, omega_b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+ 704:         self.b_gyro += self.rng.normal(0.0, 1.5e-5, 3) * math.sqrt(self.dt)
+ 705:         self.b_accel += self.rng.normal(0.0, 1.5e-4, 3) * math.sqrt(self.dt)
+ 706:         gyro_m = omega_b + self.b_gyro + self.rng.normal(0.0, 0.002, 3)
+ 707:         acc_m = spec_force_b + self.b_accel + self.rng.normal(0.0, 0.03, 3)
+ 708:         self._last_imu = (gyro_m, acc_m)
+ 709:         return gyro_m, acc_m
+ 710: 
+
+=== gnc/ship_gnc_v3.py FLIP + BURN step_outer (L1130-L1171) ===
+1130:         elif self.phase == "FLIP":
+1131:             # Hold upright target with pure-pitch flip (no yaw twist)
+1132:             self._q_des = thrust_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
+1133:             self._n_eng = n_max_avail
+1134:             # Lower throttle while nose is horizontal (reduces east drift), raise at tilt <= 55 deg for TVC braking
+1135:             thr_frac = 0.34 if tilt_deg > 55.0 else (0.52 if n_max_avail >= 3 else 0.62)
+1136:             self._thrust_cmd = thr_frac * n_max_avail * THRUST_SL_NOM_N
+1137:             # Fold aft flaps leeward & open fwd flaps windward to assist flip rotation
+1138:             self.flap_q = {
+1139:                 "flap_aft_left": math.radians(-70.0),
+1140:                 "flap_aft_right": math.radians(-70.0),
+1141:                 "flap_fwd_left": math.radians(15.0),
+1142:                 "flap_fwd_right": math.radians(15.0),
+1143:             }
+1144:             if (tilt_deg <= 22.0 and abs(float(w_nav[1])) <= 0.25 and t_in >= 1.2) or t_in >= 4.8:
+1145:                 next_burn = "BURN_2" if self.engine_out_idx is not None else "BURN_3"
+1146:                 self._enter(next_burn, t)
+1147:                 self.hover.reset()
+1148: 
+1149:         elif self.phase in ("BURN_3", "BURN_2", "BURN_1"):
+1150:             new_p = self.hover.evaluate_burn_phase(
+1151:                 self.phase, t_in, float(pin_nav[2]), float(vel_nav[2]), tilt_deg, mass_kg, n_max_avail
+1152:             )
+1153:             if new_p != self.phase:
+1154:                 self._enter(new_p, t)
+1155:             n_eng = 3 if self.phase == "BURN_3" else (2 if self.phase == "BURN_2" else 1)
+1156:             self._n_eng = min(n_eng, n_max_avail)
+1157:             t_min, t_max = engine.limits(self._n_eng)
+1158:             f_des_w = self.hover.solve(
+1159:                 pos_nav, vel_nav, pin_nav, mass_kg, t_min, t_max, self._n_eng, DT_OUTER
+1160:             )
+1161:             self._thrust_cmd = float(np.linalg.norm(f_des_w))
+1162:             self._q_des = thrust_vec_to_quat(f_des_w, CATCH_YAW_RAD)
+1163:             # Tuck flaps leeward during powered descent to stay clean of rails & cut drag spikes
+1164:             tuck = math.radians(-68.0 if alt_above > 35.0 else -72.0)
+1165:             self.flap_q = {nm: tuck for nm in FLAP_NAMES}
+1166: 
+1167:         elif self.phase == "CAUGHT":
+1168:             self._n_eng = 0
+1169:             self._thrust_cmd = 0.0
+1170:             self._q_des = thrust_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
+1171: 
+
+=== sim/ship_catch_gnc_v3.py KEYHOLE/CLR/PASS LINES ===
+    17:     CARRIAGE_EAST_X,
+    56:     gnc = ShipV3GNCExecutive(plant, engine_out_idx=engine_out, keyhole_xy=(35.0, 0.0))
+    73:     min_clr = float("inf")
+   139:         # Carriage east-face clearance checking BOTH aft skirt & catch pin
+   140:         x_west = min(float(r_w[0]), float(pin_true[0])) - R_HULL
+   141:         min_clr = min(min_clr, x_west - CARRIAGE_EAST_X)
+   198:     pass_ok = (
+   201:         and min_clr >= 1.50
+   220:     print(f"[{tag}] {'PASS' if pass_ok else 'FAIL'} | nav={'TRUTH' if truth_nav else 'ES-EKF'} | engine_out={engine_out} | header={header_t:.1f} t | wall={wall_s:.2f}s")
+   223:     print(f"  Pin err @ rail  : x={pin_end[0]:+.2f} m, y={pin_end[1]:+.2f} m (z={pin_end[2]:.2f} m) | min carriage clr={min_clr:+.2f} m")
+   227:     return {"pass": pass_ok, "csv": str(csv_path)}
