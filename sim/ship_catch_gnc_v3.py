@@ -53,7 +53,7 @@ def run_case(
 ) -> dict:
     plant = ShipV3Plant("sim/models/ship_v3.xml", cd_scale=cd_scale)
     engine = Raptor3ClusterModel(m_prop_init=header_t * 1000.0, dt=DT_SIM, engine_out_idx=engine_out)
-    gnc = ShipV3GNCExecutive(plant, engine_out_idx=engine_out, keyhole_xy=(35.0, 0.0))
+    gnc = ShipV3GNCExecutive(plant, engine_out_idx=engine_out, keyhole_xy=(5.0, 0.0))
     rng = np.random.default_rng(seed)
     sensors = SimulatedSensorSuite(rng, dt=DT_SIM, gps_delay_s=0.040)
     ekf = ShadowESEKF()
