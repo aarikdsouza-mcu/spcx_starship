@@ -1,0 +1,57 @@
+=== FILE CHECK ===
+sim/models/world_ship_catch_v3.xml: OK (43481 B)
+viz/ship_catch_viewer.py: OK (41124 B)
+runs/ship_catch_v3/f16_nom_321.csv: OK (47903 B)
+CSVs found: f16_eo_21.csv, f16_nom_321.csv
+
+=== CSV HEADER & FIRST ROW: runs/ship_catch_v3/f16_nom_321.csv ===
+count=13 cols=['t_s', 'phase', 'n_eng', 'x_m', 'y_m', 'alt_above_rail_m', 'vx', 'vy', 'vz', 'tilt_deg', 'thrust_kn', 'prop_rem_t', 'arm_deg']
+row0=['0.0', 'BELLYFLOP', '0', '149.968', '21.994', '1599.784', '-7.997', '-1.5', '-54.009', '86.0', '0.0', '22.0', '24.0']
+
+=== VIEWER CLI & CSV MAPPING LINES ===
+   177:         except (TypeError, ValueError):
+   232:     kx = _find_col(cols, ["px", "pos_x", "x", "x_m", "rx", "ship_x"])
+   233:     ky = _find_col(cols, ["py", "pos_y", "y", "y_m", "ry", "ship_y"])
+   234:     kz = _find_col(cols, ["pz", "pos_z", "z", "z_m", "rz", "ship_z", "alt_m"])
+   243:     kvx = _find_col(cols, ["vx", "vel_x", "vx_ms", "vx_m_s"])
+   244:     kvy = _find_col(cols, ["vy", "vel_y", "vy_ms", "vy_m_s"])
+   245:     kvz = _find_col(cols, ["vz", "vel_z", "vz_ms", "vz_m_s"])
+   279:         has_separate_pin = _find_col(cols, ["pin_z", "pin_z_m"]) is not None
+   301:     flap_aliases = {
+   309:     for fname, al in flap_aliases.items():
+   490:         sys.exit("[ABORT] Model missing body 'ship_v3'")
+   499:         sys.exit("[ABORT] ship_v3 missing freejoint")
+   825:     ap.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+   826:     ap.add_argument("--world", type=Path, default=DEFAULT_WORLD)
+   827:     ap.add_argument("--mode", choices=["replay", "settle"], default="replay")
+   828:     ap.add_argument("--speed", type=float, default=1.0)
+   829:     ap.add_argument("--cam", default="director", help="director | free | any XML camera name")
+   830:     ap.add_argument("--z-frame", choices=["auto", "origin", "pin", "com"], default="auto")
+   831:     ap.add_argument("--no-loop", action="store_true")
+   832:     ap.add_argument("--no-trail", action="store_true")
+   833:     ap.add_argument("--check", action="store_true", help="Headless verification without opening GUI")
+   859:     pin_x_min_clr = float("inf")
+   863:         pin_x_min_clr = min(pin_x_min_clr, (float(pw[0]) - HULL_R) - CARRIAGE_EAST_X)
+   868:         f"| min_carriage_clr={pin_x_min_clr:+.2f}m"
+
+=== VIEWER --help ===
+rc=0
+usage: python.exe -m viz.ship_catch_viewer [-h] [--csv CSV] [--world WORLD]
+                                           [--mode {replay,settle}]
+                                           [--speed SPEED] [--cam CAM]
+                                           [--z-frame {auto,origin,pin,com}]
+                                           [--no-loop] [--no-trail] [--check]
+
+Starship V3 + Pad 2 MuJoCo Viewer
+
+options:
+  -h, --help            show this help message and exit
+  --csv CSV
+  --world WORLD
+  --mode {replay,settle}
+  --speed SPEED
+  --cam CAM             director | free | any XML camera name
+  --z-frame {auto,origin,pin,com}
+  --no-loop
+  --no-trail
+  --check               Headless verification without opening GUI
