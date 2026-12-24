@@ -269,6 +269,9 @@ def load_trajectory(csv_path: Path, z_frame: str = "auto") -> Trajectory:
     # Auto-detect whether pz tracks skirt origin, CoM, or catch pin bottom
     z_end = float(pos[-1, 2])
     shift_local_z = 0.0
+    if kz and "alt_above_rail" in kz.lower():
+        pos[:, 2] += (RAIL_TOP_Z - PIN_BOTTOM_LOCAL_Z)
+        z_end = float(pos[-1, 2])
     if z_frame == "pin":
         shift_local_z = PIN_BOTTOM_LOCAL_Z
     elif z_frame == "com":
@@ -401,13 +404,13 @@ def load_trajectory(csv_path: Path, z_frame: str = "auto") -> Trajectory:
 
     kal = _find_col(cols, ["arm_left", "arm_left_rad", "arm_left_deg"])
     kar = _find_col(cols, ["arm_right", "arm_right_rad", "arm_right_deg"])
-    kao = _find_col(cols, ["arm_open", "arm_open_rad", "arm_open_deg"])
+    kao = _find_col(cols, ["arm_open", "arm_open_rad", "arm_open_deg", "arm_deg"])
     kcz = _find_col(cols, ["carriage_z", "carriage_slide", "rail_z"])
     arm_left = _col_arr(rows, kal, scale=_deg_scale(kal)) if kal else (_col_arr(rows, kao, scale=_deg_scale(kao)) if kao else None)
     arm_right = _col_arr(rows, kar, scale=_deg_scale(kar)) if kar else (-_col_arr(rows, kao, scale=_deg_scale(kao)) if kao else None)
     carriage_z = _col_arr(rows, kcz) if kcz else None
 
-    kpr = _find_col(cols, ["prop_t", "header_t", "m_prop_t", "prop_kg", "m_prop", "header_kg"])
+    kpr = _find_col(cols, ["prop_t", "header_t", "m_prop_t", "prop_kg", "m_prop", "header_kg", "prop_rem_t"])
     prop_t = _col_arr(rows, kpr) if kpr else None
     if prop_t is not None and kpr and ("kg" in kpr.lower() or float(np.nanmax(prop_t)) > 500.0):
         prop_t = prop_t / 1000.0
