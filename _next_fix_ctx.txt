@@ -1,0 +1,576 @@
+=== viz/ship_catch_viewer.py (total=1035) KEY LINES ===
+ 171: def _col_arr(rows: list[dict[str, str]], key: str, scale: float = 1.0, default: float = 0.0) -> np.ndarray:
+ 174:         raw = r.get(key, "")
+ 754: def director_target(
+ 759:     """Return (lookat, distance, azimuth_deg, elevation_deg) tuned per catch phase."""
+ 796:         viewer.cam.lookat[:] = [0.0, 0.0, RAIL_TOP_Z - 1.0]
+ 797:         viewer.cam.distance = 42.0
+ 798:         viewer.cam.azimuth = 96.0
+ 799:         viewer.cam.elevation = -6.0
+ 841:     ap.add_argument("--cam", default="director", help="director | free | any XML camera name")
+ 920:         "director": args.cam.lower() == "director",
+ 923:     def on_key(key: int) -> None:
+ 924:         if key in (K_SPACE, K_P):
+ 926:         elif key == K_R:
+ 928:         elif key == K_L:
+ 930:         elif key == K_T:
+ 932:         elif key == K_G:
+ 934:         elif key == K_V:
+ 936:         elif key == K_D:
+ 937:             state["director"] = not state["director"]
+ 938:         elif key == K_MINUS:
+ 940:         elif key == K_EQUAL:
+ 942:         elif key in (K_LEFT, K_COMMA):
+ 944:         elif key in (K_RIGHT, K_PERIOD):
+ 946:         elif 49 <= key <= 54:  # Keys 1..6 jump to phase starts
+ 947:             ph_name = PHASE_ORDER[key - 49]
+ 952:         "[KEYS ] Space/P=pause | Left/Right(,/.)=scrub 0.5s | -/==speed | R=restart | "
+ 953:         "L=loop | D=director | T=trail | G=keepout | V=vel | 1-6=phases | [/]=XML cams"
+ 956:     with mujoco.viewer.launch_passive(m, d, key_callback=on_key) as viewer:
+ 957:         if args.cam.lower() not in ("director", "free"):
+ 958:             cid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_CAMERA, args.cam)
+ 960:                 viewer.cam.type = mujoco.mjtCamera.mjCAMERA_FIXED
+ 961:                 viewer.cam.fixedcamid = cid
+ 963:                 print(f"[WARN] Camera '{args.cam}' not found; using free camera.")
+ 965:         cam_init = False
+ 986:                 if state["director"]:
+ 987:                     if viewer.cam.type != mujoco.mjtCamera.mjCAMERA_FREE:
+ 989:                         state["director"] = False
+ 991:                         tgt, dist, az, el = director_target(st, pin_w, ship_R)
+ 992:                         if not cam_init:
+ 993:                             viewer.cam.lookat[:] = tgt
+ 994:                             viewer.cam.distance = dist
+ 995:                             viewer.cam.azimuth = az
+ 996:                             viewer.cam.elevation = el
+ 997:                             cam_init = True
+1000:                             viewer.cam.lookat[:] = (1.0 - alpha) * viewer.cam.lookat + alpha * tgt
+1001:                             viewer.cam.distance = (1.0 - alpha) * viewer.cam.distance + alpha * dist
+1002:                             d_az = ((az - viewer.cam.azimuth + 180.0) % 360.0) - 180.0
+1003:                             viewer.cam.azimuth = viewer.cam.azimuth + alpha * d_az
+1004:                             viewer.cam.elevation = (1.0 - alpha) * viewer.cam.elevation + alpha * el
+1005:                 elif not cam_init and args.cam.lower() == "free":
+1006:                     viewer.cam.lookat[:] = [0.0, 0.0, RAIL_TOP_Z]
+1007:                     viewer.cam.distance = 140.0
+1008:                     viewer.cam.azimuth = 132.0
+1009:                     viewer.cam.elevation = -8.0
+1010:                     cam_init = True
+1021:                 cam_s = "DIR" if state["director"] else "MAN"
+1023:                     f"\r[{flag}|{state['speed']:.2g}x|{cam_s}] T+{st['t']:5.2f}s {st['phase']:9s} "
+
+=== gnc/ship_gnc_v3.py (total=1332) L495-L565 ===
+ 495: # Long-Range Bellyflop Glide Guidance (fixed dt_outer bug + V3 keyhole)
+ 496: # ============================================================================
+ 497: class LongRangeGlideGuidance:
+ 498:     """Closed-loop bellyflop yaw-pitch guidance steering toward the FLIP keyhole."""
+ 499: 
+ 500:     def __init__(
+ 501:         self,
+ 502:         keyhole_xy: tuple[float, float] = (8.0, 0.0),
+ 503:         dt_outer: float = DT_OUTER,
+ 504:         max_tilt_deg: float = 12.0,
+ 505:     ):
+ 506:         self.target_xy = np.array(keyhole_xy, dtype=float)
+ 507:         self.dt_outer = float(dt_outer)
+ 508:         self.max_tilt_rad = math.radians(max_tilt_deg)
+ 509:         self.reset()
+ 510: 
+ 511:     def reset(self) -> None:
+ 512:         self.wind_int_xy = np.zeros(2, dtype=float)
+ 513:         self._a_xy_filt = np.zeros(2, dtype=float)
+ 514:         self._dyaw_rad = 0.0
+ 515:         self.yaw_des_rad = CATCH_YAW_RAD
+ 516: 
+ 517:     def compute_leeward_dir(
+ 518:         self,
+ 519:         pos_w: np.ndarray,
+ 520:         vel_w: np.ndarray,
+ 521:         alt_above_rail: float,
+ 522:         dt: float | None = None,
+ 523:     ) -> np.ndarray:
+ 524:         dt_use = self.dt_outer if dt is None else float(dt)
+ 525:         err_xy = self.target_xy - pos_w[:2]
+ 526:         vz_mag = max(abs(float(vel_w[2])), 15.0)
+ 527:         t_rem = float(np.clip((alt_above_rail - 360.0) / vz_mag, 3.5, 60.0))
+ 528: 
+ 529:         # Match natural bellyflop glide pace (avoids early dive + late overshoot)
+ 530:         v_des_xy = np.clip(err_xy / max(0.85 * t_rem, 4.0), -18.0, 18.0)
+ 531:         a_raw = 0.35 * (v_des_xy - vel_w[:2])
+ 532: 
+ 533:         # Anti-windup wind integrator (only integrate small errors when unsaturated)
+ 534:         a_max = G0 * math.tan(self.max_tilt_rad)
+ 535:         if float(np.linalg.norm(err_xy)) < 40.0 and float(np.linalg.norm(self._a_xy_filt)) < 0.85 * a_max:
+ 536:             self.wind_int_xy = np.clip(self.wind_int_xy + 0.008 * err_xy * dt_use, -0.8, 0.8)
+ 537:         a_raw = a_raw + 0.10 * self.wind_int_xy
+ 538: 
+ 539:         # Slew-limit and immediately clamp internal state (prevents slew windup)
+ 540:         da = a_raw - self._a_xy_filt
+ 541:         dn = float(np.linalg.norm(da))
+ 542:         max_step = 2.0 * dt_use
+ 543:         if dn > max_step and dn > 1e-9:
+ 544:             da *= max_step / dn
+ 545:         a_xy = self._a_xy_filt + da
+ 546:         am = float(np.linalg.norm(a_xy))
+ 547:         if am > a_max and am > 1e-9:
+ 548:             a_xy *= a_max / am
+ 549:         self._a_xy_filt = a_xy
+ 550: 
+ 551:         # Smooth yaw-pitch crossrange steering (axisymmetric crossflow ignores pure roll!)
+ 552:         ax_c, ay_c = float(a_xy[0]), float(a_xy[1])
+ 553:         dyaw_raw = math.atan2(ay_c * math.tanh(ax_c / 0.5), max(abs(ax_c), 0.7))
+ 554:         dyaw_raw = float(np.clip(dyaw_raw, -math.radians(30.0), math.radians(30.0)))
+ 555:         dyaw_fade = float(np.clip((alt_above_rail - 430.0) / 140.0, 0.0, 1.0))
+ 556:         dyaw_tgt = dyaw_raw * dyaw_fade
+ 557:         max_dyaw = math.radians(15.0) * dt_use
+ 558:         self._dyaw_rad += float(np.clip(dyaw_tgt - self._dyaw_rad, -max_dyaw, max_dyaw))
+ 559:         self.yaw_des_rad = CATCH_YAW_RAD + self._dyaw_rad
+ 560: 
+ 561:         # Pure-pitch command along yaw_des_rad (zero parasitic roll flap saturation)
+ 562:         cd, sd = math.cos(self._dyaw_rad), math.sin(self._dyaw_rad)
+ 563:         a_along = float(np.clip(ax_c * cd + ay_c * sd, -a_max, a_max))
+ 564:         n_up = np.array([a_along * cd, a_along * sd, G0], dtype=float)
+ 565:         return n_up / float(np.linalg.norm(n_up))
+
+=== gnc/ship_gnc_v3.py (total=1332) L635-L745 ===
+ 635:             )
+ 636:             if aligned_drop or low_commit:
+ 637:                 return "BURN_1"
+ 638:         return phase
+ 639: 
+ 640:     def solve(
+ 641:         self,
+ 642:         pos_ship: np.ndarray,
+ 643:         vel_ship: np.ndarray,
+ 644:         pin_pos: np.ndarray,
+ 645:         mass_kg: float,
+ 646:         t_min: float,
+ 647:         t_max: float,
+ 648:         n_eng: int,
+ 649:         dt: float | None = None,
+ 650:     ) -> np.ndarray:
+ 651:         dt_use = self.dt_outer if dt is None else float(dt)
+ 652:         alt_above = max(0.0, float(pin_pos[2]) - RAIL_Z_TOP_W)
+ 653:         lat_err_vec = HOVER_TARGET[:2] - pin_pos[:2]
+ 654:         lat_err = float(np.linalg.norm(lat_err_vec))
+ 655:         v_xy_mag = float(np.linalg.norm(vel_ship[:2]))
+ 656:         vz = float(vel_ship[2])
+ 657: 
+ 658:         # Fixed hover-gate latch: lock into Stage 2 once upright, slow, and centered over the slot
+ 659:         hover_alt = 6.0
+ 660:         if (
+ 661:             not self._hover_locked
+ 662:             and n_eng == 1
+ 663:             and alt_above < hover_alt + 4.0
+ 664:             and abs(vz) < 4.0
+ 665:             and lat_err < 1.6
+ 666:             and v_xy_mag < 1.8
+ 667:         ):
+ 668:             self._hover_locked = True
+ 669: 
+ 670:         # Max thrust respects both engine rating and structural MAX_G_LOAD
+ 671:         t_cap = min(t_max, self.max_g_load * mass_kg * G0)
+ 672: 
+ 673:         dp = pin_pos - pos_ship
+ 674:         dp_n = float(np.linalg.norm(dp))
+ 675:         z_hat = (dp / dp_n) if dp_n > 1e-6 else np.array([0.0, 0.0, 1.0], dtype=float)
+ 676:         tilt_est_rad = math.acos(float(np.clip(z_hat[2], -1.0, 1.0)))
+ 677:         tilt_est_deg = math.degrees(tilt_est_rad)
+ 678: 
+ 679:         # Cliff-free vertical law: never drop hover altitude just because pos_ship passes x=0 while tilted
+ 680:         if self._hover_locked:
+ 681:             self.last_stage = "SLOT_DESCEND"
+ 682:             vz_des = -float(np.clip(1.80 + 3.40 * (alt_above / hover_alt), 1.80, 5.20))
+ 683:             a_z = G0 + 3.2 * (vz_des - vz)
+ 684:             th_cap_rad = math.radians(5.0)
+ 685:             f_z_req = mass_kg * a_z
+ 686:         else:
+ 687:             self.last_stage = "HOVER_ARREST"
+ 688:             upright_c = (
+ 689:                 float(np.clip((8.0 - tilt_est_deg) / 5.0, 0.0, 1.0))
+ 690:                 * float(np.clip((3.0 - lat_err) / 2.0, 0.0, 1.0))
+ 691:             )
+ 692:             base_off = (1.0 - upright_c) * hover_alt + upright_c * min(hover_alt, max(1.5, alt_above))
+ 693:             far_xy = max(float(np.linalg.norm(pos_ship[:2] - HOVER_TARGET[:2])), lat_err)
+ 694:             extra_off = min(5.0, 0.35 * max(0.0, far_xy - 5.0)) if alt_above < 35.0 else 0.0
+ 695:             z_err = (RAIL_Z_TOP_W + base_off + extra_off) - float(pin_pos[2])
+ 696: 
+ 697:             a_avail_net = max(2.0, (0.85 * t_cap / mass_kg) - G0)
+ 698:             a_brk = min(0.72 * a_avail_net, 14.0 if alt_above > 120.0 else (8.0 if alt_above > 45.0 else 4.2))
+ 699:             if z_err <= 0.0:
+ 700:                 vz_des = -min(120.0, math.sqrt(2.0 * a_brk * (-z_err)))
+ 701:             else:
+ 702:                 vz_des = min(2.0, 0.8 * z_err)
+ 703: 
+ 704:             kp_z = 2.2 if alt_above > 40.0 else 2.6
+ 705:             a_z = G0 + kp_z * (vz_des - vz)
+ 706: 
+ 707:             tilt_deg_cap = float(np.interp(alt_above, [8.0, 22.0, 90.0, 350.0], [7.0, 24.0, 26.0, 30.0]))
+ 708:             th_cap_rad = math.radians(tilt_deg_cap)
+ 709:             f_z_req = mass_kg * a_z
+ 710: 
+ 711:             # Keep hover thrust floor alive while translating or tilted, cosine-compensated, and cap 1-eng surge
+ 712:             if alt_above < 60.0 and (v_xy_mag > 2.0 or tilt_est_deg > 8.0 or lat_err > 2.0):
+ 713:                 f_z_req = max(f_z_req, 0.88 * mass_kg * G0)
+ 714:             f_z_req = f_z_req / max(0.80, math.cos(min(tilt_est_rad, math.radians(32.0))))
+ 715:             if n_eng == 1 and alt_above > 15.0 and vz > -4.0:
+ 716:                 f_z_req = min(f_z_req, 1.35 * mass_kg * G0)
+ 717: 
+ 718:         # Hoverslam floor stays uncapped if vertical stopping distance is tight
+ 719:         a_net_cur = max(1.0, (0.94 * t_cap / mass_kg) - G0)
+ 720:         d_stop_cur = (min(0.0, vz) ** 2) / (2.0 * a_net_cur)
+ 721:         if alt_above <= 1.35 * d_stop_cur:
+ 722:             f_z_req = max(f_z_req, 0.92 * t_cap * math.cos(th_cap_rad))
+ 723: 
+ 724:         thr_cmd = float(np.clip(f_z_req, t_min, t_cap))
+ 725: 
+ 726:         # 4-state NMP-aware hover-translation LQR tilt reference:
+ 727:         # Capping ||e_vec|| at v_cap * (k_v / k_x) naturally caps cruise speed at <= 24 m/s with zero corner
+ 728:         k_x, k_v, k_th, _ = getattr(self, "_trans_k", (0.0141, 0.089, 2.03, 2.84))
+ 729:         pos_ref = pin_pos[:2] if self._hover_locked else pos_ship[:2]
+ 730:         e_vec = (pos_ref - HOVER_TARGET[:2]).astype(float)
+ 731:         e_norm = float(np.linalg.norm(e_vec))
+ 732:         e_cap_v = 24.0 * (k_v / k_x)
+ 733:         if e_norm > e_cap_v and e_norm > 1e-9:
+ 734:             e_vec *= e_cap_v / e_norm
+ 735: 
+ 736:         th_d = -(k_x * e_vec + k_v * vel_ship[:2]) / k_th
+ 737: 
+ 738:         # Gentle damped carriage keep-out guard (never slingshots east once vx >= 1.2 m/s)
+ 739:         x_west = min(float(pos_ship[0]), float(pin_pos[0])) - R_HULL
+ 740:         clr = x_west - CARRIAGE_EAST_X
+ 741:         vx = float(vel_ship[0])
+ 742:         if clr < CARRIAGE_CLEAR_MARGIN and vx < 1.2:
+ 743:             pen = CARRIAGE_CLEAR_MARGIN - clr
+ 744:             a_push = min(0.65 * pen + max(0.0, -vx) * 1.2 - max(0.0, vx) * 1.1, 3.5)
+ 745:             th_d[0] = max(float(th_d[0]), math.atan2(max(0.0, a_push), G0))
+
+=== gnc/ship_gnc_v3.py (total=1332) L1045-L1100 ===
+1045: 
+1046: 
+1047: # ============================================================================
+1048: # Trim Flap Mixer (Tikhonov-damped Jacobian with +eps flip at q_lo)
+1049: # ============================================================================
+1050: def solve_flap_trim(
+1051:     plant: ShipV3Plant,
+1052:     v_rel_b: np.ndarray,
+1053:     w_b: np.ndarray,
+1054:     rho: float,
+1055:     a_snd: float,
+1056:     com_b: np.ndarray,
+1057:     tau_des_b: np.ndarray,
+1058:     q_cur: dict[str, float],
+1059:     dt: float,
+1060: ) -> dict[str, float]:
+1061:     _, tau0, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, q_cur, com_b)
+1062:     names = [fl.name for fl in plant.flaps]
+1063:     J = np.zeros((3, 4), dtype=float)
+1064:     eps = math.radians(2.0)
+1065:     for j, nm in enumerate(names):
+1066:         qp = dict(q_cur)
+1067:         # Flip perturbation sign to +eps when at lower limit so Jacobian never collapses
+1068:         step = eps if qp[nm] <= FLAP_Q_LO + 1e-3 else -eps
+1069:         qp[nm] = float(np.clip(qp[nm] + step, FLAP_Q_LO, FLAP_Q_HI))
+1070:         _, tp, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, qp, com_b)
+1071:         J[:, j] = (tp - tau0) / step
+1072:     lam = max(1e6, 0.05 * float(np.trace(J.T @ J)) / 4.0)
+1073:     dq = np.linalg.solve(J.T @ J + lam * np.eye(4), J.T @ (tau_des_b - tau0))
+1074:     dq_lim = FLAP_RATE_MAX * dt
+1075:     q_next: dict[str, float] = {}
+1076:     for j, nm in enumerate(names):
+1077:         step = float(np.clip(dq[j], -dq_lim, dq_lim))
+1078:         q_next[nm] = float(np.clip(q_cur[nm] + step, FLAP_Q_LO, FLAP_Q_HI))
+1079:     return q_next
+1080: 
+1081: 
+1082: # ============================================================================
+1083: # Unified Closed-Loop Guidance Executive
+1084: # ============================================================================
+1085: @dataclass
+1086: class GNCCommand:
+1087:     phase: str
+1088:     submode: str
+1089:     n_eng: int
+1090:     thrust_cmd_n: float
+1091:     tau_tvc_b: np.ndarray
+1092:     tau_rcs_b: np.ndarray
+1093:     q_des: np.ndarray
+1094:     flap_cmd: dict[str, float]
+1095:     tilt_deg: float
+1096:     arm_open_deg: float
+1097:     tower_state: str
+1098: 
+1099: 
+1100: class ShipV3GNCExecutive:
+
+=== gnc/ship_gnc_v3.py (total=1332) L1185-L1265 ===
+1185: 
+1186:         # -------- Phase machine (strict elif prevents same-tick phase skips) --------
+1187:         if self.phase == "BELLYFLOP":
+1188:             n_ign = n_max_avail
+1189:             vz_abs = max(0.0, -float(vel_nav[2]))
+1190:             thr_plan = 0.56 if n_ign >= 3 else 0.68
+1191:             a_plan = max(6.0, (thr_plan * n_ign * THRUST_SL_NOM_N / mass_kg) - G0)
+1192:             h_stop = (vz_abs ** 2) / (2.0 * a_plan)
+1193:             h_flip = vz_abs * 1.6
+1194:             h_trig = max(340.0, h_stop + h_flip + 70.0)
+1195:             if alt_above <= h_trig:
+1196:                 self._enter("FLIP", t)
+1197:                 self._n_eng = n_ign
+1198:                 self.hover.reset()
+1199:             else:
+1200:                 x_lee_des = self.glide.compute_leeward_dir(pos_nav, vel_nav, alt_above, DT_OUTER)
+1201:                 self._q_des = belly_vec_to_quat(x_lee_des, self.glide.yaw_des_rad)
+1202:                 self._n_eng = 0
+1203:                 self._thrust_cmd = 0.0
+1204:                 # Braking-limited flap rate controller (stops 72/120 deg overshoot)
+1205:                 e_b = att_err_body(q_nav, self._q_des)
+1206:                 e_abs = np.abs(e_b)
+1207:                 w_lim = np.minimum(0.14, np.minimum(1.6 * e_abs, np.sqrt(2.0 * 0.032 * e_abs)))
+1208:                 w_des = np.sign(e_b) * w_lim
+1209:                 tau_fl_des = I_b @ (3.5 * (w_des - w_nav))
+1210:                 v_rel_b = R_nav.T @ (vel_nav - wind_w)
+1211:                 self.flap_q = solve_flap_trim(self.plant, v_rel_b, w_nav, rho, a_snd, com_b, tau_fl_des, self.flap_q, DT_OUTER)
+1212: 
+1213:         elif self.phase == "FLIP":
+1214:             # Hold upright target with pure-pitch flip (no yaw twist)
+1215:             self._q_des = thrust_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
+1216:             self._n_eng = n_max_avail
+1217:             # Low throttle while horizontal limits east drift; stronger once nose rises
+1218:             thr_frac = 0.25 if tilt_deg > 55.0 else (0.42 if n_max_avail >= 3 else 0.52)
+1219:             self._thrust_cmd = thr_frac * n_max_avail * THRUST_SL_NOM_N
+1220:             # Fold aft flaps leeward & open fwd flaps windward to assist flip rotation
+1221:             self.flap_q = {
+1222:                 "flap_aft_left": math.radians(-70.0),
+1223:                 "flap_aft_right": math.radians(-70.0),
+1224:                 "flap_fwd_left": math.radians(15.0),
+1225:                 "flap_fwd_right": math.radians(15.0),
+1226:             }
+1227:             if (tilt_deg <= 24.0 and abs(float(w_nav[1])) <= 0.55 and t_in >= 0.9) or t_in >= 3.8:
+1228:                 next_burn = "BURN_2" if self.engine_out_idx is not None else "BURN_3"
+1229:                 self._enter(next_burn, t)
+1230:                 self.hover.reset()
+1231: 
+1232:         elif self.phase in ("BURN_3", "BURN_2", "BURN_1"):
+1233:             new_p = self.hover.evaluate_burn_phase(
+1234:                 self.phase, t_in, float(pin_nav[2]), float(vel_nav[2]), tilt_deg, mass_kg, n_max_avail,
+1235:                 pin_pos=pin_nav, vel_w=vel_nav,
+1236:             )
+1237:             if new_p != self.phase:
+1238:                 self._enter(new_p, t)
+1239:             n_eng = 3 if self.phase == "BURN_3" else (2 if self.phase == "BURN_2" else 1)
+1240:             self._n_eng = min(n_eng, n_max_avail)
+1241:             t_min, t_max = engine.limits(self._n_eng)
+1242:             I_xy_live = float(I_b[1, 1])
+1243:             L_tvc_live = max(4.0, float(com_b[2]) - SL_THROAT_Z_B)
+1244:             k_trans = build_hover_trans_lqr(mass_kg, I_xy_live, L_tvc_live)
+1245:             self.hover._trans_k = k_trans
+1246:             self._K_lqr[0, 0] = self._K_lqr[1, 1] = I_xy_live * k_trans[2]
+1247:             self._K_lqr[0, 3] = self._K_lqr[1, 4] = I_xy_live * k_trans[3]
+1248:             f_des_w = self.hover.solve(
+1249:                 pos_nav, vel_nav, pin_nav, mass_kg, t_min, t_max, self._n_eng, DT_OUTER
+1250:             )
+1251:             self._thrust_cmd = float(np.linalg.norm(f_des_w))
+1252:             self._q_des = thrust_vec_to_quat(f_des_w, CATCH_YAW_RAD)
+1253:             # Tuck flaps leeward during powered descent to stay clean of rails & cut drag spikes
+1254:             tuck = math.radians(-68.0 if alt_above > 35.0 else -72.0)
+1255:             self.flap_q = {nm: tuck for nm in FLAP_NAMES}
+1256: 
+1257:         elif self.phase == "CAUGHT":
+1258:             self._n_eng = 0
+1259:             self._thrust_cmd = 0.0
+1260:             self._q_des = thrust_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
+1261: 
+1262:     def step_inner(
+1263:         self,
+1264:         t: float,
+1265:         q_nav: np.ndarray,
+
+=== sim/ship_catch_gnc_v3.py (total=251) L45-L165 ===
+  45:     header_t: float = 22.0,
+  46:     engine_out: int | None = None,
+  47:     cd_scale: float = 1.0,
+  48:     wind: tuple[float, float] = (0.0, 0.0),
+  49:     truth_nav: bool = False,
+  50:     seed: int = 0,
+  51:     max_time_s: float = 140.0,
+  52:     tag: str = "f16_nom_321",
+  53: ) -> dict:
+  54:     plant = ShipV3Plant("sim/models/ship_v3.xml", cd_scale=cd_scale)
+  55:     engine = Raptor3ClusterModel(m_prop_init=header_t * 1000.0, dt=DT_SIM, engine_out_idx=engine_out)
+  56:     gnc = ShipV3GNCExecutive(plant, engine_out_idx=engine_out, keyhole_xy=(5.0, 0.0))
+  57:     rng = np.random.default_rng(seed)
+  58:     sensors = SimulatedSensorSuite(rng, dt=DT_SIM, gps_delay_s=0.040)
+  59:     ekf = ShadowESEKF()
+  60: 
+  61:     # Initial bellyflop state matching f16_nom_321 start envelope
+  62:     r_w = np.array([150.0, 22.0, Z_SHIP_CATCH_W + from_alt_m], dtype=float)
+  63:     v_w = np.array([-8.0, -1.5, -62.0], dtype=float)
+  64:     q_wb = belly_vec_to_quat(np.array([0.0, 0.0, 1.0]), CATCH_YAW_RAD)
+  65:     w_b = np.zeros(3, dtype=float)
+  66:     wind_w = np.array([wind[0], wind[1], 0.0], dtype=float)
+  67: 
+  68:     sensors.push_truth(r_w, v_w, quat_to_rotmat(q_wb))
+  69:     ekf.reset(r_w, v_w, q_wb)
+  70: 
+  71:     rows: list[list] = []
+  72:     peak_g = 0.0
+  73:     min_clr = float("inf")
+  74:     bf_tilt_min, bf_tilt_max = 180.0, 0.0
+  75:     spec_force_b = np.array([0.0, 0.0, G0], dtype=float)
+  76:     t_wall0 = time.perf_counter()
+  77: 
+  78:     n_steps = int(max_time_s / DT_SIM)
+  79:     for step in range(n_steps):
+  80:         t = step * DT_SIM
+  81:         R_true = quat_to_rotmat(q_wb)
+  82:         pin_true = r_w + R_true[:, 2] * PIN_BOTTOM_LOCAL_Z
+  83:         rho, p_amb, a_snd = isa_1976(float(r_w[2]))
+  84:         mass_kg, com_b, I_b = plant.mass_state(engine.m_prop)
+  85: 
+  86:         # Sensor updates + ES-EKF propagate
+  87:         sensors.push_truth(r_w, v_w, R_true)
+  88:         gyro_m, acc_m = sensors.read_imu(spec_force_b, w_b)
+  89:         ekf.predict(gyro_m, acc_m, DT_SIM)
+  90: 
+  91:         if step % OUTER_SUBSTEPS == 0:
+  92:             yaw_true = math.atan2(float(R_true[1, 1]), float(R_true[0, 1]))
+  93:             p_g, v_g, yaw_g, dly = sensors.read_rtk_gps(r_w, v_w, yaw_true)
+  94:             ekf.update_gps_and_heading(p_g, v_g, yaw_g, dly)
+  95:             ekf.update_radar(*sensors.read_radar_altimeter(float(r_w[2]), float(v_w[2])))
+  96: 
+  97:             pos_nav = r_w if truth_nav else ekf.p
+  98:             vel_nav = v_w if truth_nav else ekf.v
+  99:             q_nav = q_wb if truth_nav else ekf.q
+ 100:             w_nav = w_b if truth_nav else (gyro_m - ekf.bg)
+ 101:             gnc.step_outer(t, pos_nav, vel_nav, q_nav, w_nav, mass_kg, com_b, I_b, rho, a_snd, wind_w, engine)
+ 102: 
+ 103:         pos_nav = r_w if truth_nav else ekf.p
+ 104:         q_nav = q_wb if truth_nav else ekf.q
+ 105:         w_nav = w_b if truth_nav else (gyro_m - ekf.bg)
+ 106:         pin_nav = pos_nav + quat_to_rotmat(q_nav)[:, 2] * PIN_BOTTOM_LOCAL_Z
+ 107: 
+ 108:         cmd = gnc.step_inner(t, q_nav, w_nav, pin_nav, com_b, I_b, engine.thrust_actual, engine.n_eng_active, DT_SIM)
+ 109: 
+ 110:         # Propulsion + TVC thrust vector (including tail-wag-dog side force)
+ 111:         thrust_n = engine.step(cmd.thrust_cmd_n, cmd.n_eng, p_amb)
+ 112:         L_tvc = max(1.0, float(com_b[2]) - SL_THROAT_Z_B)
+ 113:         if thrust_n > 1.0:
+ 114:             f_tx = -float(cmd.tau_tvc_b[1]) / L_tvc
+ 115:             f_ty = float(cmd.tau_tvc_b[0]) / L_tvc
+ 116:             f_xy_m = math.hypot(f_tx, f_ty)
+ 117:             f_xy_cap = thrust_n * math.sin(math.radians(15.0))
+ 118:             if f_xy_m > f_xy_cap and f_xy_m > 1e-6:
+ 119:                 sc = f_xy_cap / f_xy_m
+ 120:                 f_tx *= sc
+ 121:                 f_ty *= sc
+ 122:             f_tz = math.sqrt(max(0.0, thrust_n * thrust_n - f_tx * f_tx - f_ty * f_ty))
+ 123:             f_tvc_b = np.array([f_tx, f_ty, f_tz], dtype=float)
+ 124:             tau_tvc_b = np.array([L_tvc * f_ty, -L_tvc * f_tx, float(cmd.tau_tvc_b[2])], dtype=float)
+ 125:         else:
+ 126:             f_tvc_b = np.zeros(3, dtype=float)
+ 127:             tau_tvc_b = np.zeros(3, dtype=float)
+ 128: 
+ 129:         # Aerodynamics + 20-nozzle leeward RCS (zeroed strictly on CAUGHT)
+ 130:         v_rel_b = R_true.T @ (v_w - wind_w)
+ 131:         f_aero_b, tau_aero_b, _ = plant.compute_aero(v_rel_b, w_b, rho, a_snd, cmd.flap_cmd, com_b)
+ 132:         f_rcs_b, tau_rcs_b, _ = gnc.rcs.allocate(gnc.phase, cmd.tau_rcs_b, com_b)
+ 133: 
+ 134:         f_non_grav_b = f_tvc_b + f_aero_b + f_rcs_b
+ 135:         spec_force_b = f_non_grav_b / mass_kg
+ 136:         tau_tot_b = tau_tvc_b + tau_aero_b + tau_rcs_b
+ 137:         peak_g = max(peak_g, float(np.linalg.norm(spec_force_b)) / G0)
+ 138: 
+ 139:         # Carriage east-face clearance checking BOTH aft skirt & catch pin
+ 140:         x_west = min(float(r_w[0]), float(pin_true[0])) - R_HULL
+ 141:         min_clr = min(min_clr, x_west - CARRIAGE_EAST_X)
+ 142:         if gnc.phase == "BELLYFLOP":
+ 143:             bf_tilt_min = min(bf_tilt_min, cmd.tilt_deg)
+ 144:             bf_tilt_max = max(bf_tilt_max, cmd.tilt_deg)
+ 145: 
+ 146:         # Log every 25 steps (20 Hz -> compact viewer-ready CSV)
+ 147:         if step % OUTER_SUBSTEPS == 0:
+ 148:             fq = cmd.flap_cmd
+ 149:             rows.append([
+ 150:                 round(t, 3), cmd.phase, engine.n_eng_active,
+ 151:                 round(float(r_w[0]), 3), round(float(r_w[1]), 3),
+ 152:                 round(float(r_w[2]) - Z_SHIP_CATCH_W, 3), round(float(r_w[2]), 3),
+ 153:                 round(float(v_w[0]), 3), round(float(v_w[1]), 3), round(float(v_w[2]), 3),
+ 154:                 round(float(q_wb[0]), 6), round(float(q_wb[1]), 6),
+ 155:                 round(float(q_wb[2]), 6), round(float(q_wb[3]), 6),
+ 156:                 round(cmd.tilt_deg, 2), round(thrust_n / 1e3, 1),
+ 157:                 round(engine.m_prop / 1e3, 3), round(cmd.arm_open_deg, 2),
+ 158:                 round(fq["flap_aft_left"], 4), round(fq["flap_aft_right"], 4),
+ 159:                 round(fq["flap_fwd_left"], 4), round(fq["flap_fwd_right"], 4),
+ 160:             ])
+ 161: 
+ 162:         # Stop right as catch pins reach rail top (post-FLIP)
+ 163:         if gnc.phase != "BELLYFLOP" and float(pin_true[2]) <= RAIL_Z_TOP_W:
+ 164:             gnc._enter("CAUGHT", t)
+ 165:             cmd.phase = "CAUGHT"
+
+=== f16_nom_321.csv BELLYFLOP TRANSIENT SAMPLES ===
+t= 0.00 x=+150.00 vx= -8.00 z=3575.86 tilt= 90.00 fl=[-0.03,-0.03,-1.02,-1.02]
+t= 1.00 x=+142.02 vx= -7.92 z=3513.14 tilt= 91.37 fl=[-0.03,-0.03,-1.15,-1.25]
+t= 2.00 x=+134.30 vx= -7.43 z=3449.26 tilt= 95.29 fl=[+0.39,-0.27,-0.66,-1.31]
+t= 3.00 x=+127.38 vx= -6.29 z=3384.37 tilt= 99.74 fl=[+0.52,-0.64,-0.17,-1.31]
+t= 4.00 x=+121.94 vx= -4.52 z=3318.35 tilt=102.82 fl=[+0.52,-1.23,+0.20,-1.31]
+t= 5.00 x=+118.47 vx= -2.36 z=3251.20 tilt=104.00 fl=[+0.28,-1.31,+0.52,-0.39]
+t= 6.00 x=+117.21 vx= -0.26 z=3183.36 tilt=103.87 fl=[-0.58,-0.09,+0.22,-0.76]
+t= 7.00 x=+117.81 vx= +1.41 z=3114.46 tilt=101.14 fl=[-0.21,+0.46,-1.00,-0.79]
+t= 8.00 x=+119.79 vx= +2.39 z=3044.70 tilt= 94.66 fl=[+0.03,+0.19,-1.31,-0.85]
+t= 9.00 x=+122.23 vx= +2.30 z=2974.91 tilt= 86.45 fl=[+0.48,+0.38,-0.95,-0.60]
+t=10.00 x=+123.97 vx= +1.01 z=2905.65 tilt= 79.82 fl=[+0.40,-0.33,-0.61,-1.31]
+t=24.00 x=+111.69 vx= +1.31 z=1969.04 tilt= 81.16 fl=[-0.88,-0.64,-0.13,-1.31]
+t=25.00 x=+112.05 vx= -0.78 z=1902.78 tilt= 74.93 fl=[+0.22,-0.27,-1.23,-1.25]
+t=26.00 x=+109.85 vx= -3.68 z=1836.36 tilt= 71.61 fl=[+0.04,-0.15,-0.86,-1.31]
+t=27.00 x=+104.64 vx= -6.70 z=1769.53 tilt= 71.94 fl=[-0.40,+0.34,-1.23,-1.16]
+t=28.00 x=+96.54 vx= -9.44 z=1702.22 tilt= 74.53 fl=[-0.68,+0.52,-1.31,-1.02]
+t=29.00 x=+85.91 vx=-11.71 z=1634.81 tilt= 78.03 fl=[-1.01,+0.52,-0.38,-0.65]
+t=37.00 x= -3.57 vx= -4.93 z=1124.09 tilt=100.51 fl=[-0.07,+0.08,-0.89,-1.31]
+t=38.00 x= -7.60 vx= -3.22 z=1062.33 tilt=101.21 fl=[-0.87,-0.89,-1.31,-0.62]
+t=39.00 x=-10.06 vx= -1.70 z=1000.07 tilt=101.34 fl=[-0.62,-1.31,-1.31,-0.25]
+t=40.00 x=-11.00 vx= -0.16 z= 937.20 tilt= 99.34 fl=[-0.39,-0.82,-1.31,-0.50]
+t=41.00 x=-10.51 vx= +1.00 z= 874.33 tilt= 96.78 fl=[-0.15,-0.21,-1.31,-0.78]
+t=42.00 x= -9.17 vx= +1.67 z= 811.92 tilt= 94.77 fl=[+0.52,+0.11,-1.02,-1.31]
+t=43.00 x= -7.17 vx= +2.34 z= 750.05 tilt= 94.83 fl=[+0.52,+0.03,+0.14,-1.31]
+
+=== f16_nom_321.csv FLIP -> BURN -> CAUGHT (pz <= 280m or phase edge) ===
+t= 0.00 BELLYFLOP n=0 x=+150.00 px=+184.14 y=+22.00 pz=3575.86 vx=-8.00 vz=-62.00 tilt=90.00 thr=   0.0 arm=24.0
+t=48.05 FLIP      n=3 x=+12.58 px=+45.66 y=-0.80 pz=448.24 vx=+3.19 vz=-60.92 tilt=79.04 thr=   0.0 arm=24.0
+t=50.75 BURN_3    n=3 x=+54.06 px=+60.02 y=+7.91 pz=316.70 vx=+24.70 vz=-49.14 tilt=10.24 thr=3089.5 arm=24.0
+t=52.00 BURN_3    n=3 x=+81.10 px=+70.93 y=+10.11 pz=257.61 vx=+17.83 vz=-45.03 tilt=17.73 thr=1839.0 arm=24.0
+t=52.50 BURN_3    n=3 x=+89.54 px=+75.87 y=+10.71 pz=234.13 vx=+15.39 vz=-43.86 tilt=23.87 thr=1839.0 arm=24.0
+t=53.00 BURN_3    n=3 x=+96.08 px=+80.59 y=+11.08 pz=211.52 vx=+10.39 vz=-42.77 tilt=27.20 thr=2668.5 arm=24.0
+t=53.50 BURN_3    n=3 x=+99.88 px=+84.62 y=+11.27 pz=191.19 vx=+5.06 vz=-38.76 tilt=26.67 thr=2912.5 arm=24.0
+t=54.00 BURN_3    n=3 x=+101.32 px=+86.62 y=+11.35 pz=173.24 vx=+0.79 vz=-34.16 tilt=25.68 thr=2820.8 arm=24.0
+t=54.50 BURN_3    n=3 x=+100.72 px=+86.40 y=+11.24 pz=157.46 vx=-3.13 vz=-29.65 tilt=25.01 thr=2784.3 arm=24.0
+t=55.00 BURN_3    n=3 x=+97.83 px=+83.72 y=+10.79 pz=144.69 vx=-8.85 vz=-20.91 tilt=24.47 thr=3949.6 arm=24.0
+t=55.25 BURN_2    n=2 x=+95.14 px=+81.46 y=+10.37 pz=140.12 vx=-12.76 vz=-17.58 tilt=23.67 thr=3539.3 arm=24.0
+t=55.50 BURN_2    n=2 x=+91.50 px=+79.26 y=+9.83 pz=136.64 vx=-16.14 vz=-15.19 tilt=21.03 thr=2988.9 arm=24.0
+t=56.00 BURN_2    n=2 x=+82.45 px=+75.04 y=+8.68 pz=131.49 vx=-19.07 vz=-11.40 tilt=12.56 thr=2164.7 arm=24.0
+t=56.50 BURN_2    n=2 x=+72.75 px=+70.24 y=+7.89 pz=127.17 vx=-19.48 vz= -8.89 tilt= 4.41 thr=1932.4 arm=24.0
+t=57.00 BURN_2    n=2 x=+63.28 px=+64.94 y=+7.31 pz=123.35 vx=-18.06 vz= -6.61 tilt= 2.92 thr=2045.6 arm=24.0
+t=57.50 BURN_2    n=2 x=+54.85 px=+58.82 y=+6.78 pz=120.57 vx=-15.64 vz= -3.35 tilt= 6.64 thr=2732.2 arm=24.0
+t=58.00 BURN_2    n=2 x=+47.60 px=+52.44 y=+6.26 pz=119.75 vx=-13.55 vz= -0.09 tilt= 8.14 thr=1815.9 arm=24.0
+t=58.50 BURN_2    n=2 x=+41.17 px=+46.31 y=+5.71 pz=119.93 vx=-12.27 vz= +0.75 tilt= 8.56 thr=1404.2 arm=24.0
+t=59.00 BURN_2    n=2 x=+35.28 px=+40.63 y=+5.15 pz=120.28 vx=-11.29 vz= +0.72 tilt= 8.95 thr=1285.4 arm=24.0
+t=59.50 BURN_2    n=2 x=+29.87 px=+35.41 y=+4.59 pz=120.56 vx=-10.37 vz= +0.50 tilt= 9.24 thr=1271.3 arm=24.0
+t=60.00 BURN_2    n=2 x=+24.92 px=+30.65 y=+4.03 pz=120.72 vx=-9.41 vz= +0.32 tilt= 9.61 thr=1299.8 arm=24.0
+t=60.50 BURN_2    n=2 x=+20.46 px=+26.33 y=+3.49 pz=120.82 vx=-8.44 vz= +0.20 tilt= 9.91 thr=1309.2 arm=24.0
+t=61.00 BURN_2    n=2 x=+16.48 px=+22.47 y=+2.98 pz=120.88 vx=-7.47 vz= +0.13 tilt=10.17 thr=1311.6 arm=24.0
+t=61.50 BURN_2    n=2 x=+12.98 px=+19.07 y=+2.50 pz=120.92 vx=-6.51 vz= +0.09 tilt=10.19 thr=1315.5 arm=24.0
+t=62.00 BURN_2    n=2 x= +9.96 px=+16.11 y=+2.04 pz=120.89 vx=-5.59 vz= -0.22 tilt=10.32 thr=1226.0 arm=24.0
+t=62.50 BURN_2    n=2 x= +7.42 px=+13.51 y=+1.65 pz=120.69 vx=-4.55 vz= -0.61 tilt=10.44 thr=1226.0 arm=24.0
+t=63.00 BURN_2    n=2 x= +5.41 px=+11.16 y=+1.33 pz=120.35 vx=-3.49 vz= -0.99 tilt= 9.74 thr=1226.0 arm=24.0
+t=63.50 BURN_2    n=2 x= +3.90 px= +9.05 y=+1.06 pz=119.86 vx=-2.60 vz= -1.34 tilt= 8.73 thr=1226.0 arm=24.0
+t=64.00 BURN_2    n=2 x= +2.79 px= +7.21 y=+0.85 pz=119.22 vx=-1.88 vz= -1.64 tilt= 7.51 thr=1226.0 arm=24.0
+t=64.50 BURN_2    n=2 x= +2.00 px= +5.65 y=+0.68 pz=118.42 vx=-1.31 vz= -1.92 tilt= 6.10 thr=1226.0 arm=24.0
+t=65.00 BURN_1    n=1 x= +1.44 px= +4.38 y=+0.55 pz=117.46 vx=-0.94 vz= -2.17 tilt= 4.86 thr=1226.0 arm=24.0
+t=65.50 BURN_1    n=1 x= +1.06 px= +3.35 y=+0.44 pz=116.32 vx=-0.62 vz= -2.47 tilt= 3.97 thr=1451.4 arm=24.0
+t=66.00 BURN_1    n=1 x= +0.83 px= +2.56 y=+0.36 pz=115.53 vx=-0.28 vz= -0.62 tilt= 2.85 thr=1685.1 arm=24.0
+t=66.50 BURN_1    n=1 x= +0.75 px= +1.95 y=+0.28 pz=115.48 vx=-0.05 vz= +0.12 tilt= 2.06 thr=1335.7 arm=24.0
+t=67.00 BURN_1    n=1 x= +0.74 px= +1.48 y=+0.23 pz=115.57 vx=+0.00 vz= +0.09 tilt= 1.15 thr= 858.7 arm=24.0
+t=67.50 BURN_1    n=1 x= +0.73 px= +1.13 y=+0.19 pz=115.02 vx=-0.07 vz= -2.39 tilt= 0.57 thr= 613.0 arm=24.0
+t=68.00 BURN_1    n=1 x= +0.68 px= +0.89 y=+0.15 pz=113.30 vx=-0.14 vz= -3.95 tilt= 0.32 thr=1307.6 arm=24.0
+t=68.50 BURN_1    n=1 x= +0.59 px= +0.74 y=+0.12 pz=111.47 vx=-0.19 vz= -3.23 tilt= 0.20 thr=1517.2 arm=24.0
+t=69.00 BURN_1    n=1 x= +0.51 px= +0.63 y=+0.08 pz=110.16 vx=-0.15 vz= -1.47 tilt= 0.14 thr=2241.2 arm=24.0
+t=69.19 CAUGHT    n=0 x= +0.47 px= +0.59 y=+0.07 pz=110.00 vx=-0.16 vz= -0.43 tilt= 0.12 thr=   0.0 arm= 0.0
